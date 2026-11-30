@@ -163,9 +163,9 @@ UI = {
         "originally_published": "이 글은 원래",
         "originally_published_suffix": "에 게재되었습니다.",
         "cta_title": "AI 답변 안의 우리 브랜드를 <em>직접 확인</em>하세요",
-        "cta_sub": "30분 데모로 7 AI · 12개국에서 브랜드가 어떻게 보이고 있는지 확인합니다.",
-        "cta_btn": "30분 데모 신청",
-        "footer_lead": "Plurank — 주식회사 투스텝스어헤드의 독보적인 GEO 솔루션",
+        "cta_sub": "추적할 고객 질문과 필요한 플랫폼을 플루랭크 팀과 상의하세요.",
+        "cta_btn": "도입 상담",
+        "footer_lead": "플루랭크 · 주식회사 투스텝스어헤드",
     },
     "en": {
         "back_to_blog": "← Back to Journal",
@@ -218,8 +218,18 @@ def build_post_html(slug: str, lang: str, meta: dict, body_md: str) -> str:
 
     # hreflang URLs
     href_ko = f"{SITE_URL}/blog/{slug}/"
-    href_en = f"{SITE_URL}/blog/{slug}/en"
-    href_ja = f"{SITE_URL}/blog/{slug}/ja"
+    available_urls = {
+        code: href_ko if code == "ko" else f"{SITE_URL}/blog/{slug}/{code}"
+        for code in LANG_MAP if (POSTS_DIR / slug / f"{code}.md").is_file()
+    }
+    alternates = "\n".join(
+        f'<link rel="alternate" hreflang="{code}" href="{url}">'
+        for code, url in available_urls.items()
+    )
+    language_links = '\n      <span style="color:var(--text-faint)">·</span>\n      '.join(
+        f'<a href="{url}" class="{"active" if lang == code else ""}">{code.upper()}</a>'
+        for code, url in available_urls.items()
+    )
 
     # Word count (rough — for SEO signal)
     word_count = len(re.findall(r"\S+", body_md))
@@ -252,6 +262,9 @@ def build_post_html(slug: str, lang: str, meta: dict, body_md: str) -> str:
         "keywords": ", ".join(tags),
         "image": [f"{SITE_URL}/og-image.png"],
     }
+
+    if meta["author"].get("type") == "Organization":
+        article_jsonld["author"] = {"@type": "Organization", "name": author_name, "url": SITE_URL}
 
     breadcrumb_jsonld = {
         "@context": "https://schema.org",
@@ -297,9 +310,7 @@ def build_post_html(slug: str, lang: str, meta: dict, body_md: str) -> str:
 <meta name="theme-color" content="#0a0a0a">
 
 <link rel="canonical" href="{canonical}">
-<link rel="alternate" hreflang="ko" href="{href_ko}">
-<link rel="alternate" hreflang="en" href="{href_en}">
-<link rel="alternate" hreflang="ja" href="{href_ja}">
+{alternates}
 <link rel="alternate" hreflang="x-default" href="{href_ko}">
 
 <meta property="og:type" content="article">
@@ -605,11 +616,7 @@ article.body {{ animation-delay: 0.42s; }}
       <a href="/blog/{('en' if lang=='en' else ('ja' if lang=='ja' else ''))}" class="active">Journal</a>
     </div>
     <div class="nav-meta">
-      <a href="{href_ko}" class="{'active' if lang=='ko' else ''}">KO</a>
-      <span style="color:var(--text-faint)">·</span>
-      <a href="{href_en}" class="{'active' if lang=='en' else ''}">EN</a>
-      <span style="color:var(--text-faint)">·</span>
-      <a href="{href_ja}" class="{'active' if lang=='ja' else ''}">JA</a>
+      {language_links}
     </div>
   </div>
 </nav>
@@ -641,7 +648,7 @@ article.body {{ animation-delay: 0.42s; }}
   </article>
 
   <div class="tags-row">{tags_html}</div>
-  {medium_notice}
+{medium_notice}
 
   <div class="cta-card">
     <h2>{ui["cta_title"]}</h2>
@@ -673,7 +680,8 @@ def build_post(slug: str):
     for lang in ("ko", "en", "ja"):
         md_path = post_dir / f"{lang}.md"
         if not md_path.exists():
-            print(f"⚠️ {lang}.md missing for {slug}")
+            if f"title_{lang}" in meta:
+                print(f"⚠️ {lang}.md missing for {slug}")
             continue
         md = md_path.read_text(encoding="utf-8")
         html = build_post_html(slug, lang, meta, md)

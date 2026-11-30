@@ -139,6 +139,7 @@ ${navHtml({ activeLang: 'ko', switchHrefs: { ko: canonical, en: `${SITE_URL}/blo
   ${tocHtml(p.toc)}
   <article class="body">
     ${p.html || ''}
+    ${slug === 'ai-search-analysis-tools-2026-geo-guide' ? '<p>실제로 도구를 비교하고 있다면 <a href="/blog/plurank-geo-monitoring/">플루랭크의 GEO 모니터링 기능과 요금</a>에서 플랫폼별 측정 주기와 인용 출처 예시를 확인하세요.</p>' : ''}
   </article>
   ${tagsRow}
   <div class="cta-card">

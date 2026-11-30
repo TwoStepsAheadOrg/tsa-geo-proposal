@@ -51,6 +51,7 @@ def collect():
                 "date": m.get("date", ""),
                 "reading_time": m.get("reading_time", 0),
                 "author": m["author"][f"name_{lang}"],
+                **({"author_type": m["author"]["type"]} if "type" in m["author"] else {}),
                 "url": post_url(slug, lang),
             })
     return entries

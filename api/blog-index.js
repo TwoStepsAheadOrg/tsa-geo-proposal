@@ -29,6 +29,7 @@ function fromPlatform(p) {
     date: fmtDate(p.publishedAt),
     reading: p.readingTime || 1,
     author: 'Plurank',
+    authorType: 'Organization',
   };
 }
 
@@ -41,6 +42,7 @@ function fromLocal(e) {
     date: e.date || '',
     reading: e.reading_time || 0,
     author: e.author || '',
+    authorType: e.author_type || 'Person',
   };
 }
 
@@ -109,7 +111,7 @@ function renderIndex(lang, posts) {
     blogPost: posts.map((p) => ({
       '@type': 'BlogPosting', headline: p.title, description: p.description,
       url: `${SITE_URL}${p.url}`, datePublished: p.date,
-      author: { '@type': 'Person', name: p.author },
+      author: { '@type': p.authorType, name: p.author },
     })),
   };
 
