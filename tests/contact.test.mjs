@@ -81,3 +81,18 @@ test('failed notification is not reported as a successful audit request', async 
   assert.equal(res.statusCode, 502);
   assert.equal(fetch.mock.callCount(), 1);
 });
+
+test('ChatGPT ad inquiries recover campaign tags from their own landing page', async (t) => {
+  const fetch = notifications(t);
+  for (const [host, expected] of [['www.plurank.com', true], ['example.com', false]]) {
+    const pageUrl = 'https://' + host + '/chatgpt-ads?utm_source=naver&utm_campaign=plurank_chatgpt_ads_kr';
+    const res = await submit({ company: 'QA', email: 'qa@example.com', type: 'chatgpt-ads', pageUrl });
+    assert.equal(res.statusCode, 200);
+    const conversion = JSON.parse(fetch.mock.calls.at(-1).arguments[1].body);
+    assert.equal(conversion.page, '/chatgpt-ads');
+    assert.equal(conversion.utmSource, expected ? 'naver' : '');
+    const payload = JSON.parse(fetch.mock.calls.at(-2).arguments[1].body);
+    const fields = payload.blocks.flatMap(block => block.fields || []);
+    assert.equal(fields.some(f => f.text.includes('utm_source=naver\nutm_campaign=plurank_chatgpt_ads_kr')), expected);
+  }
+});

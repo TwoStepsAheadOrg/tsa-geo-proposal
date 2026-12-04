@@ -113,12 +113,24 @@ export default async function handler(req, res) {
   if (slot)  fields.push({ type: 'mrkdwn', text: `*희망 미팅 시간*\n${slot}` });
   if (pageUrl) fields.push({ type: 'mrkdwn', text: `*접수 페이지*\n${String(pageUrl).slice(0, 300)}` });
   if (referrer) fields.push({ type: 'mrkdwn', text: `*이전 페이지*\n${String(referrer).slice(0, 300)}` });
+  // The ChatGPT ads form sends the landing URL with the campaign tags.
+  let landingTags = new URLSearchParams();
+  if (type === 'chatgpt-ads' && typeof pageUrl === 'string' && URL.canParse(pageUrl)) {
+    const landing = new URL(pageUrl);
+    if (['https://www.plurank.com', 'https://plurank.com'].includes(landing.origin) &&
+        ['/chatgpt-ads', '/chatgpt-ads/'].includes(landing.pathname)) {
+      landingTags = landing.searchParams;
+    }
+  }
+  const campaignTags = {
+    utm_source: utm_source || landingTags.get('utm_source') || '',
+    utm_medium: utm_medium || landingTags.get('utm_medium') || '',
+    utm_campaign: utm_campaign || landingTags.get('utm_campaign') || '',
+    utm_content: utm_content || landingTags.get('utm_content') || '',
+    utm_term: utm_term || landingTags.get('utm_term') || '',
+  };
   const campaignFields = [
-    ['utm_source', utm_source],
-    ['utm_medium', utm_medium],
-    ['utm_campaign', utm_campaign],
-    ['utm_content', utm_content],
-    ['utm_term', utm_term],
+    ...Object.entries(campaignTags),
     ['plurank_offer', plurank_offer],
     ['creative_type', creative_type],
     ['industry', industry],
@@ -180,13 +192,13 @@ export default async function handler(req, res) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          page: body.page || (source ? '/' + source.replace(/^\/+/, '') : ''),
+          page: body.page || (type === 'chatgpt-ads' ? '/chatgpt-ads' : source ? '/' + source.replace(/^\/+/, '') : ''),
           visitorId: body.visitorId || '',
-          utmSource: body.utmSource || '',
-          utmMedium: body.utmMedium || '',
-          utmCampaign: body.utmCampaign || '',
-          utmContent: body.utmContent || '',
-          utmTerm: body.utmTerm || '',
+          utmSource: body.utmSource || campaignTags.utm_source,
+          utmMedium: body.utmMedium || campaignTags.utm_medium,
+          utmCampaign: body.utmCampaign || campaignTags.utm_campaign,
+          utmContent: body.utmContent || campaignTags.utm_content,
+          utmTerm: body.utmTerm || campaignTags.utm_term,
           fbclid: body.fbclid || '',
           convType: type || '',
         }),
