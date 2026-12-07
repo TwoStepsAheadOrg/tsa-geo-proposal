@@ -119,36 +119,30 @@ test('언어별 canonical이 자기 URL이다', () => {
 });
 
 // ── 요금제 ──────────────────────────────────────────
-test('요금제 페이지에 모니터 티어와 금액이 있다', () => {
-  for (const t of ['무료 진단', '스타터', '그로스', '스케일', '엔터프라이즈']) {
-    assert.match(pricing, new RegExp(t), `티어 누락: ${t}`);
-  }
-  assert.match(pricing, /49만원/);
-  assert.match(pricing, /129만원/);
-  assert.match(pricing, /300만원/);
-});
-
-test('요금제 v3: GEO 패키지 3종과 단품표가 있다', () => {
-  for (const [name, price] of [['GEO 베이직', '149만원'], ['GEO 플러스', '349만원'], ['GEO 글로벌', '700만원~']]) {
-    assert.match(pricing, new RegExp(name), `패키지 누락: ${name}`);
+test('요금제 페이지가 제안서 안내가(2026-12)와 같다', () => {
+  for (const [name, price] of [
+    ['무료 진단', '0원'],
+    ['GEO 모니터링', '500만원'],
+    ['인블로그 콘텐츠', '300만원'],
+    ['홈페이지 구축', '200만원'],
+    ['ChatGPT 광고 파일럿', '200만원'],
+    ['ChatGPT 광고 운영', '매체비의 15%'],
+  ]) {
+    assert.match(pricing, new RegExp(name), `상품 누락: ${name}`);
     assert.match(pricing, new RegExp(price), `금액 누락: ${price}`);
   }
-  for (const unit of ['인블로그 콘텐츠', '네이버 블로그', 'GEO 사이트 구축', '커뮤니티 콘텐츠']) {
-    assert.match(pricing, new RegExp(unit), `단품 누락: ${unit}`);
+  assert.match(pricing, /정상가 월 100만원/);
+  assert.match(pricing, /월 20편 · 편당 15만원/);
+  assert.match(pricing, /150만원/);
+  // 질문 100개를 AI 5곳에 매일 묻는다(네이버 AI 브리핑 포함)
+  assert.match(pricing, /질문 100개를 매일 자동 수집/);
+  assert.match(pricing, /네이버 AI 브리핑/);
+});
+
+test('예전 셀프 구독 요금이 남지 않았다', () => {
+  for (const old of ['스타터', '그로스', 'GEO 베이직', 'GEO 플러스', '49만원', '129만원', '149만원', '349만원', '240만원', '490만원']) {
+    assert.equal(pricing.includes(old), false, `예전 요금 잔존: ${old}`);
   }
-  // 확산 단품은 20건 단위 벌크로만 판다
-  for (const bulk of ['100만원', '160만원', '350만원']) {
-    assert.match(pricing, new RegExp(bulk), `확산 20건 가격 누락: ${bulk}`);
-  }
-  assert.match(pricing, /20편 · 편당 5만원/);
-  assert.match(pricing, /20건 · 건당 8만원/);
-  // 인블로그 단품도 20편 벌크
-  assert.match(pricing, /20편 · 편당 12만원/);
-  assert.match(pricing, /240만원/);
-  assert.match(pricing, /300만원/);
-  assert.equal(pricing.includes('최소 월 4편'), false, '인블로그 편당 판매 문구 잔존');
-  // 스타터도 네이버를 본다(해외 툴 €8 애드온 출시 대응, 2026-09-29)
-  assert.match(pricing, /네이버 AI 브리핑 주 1회 측정/);
 });
 
 test('요금제 근거 문서의 내부 정보가 랜딩에 새지 않았다', () => {
