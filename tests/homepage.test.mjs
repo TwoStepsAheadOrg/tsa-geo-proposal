@@ -26,10 +26,10 @@ const trackers = Object.fromEntries(
 );
 
 // ── 홈 ──────────────────────────────────────────────
-test('히어로가 매일 측정 메시지를 담고 있다 (2026-12-07)', () => {
-  assert.match(html, /매일 재니까, 고친 게/);
-  assert.match(html, /통했는지 다음 날 압니다/);
-  assert.match(html, /질문 100개를 ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에 매일 묻습니다/);
+test('히어로가 브랜드 언급까지 매일 측정 메시지를 담고 있다 (2026-12-07)', () => {
+  assert.match(html, /AI가 우리 브랜드를 언급할 때까지/);
+  assert.match(html, /매일 측정하고 최적화합니다/);
+  assert.doesNotMatch(html, /매일 재니까/);
 });
 
 test('구 포지셔닝(콘텐츠 발행 도구) 문구가 남아 있지 않다', () => {
@@ -100,9 +100,9 @@ test('ko.html이 index.html과 동일하다', () => {
 // ── 다국어 ──────────────────────────────────────────
 test('EN/JA가 각자 언어로 렌더된다', () => {
   assert.match(en, /<html lang="en"/);
-  assert.match(en, /AI search analytics/);
+  assert.match(en, /Until AI mentions your brand/);
   assert.match(ja, /<html lang="ja"/);
-  assert.match(ja, /AI検索アナリティクス/);
+  assert.match(ja, /AIがブランドに言及するまで/);
 });
 
 test('EN/JA도 문제·대안 섹션을 갖는다 (한국어판과 동일 구조)', () => {
