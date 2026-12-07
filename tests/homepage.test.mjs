@@ -26,10 +26,10 @@ const trackers = Object.fromEntries(
 );
 
 // ── 홈 ──────────────────────────────────────────────
-test('히어로가 새 포지셔닝을 담고 있다', () => {
-  assert.match(html, /마케팅팀을 위한/);
-  assert.match(html, /AI 검색 분석/);
-  assert.match(html, /가시성·포지션·감성/);
+test('히어로가 매일 측정 메시지를 담고 있다 (2026-12-07)', () => {
+  assert.match(html, /매일 재니까, 고친 게/);
+  assert.match(html, /통했는지 다음 날 압니다/);
+  assert.match(html, /질문 100개를 ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에 매일 묻습니다/);
 });
 
 test('구 포지셔닝(콘텐츠 발행 도구) 문구가 남아 있지 않다', () => {
