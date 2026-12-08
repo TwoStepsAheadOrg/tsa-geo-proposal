@@ -9,6 +9,7 @@
 - [요금제 및 무료 진단](https://www.plurank.com/pricing) — GEO 모니터링은 질문 100개를 ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에 매일 묻고 주차별로 보고하며, 정상가 월 100만원, 6개월 계약 시 500만원입니다. 인블로그 콘텐츠는 월 20편 300만원, 홈페이지 구축은 200만원(디자인 150만원 별도), ChatGPT 광고는 6주 파일럿 200만원과 월 운영 매체비의 15%입니다. 부가세는 별도이며 최신 제공 범위와 가격은 요금제 페이지에서 확인할 수 있습니다.
 - [GEO 대행 서비스](https://www.plurank.com/geo-agency): 질문 설계, 기준선 측정, 홈페이지·블로그 개선, 매일 재측정과 주간 보고까지 맡는 대행 범위와 측정 조건, 가격.
 - [국내 GEO 대행사 비교](https://www.plurank.com/blog/geo-agency-comparison-2026): 2026년 11월 27일~12월 7일 AI 5곳의 대행사 추천 답변 226개에서 업체별 언급 횟수와 추천 근거를 집계한 자료.
+- [GEO란? SEO와 다른 점](https://www.plurank.com/blog/what-is-geo): GEO(생성형 엔진 최적화)의 뜻, SEO와의 차이, AI가 브랜드를 고를 때 근거로 쓴 페이지 유형, GEO를 시작하는 순서.
 - [Perplexity 인용 추적](https://www.plurank.com/tracker/perplexity-tracker) · [ChatGPT 브랜드 추적](https://www.plurank.com/tracker/chatgpt-tracker) · [네이버 AI 브리핑 추적](https://www.plurank.com/tracker/naver-ai-briefing-tracker)
 - [병원 GEO](https://www.plurank.com/industries/hospital) · [법무법인 GEO](https://www.plurank.com/industries/law-firm) — 업종별 질문과 관측 예시.
 - [ChatGPT 광고 운영 및 상담](https://www.plurank.com/chatgpt-ads) — 유료 광고의 준비, 집행, 성과 보고와 상담 범위.

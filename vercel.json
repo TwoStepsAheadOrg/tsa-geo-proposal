@@ -4,20 +4,85 @@
     {
       "source": "/blog/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/blog/", "destination": "/blog", "permanent": true },
-    { "source": "/dashboard", "destination": "https://dashboard.plurank.com", "permanent": false },
-    { "source": "/login", "destination": "https://dashboard.plurank.com/login", "permanent": false }
+    {
+      "source": "/blog/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/dashboard",
+      "destination": "https://dashboard.plurank.com",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "https://dashboard.plurank.com/login",
+      "permanent": false
+    },
+    {
+      "source": "/blog/what-is-geo-generative-engine-optimization-strategy-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/generative-engine-optimization-definition-and-seo-differences-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/marketing-budget-efficiency-seo-vs-geo-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-ranking-optimization-factors-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/chatgpt-search-optimization-geo-strategy-2026",
+      "destination": "/tracker/chatgpt-tracker",
+      "permanent": true
+    },
+    {
+      "source": "/blog/chatgpt-brand-exposure-strategy-geo-2026",
+      "destination": "/tracker/chatgpt-tracker",
+      "permanent": true
+    },
+    {
+      "source": "/blog/perplexity-search-marketing-2026-geo-guide",
+      "destination": "/tracker/perplexity-tracker",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/blog", "destination": "/api/blog-index?lang=ko" },
-    { "source": "/blog/en", "destination": "/api/blog-index?lang=en" },
-    { "source": "/blog/ja", "destination": "/api/blog-index?lang=ja" },
-    { "source": "/blog/sitemap.xml", "destination": "/api/blog-sitemap" },
-    { "source": "/blog/:slug", "destination": "/api/blog-post?slug=:slug" }
+    {
+      "source": "/blog",
+      "destination": "/api/blog-index?lang=ko"
+    },
+    {
+      "source": "/blog/en",
+      "destination": "/api/blog-index?lang=en"
+    },
+    {
+      "source": "/blog/ja",
+      "destination": "/api/blog-index?lang=ja"
+    },
+    {
+      "source": "/blog/sitemap.xml",
+      "destination": "/api/blog-sitemap"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog-post?slug=:slug"
+    }
   ]
 }
