@@ -61,6 +61,186 @@
       "source": "/blog/perplexity-search-marketing-2026-geo-guide",
       "destination": "/tracker/perplexity-tracker",
       "permanent": true
+    },
+    {
+      "source": "/blog/global-geo-strategy-ai-search-optimization-plurank-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aeo-optimization-strategy-plurank-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/social-data-analysis-tools-comparison-2026-plurank",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-analysis-tools-2026-geo-guide",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/build-trust-signals-for-ai-agent-recommendations-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/long-tail-keyword-strategy-vs-short-tail-conversion-rates-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/long-tail-keyword-discovery-geo-strategy-2026-guide",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/marketing-agency-ai-report-solution-2026-guide",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/geo-marketing-ai-search-optimization-strategy-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-ai-brand-positioning-strategy-plurank-geo",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/manual-seo-vs-automation-tools-2026-guide",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-visibility-report-geo-strategy-2026-plurank",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-competitor-comparison-2026-geo-plurank",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-ai-search-engine-optimization-strategy-geo-guide",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-visibility-measurement-guide-2026",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/b2b-saas-ai-answer-share-geo-strategy-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/brand-trust-signal-management-strategy-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-share-analysis-2026-geo-strategy",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-answer-exposure-strategy-2026-geo-guide",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/generative-engine-optimization-strategy-plurank-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-position-tracking-2026-guide",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-global-seo-geo-tools-alternatives-2026",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-competitor-analysis-tools-2026",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/brand-mention-tracking-2026-ai-geo-strategy",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/global-ai-search-tracking-2026-geo-strategy",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/geo-solution-cost-vs-seo-agency-fees-2026-comparison",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-answer-source-analysis-geo-strategy-2026",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-data-analysis-geo-strategy-2026",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-content-strategy-for-ai-search-environment-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/plurank-ad-cost-reduction-case-studies-2026",
+      "destination": "/blog/geo-case-studies-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-exposure-report-2026-geo-strategy",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/geo-vs-search-ads-efficiency-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/chatgpt-search-brand-data-optimization-geo-strategy-2026",
+      "destination": "/tracker/chatgpt-tracker",
+      "permanent": true
+    },
+    {
+      "source": "/blog/google-sge-vs-bing-ai-search-market-share-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
+    },
+    {
+      "source": "/blog/plurank-vs-global-geo-tools-comparison-2026",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-search-content-strategy-geo-2026",
+      "destination": "/blog/what-is-geo",
+      "permanent": true
     }
   ],
   "rewrites": [
