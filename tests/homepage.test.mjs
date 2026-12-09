@@ -134,8 +134,8 @@ test('요금제 페이지가 제안서 안내가(2026-12)와 같다', () => {
   assert.match(pricing, /정상가 월 100만원/);
   assert.match(pricing, /월 20편 · 편당 15만원/);
   assert.match(pricing, /150만원/);
-  // 질문 100개를 AI 5곳에 매일 묻는다(네이버 AI 브리핑 포함)
-  assert.match(pricing, /질문 100개를 매일 자동 수집/);
+  // 질문 30개를 AI 5곳에 매일 묻는다(네이버 AI 브리핑 포함)
+  assert.match(pricing, /질문 30개를 매일 자동 수집/);
   assert.match(pricing, /네이버 AI 브리핑/);
 });
 
