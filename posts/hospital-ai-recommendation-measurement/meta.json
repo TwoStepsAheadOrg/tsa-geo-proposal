@@ -1,0 +1,16 @@
+{
+  "slug": "hospital-ai-recommendation-measurement",
+  "date": "2026-12-10",
+  "category": "병원 GEO",
+  "tags": ["병원 GEO", "병원 AI 검색", "AI 추천 측정", "의료광고", "네이버 AI 브리핑"],
+  "reading_time": 6,
+  "author": {
+    "type": "Organization",
+    "name_ko": "플루랭크",
+    "title_ko": "주식회사 투스텝스어헤드",
+    "avatar_initial": "P"
+  },
+  "title_ko": "우리 병원이 AI에서 얼마나 추천되는지 재는 법, 측정 업체에 물어볼 것",
+  "subtitle_ko": "환자가 ChatGPT·Gemini·네이버 AI 브리핑에 병원을 물을 때 우리 병원이 나오는지 재는 방법과, 측정 업체를 고를 때 문서로 받아 봐야 할 항목을 정리했습니다.",
+  "description_ko": "병원 AI 추천 노출을 측정하는 방법을 설명합니다. 질문 설계, 측정할 AI, 측정 주기, 언급과 인용의 구분, 네이버 AI 브리핑 미표시 처리, 전후 비교 기준과 측정 업체에 확인할 항목을 실제 측정 데이터와 함께 적었습니다."
+}

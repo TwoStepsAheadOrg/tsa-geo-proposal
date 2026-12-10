@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT·Gemini가 경쟁사보다 우리를 얼마나 추천하는지 매일 재는 법 · Plurank Blog</title>
+<meta name="description" content="ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에서 우리 브랜드와 경쟁사의 추천 비율을 매일 측정하는 방법입니다. 질문 설계, 언급률·인용률·점유율 정의, AI별로 따로 봐야 하는 이유, 측정 툴을 고를 때 확인할 항목을 실제 데이터로 설명합니다.">
+<meta name="author" content="플루랭크 (주식회사 투스텝스어헤드)">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="theme-color" content="#0a0a0a">
+
+<link rel="canonical" href="https://www.plurank.com/blog/ai-share-of-voice-daily-tracking/">
+<link rel="alternate" hreflang="ko" href="https://www.plurank.com/blog/ai-share-of-voice-daily-tracking/">
+<link rel="alternate" hreflang="x-default" href="https://www.plurank.com/blog/ai-share-of-voice-daily-tracking/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="ChatGPT·Gemini가 경쟁사보다 우리를 얼마나 추천하는지 매일 재는 법">
+<meta property="og:description" content="ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에서 우리 브랜드와 경쟁사의 추천 비율을 매일 측정하는 방법입니다. 질문 설계, 언급률·인용률·점유율 정의, AI별로 따로 봐야 하는 이유, 측정 툴을 고를 때 확인할 항목을 실제 데이터로 설명합니다.">
+<meta property="og:url" content="https://www.plurank.com/blog/ai-share-of-voice-daily-tracking/">
+<meta property="og:site_name" content="Plurank">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://www.plurank.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ChatGPT·Gemini가 경쟁사보다 우리를 얼마나 추천하는지 매일 재는 법">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:author" content="플루랭크">
+<meta property="article:section" content="GEO 측정">
+<meta property="article:tag" content="AI 점유율"><meta property="article:tag" content="경쟁사 비교"><meta property="article:tag" content="AI 검색 모니터링"><meta property="article:tag" content="브랜드 언급 추적"><meta property="article:tag" content="GEO 모니터링">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChatGPT·Gemini가 경쟁사보다 우리를 얼마나 추천하는지 매일 재는 법">
+<meta name="twitter:description" content="ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에서 우리 브랜드와 경쟁사의 추천 비율을 매일 측정하는 방법입니다. 질문 설계, 언급률·인용률·점유율 정의, AI별로 따로 봐야 하는 이유, 측정 툴을 고를 때 확인할 항목을 실제 데이터로 설명합니다.">
+<meta name="twitter:image" content="https://www.plurank.com/og-image.png">
+
+<!-- Favicons -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Schema.org -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT·Gemini가 경쟁사보다 우리를 얼마나 추천하는지 매일 재는 법", "description": "ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에서 우리 브랜드와 경쟁사의 추천 비율을 매일 측정하는 방법입니다. 질문 설계, 언급률·인용률·점유율 정의, AI별로 따로 봐야 하는 이유, 측정 툴을 고를 때 확인할 항목을 실제 데이터로 설명합니다.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "ko", "wordCount": 488, "timeRequired": "PT6M", "author": {"@type": "Organization", "name": "플루랭크", "url": "https://www.plurank.com"}, "publisher": {"@type": "Organization", "name": "Plurank", "url": "https://www.plurank.com", "logo": {"@type": "ImageObject", "url": "https://www.plurank.com/logo-square.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.plurank.com/blog/ai-share-of-voice-daily-tracking/"}, "articleSection": "GEO 측정", "keywords": "AI 점유율, 경쟁사 비교, AI 검색 모니터링, 브랜드 언급 추적, GEO 모니터링", "image": ["https://www.plurank.com/og-image.png"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.plurank.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.plurank.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT·Gemini가 경쟁사보다 우리를 얼마나 추천하는지 매일 재는 법", "item": "https://www.plurank.com/blog/ai-share-of-voice-daily-tracking/"}]}</script>
+
+<!-- Vercel Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg-soft: #101010;
+  --surface: #161616;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.16);
+  --text: #f5f5f5;
+  --text-soft: rgba(255,255,255,0.78);
+  --text-mute: rgba(255,255,255,0.50);
+  --text-faint: rgba(255,255,255,0.28);
+  --warm: #d6d3c7;
+  --warm-soft: #b8b3a3;
+  --highlight: #f59e0b;
+  --f-display: 'Fraunces', 'Noto Serif KR', Georgia, serif;
+  --f-sans: 'Geist', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-mono: 'Geist Mono', 'SF Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+em, i, cite, address, dfn { font-style: normal; }
+body {
+  font-family: var(--f-sans); background: var(--bg); color: var(--text);
+  font-weight: 400; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all; overflow-wrap: break-word;
+  font-feature-settings: "ss01", "cv11";
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--warm); color: var(--bg); }
+
+/* ===== NAV (matches main site) ===== */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(10,10,10,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border); padding: 22px 32px;
+}
+.nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nav-brand { display: flex; align-items: center; width: 132px; }
+.nav-brand img { width: 100%; height: auto; display: block; opacity: 0.95; }
+.nav-links { display: flex; align-items: center; gap: 28px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mute); }
+.nav-links a, .nav-menu-trigger { transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active, .nav-menu:hover .nav-menu-trigger { color: var(--text); }
+.nav-menu { position: relative; display: inline-flex; align-items: center; padding: 8px 0; }
+.nav-dropdown {
+  position: absolute; left: -18px; top: calc(100% + 8px); width: 238px; padding: 10px;
+  background: rgba(18,18,18,0.96); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.38); opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+}
+.nav-menu:hover .nav-dropdown, .nav-menu:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-dropdown a { display: grid; gap: 2px; padding: 12px; border-radius: 6px; letter-spacing: 0; text-transform: none; }
+.nav-dropdown a:hover { background: rgba(255,255,255,0.06); }
+.nav-dropdown span { font-family: var(--f-sans); font-size: 14px; font-weight: 700; color: var(--text); }
+.nav-dropdown small { font-family: var(--f-sans); font-size: 12px; color: var(--text-mute); }
+.nav-meta { display: flex; align-items: center; gap: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-mute); }
+.nav-meta a { transition: color 0.2s; }
+.nav-meta a.active { color: var(--text); }
+.nav-meta a:hover { color: var(--text); }
+@media (max-width: 900px) { .nav-links { display: none; } }
+
+/* ===== ARTICLE LAYOUT ===== */
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 80px 24px 80px; position: relative; }
+
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 56px;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-mute); transition: color 0.2s, transform 0.2s;
+}
+.back-link:hover { color: var(--text); transform: translateX(-3px); }
+
+.article-header { margin-bottom: 56px; padding-bottom: 44px; border-bottom: 1px solid var(--border); position: relative; }
+/* subtle warm accent on header */
+.article-header::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; width: 64px; height: 1px;
+  background: var(--warm);
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text-mute); margin-bottom: 28px;
+}
+.eyebrow::before { content: ""; display: inline-block; width: 24px; height: 1px; background: var(--warm); }
+
+h1.article-title {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(34px, 5.4vw, 60px); line-height: 1.06; letter-spacing: -0.026em;
+  font-variation-settings: "opsz" 144; margin: 0 0 24px; color: var(--text);
+}
+.article-title em { font-style: italic; font-weight: 400; color: var(--warm); font-variation-settings: "opsz" 144; }
+
+.article-subtitle {
+  font-family: var(--f-sans); font-size: 18px; line-height: 1.65;
+  color: var(--text-soft); font-weight: 400; margin: 0 0 36px;
+  max-width: 660px;
+}
+
+.article-meta {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--text-mute);
+  padding-top: 22px; border-top: 1px solid var(--border);
+}
+.author-row { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--warm); color: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-display); font-weight: 400; font-size: 15px;
+  font-variation-settings: "opsz" 60;
+}
+.author-name { font-family: var(--f-sans); font-size: 13px; color: var(--text); font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1.2; }
+.author-title { font-size: 10px; color: var(--text-mute); letter-spacing: 0.06em; margin-top: 2px; }
+.meta-sep { color: var(--text-faint); }
+
+/* ===== TOC ===== */
+.toc {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; padding: 22px 26px; margin: 0 0 48px;
+}
+.toc-title {
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-mute); margin-bottom: 14px;
+}
+.toc ol { margin: 0; padding-left: 22px; color: var(--text-soft); font-size: 14px; list-style: decimal; counter-reset: toc; }
+.toc ol li { margin: 8px 0; padding-left: 6px; }
+.toc a { color: var(--text-soft); transition: color 0.2s, padding-left 0.2s; display: inline-block; }
+.toc a:hover { color: var(--warm); padding-left: 4px; }
+
+/* ===== BODY ===== */
+article.body { font-family: var(--f-sans); font-size: 17px; line-height: 1.82; color: var(--text-soft); }
+article.body h2 {
+  font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(24px, 3vw, 32px); line-height: 1.22; letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 96;
+  margin: 64px 0 20px; color: var(--text);
+}
+article.body h3 {
+  font-family: var(--f-sans); font-weight: 500;
+  font-size: 19px; line-height: 1.4; letter-spacing: -0.005em;
+  margin: 40px 0 14px; color: var(--text);
+}
+article.body p { margin: 0 0 24px; }
+article.body strong { color: var(--text); font-weight: 500; }
+article.body em { color: var(--warm); font-style: italic; }
+article.body ul, article.body ol { margin: 0 0 28px; padding-left: 24px; }
+article.body li { margin: 10px 0; color: var(--text-soft); }
+article.body li::marker { color: var(--text-mute); }
+article.body blockquote {
+  margin: 32px 0; padding: 20px 28px;
+  border-left: 2px solid var(--warm); background: var(--surface);
+  color: var(--text); font-family: var(--f-display); font-style: italic; font-weight: 300;
+  font-size: 19px; line-height: 1.55; font-variation-settings: "opsz" 96;
+  border-radius: 2px;
+}
+article.body a {
+  color: var(--warm); border-bottom: 1px solid var(--border-strong);
+  transition: border-color 0.15s, color 0.15s;
+}
+article.body a:hover { border-bottom-color: var(--warm); color: var(--text); }
+article.body hr { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+article.body code {
+  font-family: var(--f-mono); font-size: 0.92em;
+  background: var(--surface); padding: 2px 8px; border-radius: 3px;
+  border: 1px solid var(--border); color: var(--warm);
+}
+
+/* ===== TAGS & ORIGIN ===== */
+.tags-row {
+  margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border);
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-mute);
+}
+.tags-row .tag {
+  display: inline-block; margin-right: 6px; margin-bottom: 6px;
+  padding: 5px 12px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; color: var(--text-soft);
+  transition: border-color 0.2s, color 0.2s;
+}
+.tags-row .tag:hover { border-color: var(--border-strong); color: var(--text); }
+
+.medium-origin {
+  margin-top: 28px; font-family: var(--f-mono); font-size: 11px;
+  letter-spacing: 0.04em; color: var(--text-mute);
+}
+.medium-origin a { color: var(--warm); border-bottom: 1px solid rgba(214,211,199,0.3); }
+
+/* ===== CTA ===== */
+.cta-card {
+  margin: 80px 0 0; padding: 56px 44px;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--bg-soft) 100%);
+  border: 1px solid var(--border); border-radius: 4px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-card::before {
+  content: ""; position: absolute; top: -100px; right: -100px; width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(245,158,11,0.10) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-card h2 {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(24px, 3.4vw, 32px); line-height: 1.22; letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 96;
+  margin: 0 0 14px; color: var(--text); position: relative;
+}
+.cta-card h2 em { font-style: italic; color: var(--warm); }
+.cta-card p { font-size: 15px; color: var(--text-soft); margin: 0 0 28px; line-height: 1.65; position: relative; }
+.cta-card .btn {
+  display: inline-flex; align-items: center; gap: 10px; position: relative;
+  padding: 14px 28px; background: var(--warm); color: var(--bg);
+  border-radius: 999px; font-family: var(--f-mono); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 0 0 rgba(214,211,199,0);
+}
+.cta-card .btn:hover {
+  background: var(--text); transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(245,245,245,0.10);
+}
+
+/* ===== FOOTER ===== */
+footer.footer {
+  padding: 72px 32px 56px; text-align: center;
+  border-top: 1px solid var(--border); margin-top: 80px;
+  font-family: var(--f-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--text-faint);
+}
+footer.footer .footer-lead {
+  font-family: var(--f-display); font-weight: 300; font-style: italic;
+  font-size: 16px; color: var(--text-soft); letter-spacing: -0.01em;
+  margin-bottom: 14px; font-variation-settings: "opsz" 60;
+}
+footer.footer a { color: var(--text-mute); border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
+footer.footer a:hover { color: var(--text); border-color: var(--text-mute); }
+
+/* ===== Reveal animation ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.article-header > *, .toc, article.body { animation: fadeUp 0.6s ease-out backwards; }
+.article-header .eyebrow { animation-delay: 0.05s; }
+.article-header h1 { animation-delay: 0.1s; }
+.article-header .article-subtitle { animation-delay: 0.18s; }
+.article-header .article-meta { animation-delay: 0.26s; }
+.toc { animation-delay: 0.34s; }
+article.body { animation-delay: 0.42s; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand" aria-label="Plurank home">
+      <img src="/logo-wordmark.png" alt="Plurank AI Discovery AdTech" width="600" height="172">
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <div class="nav-menu">
+        <a href="/content/insta-toon" class="nav-menu-trigger">Content</a>
+        <div class="nav-dropdown" aria-label="Content services">
+          <a href="/content/insta-toon"><span>Insta Toon</span><small>Instagram webtoon production</small></a>
+          <a href="/content/youtube-shorts"><span>Youtube Shorts</span><small>Shorts and Reels video ads</small></a>
+        </div>
+      </div>
+      <a href="/blog/" class="active">Journal</a>
+    </div>
+    <div class="nav-meta">
+      <a href="https://www.plurank.com/blog/ai-share-of-voice-daily-tracking/" class="active">KO</a>
+    </div>
+  </div>
+</nav>
+
+<div class="article-wrap">
+  <a href="/blog/" class="back-link">← Journal 전체 보기</a>
+
+  <header class="article-header">
+    <div class="eyebrow">GEO 측정 · 2026-12-10</div>
+    <h1 class="article-title">ChatGPT·Gemini가 경쟁사보다 우리를 얼마나 추천하는지 매일 재는 법</h1>
+    <p class="article-subtitle">AI 답변 속 경쟁사 대비 점유율을 재려면 질문 설계, 측정 주기, 지표 정의가 먼저입니다. 같은 질문을 매일 물어 본 데이터로 하루 결과가 얼마나 흔들리는지와 볼 지표를 정리했습니다.</p>
+    <div class="article-meta">
+      <div class="author-row">
+        <div class="author-avatar">P</div>
+        <div>
+          <div class="author-name">플루랭크</div>
+          <div class="author-title">주식회사 투스텝스어헤드</div>
+        </div>
+      </div>
+      <span class="meta-sep">·</span>
+      <span>6분 읽기</span>
+    </div>
+  </header>
+
+  <aside class="toc"><div class="toc-title">목차</div><ol><li><a href="#하루-결과는-얼마나-흔들리나">하루 결과는 얼마나 흔들리나</a></li><li><a href="#측정-설계">측정 설계</a></li><li><a href="#볼-지표-네-가지">볼 지표 네 가지</a></li><li><a href="#측정-툴을-고를-때-확인할-것">측정 툴을 고를 때 확인할 것</a></li></ol></aside>
+
+  <article class="body">
+    <p>&quot;ChatGPT가 경쟁사는 추천하는데 우리는 안 나와요.&quot; 이 말을 확인하려면 AI 답변 속 점유율을 재야 합니다. 같은 질문을 여러 AI에 반복해서 묻고, 우리와 경쟁사가 각각 몇 번 나왔는지 세는 일입니다. 방법은 단순하지만, 질문을 어떻게 만들고 얼마나 자주 재느냐에 따라 결과가 크게 달라집니다.</p>
+<h2 id="하루-결과는-얼마나-흔들리나">하루 결과는 얼마나 흔들리나</h2>
+<p>플루랭크는 GEO 관련 질문 11개를 ChatGPT, Gemini, Perplexity, 구글 AI 개요, 네이버 AI 브리핑에 매일 묻고 있습니다. 2026년 12월 1일~10일 데이터로, 같은 질문을 같은 AI에 이틀 연속 물었을 때 답변이 인용한 사이트가 얼마나 겹치는지 계산했습니다.</p>
+<ul>
+<li>Gemini: 평균 13%</li>
+<li>ChatGPT: 평균 22%</li>
+<li>Perplexity: 평균 25%</li>
+<li>구글 AI 개요: 평균 36%</li>
+<li>네이버 AI 브리핑: 평균 55%</li>
+</ul>
+<p>어제 인용된 사이트 중 오늘도 인용된 사이트가 ChatGPT는 다섯 곳 중 한 곳 정도라는 뜻입니다. 브랜드 언급도 비슷하게 움직입니다. &quot;GEO 모니터링 툴 추천해줘&quot;라는 질문에서 Gemini는 10일 중 5일만 플루랭크를 언급했습니다. 같은 회사의 레딧 마케팅 서비스는 ChatGPT에서 어떤 주에는 답변 5개 중 1개, 2주 뒤에는 7개 중 6개에서 언급됐습니다.</p>
+<p>그래서 &quot;어제 물어보니 경쟁사만 나왔다&quot;는 한 번의 결과로는 판단할 수 없습니다. 매일 모아 주 단위 비율로 봐야 합니다.</p>
+<h2 id="측정-설계">측정 설계</h2>
+<h3 id="질문-브랜드-이름-없이-구매-직전-질문으로">질문: 브랜드 이름 없이, 구매 직전 질문으로</h3>
+<ul>
+<li>추천 질문: &quot;AI 검색 모니터링 툴 추천해줘&quot;</li>
+<li>비교 질문: &quot;국내에서 만든 GEO 모니터링 서비스 중 마케팅팀이 쓸 만한 곳은?&quot;</li>
+<li>문제 해결 질문: &quot;챗GPT에 우리 회사 나오게 하려면 어떻게 해?&quot;</li>
+</ul>
+<p>질문에 우리 브랜드 이름을 넣으면 거의 항상 우리가 나오므로 점유율을 잴 수 없습니다. 고객이 아직 업체를 정하지 않은 상태에서 묻는 질문으로 20~30개를 만듭니다.</p>
+<h3 id="브랜드-표기-별칭까지-등록">브랜드 표기: 별칭까지 등록</h3>
+<p>한글명, 영문명, 띄어쓰기 변형, 도메인을 모두 등록해야 놓치지 않습니다. 플루랭크라면 &quot;플루랭크&quot;, &quot;Plurank&quot;, &quot;plurank.com&quot;을 함께 셉니다. 경쟁사도 같은 방식으로 3~5곳을 정합니다.</p>
+<h3 id="ai-따로-본다">AI: 따로 본다</h3>
+<p>AI마다 고르는 브랜드가 다르고 반응 속도도 다릅니다. 플루랭크가 12월 7일 서비스 범위와 가격 페이지를 공개한 뒤 12월 8일~10일 언급을 AI별로 보면 Perplexity 33개 답변 중 11개, Gemini 3개, ChatGPT·구글 AI 개요·네이버 AI 브리핑은 0개였습니다. 다섯 곳을 합친 평균만 보면 &quot;조금 올랐다&quot;로 보이지만, 실제로는 한 곳만 움직인 것입니다.</p>
+<h2 id="볼-지표-네-가지">볼 지표 네 가지</h2>
+<ol>
+<li><strong>언급률</strong>: 답변 본문에 브랜드가 나온 비율</li>
+<li><strong>인용률</strong>: 답변의 출처 링크에 우리 사이트가 들어간 비율</li>
+<li><strong>점유율</strong>: 전체 답변에서 우리와 경쟁사가 언급된 횟수 중 우리의 비중</li>
+<li><strong>경쟁사만 나온 질문</strong>: 경쟁사는 언급되고 우리는 빠진 질문 목록</li>
+</ol>
+<p>네 번째가 가장 실무에 쓸모 있습니다. 경쟁사만 나온 질문을 열어 그 답변이 어떤 페이지를 인용했는지 보면, 우리에게 없는 페이지가 무엇인지 바로 보입니다.</p>
+<p>네이버 AI 브리핑은 질문에 따라 브리핑이 아예 뜨지 않습니다. 12월 1일~10일 98건 중 30건이 그랬습니다. 이런 날은 0이 아니라 &quot;미표시&quot;로 따로 세야 합니다.</p>
+<h2 id="측정-툴을-고를-때-확인할-것">측정 툴을 고를 때 확인할 것</h2>
+<ul>
+<li>매일 재는지, 주 1~2회인지</li>
+<li>측정 AI에 네이버 AI 브리핑이 들어가는지</li>
+<li>Gemini가 기본 범위인지 추가 옵션인지</li>
+<li>언급과 인용을 나눠 보여 주는지</li>
+<li>답변 원문과 인용 URL을 보관해 다시 열어 볼 수 있는지</li>
+<li>경쟁사만 나온 질문을 따로 뽑아 주는지</li>
+<li>AI별 수치를 합치지 않고 따로 보여 주는지</li>
+</ul>
+<p>플루랭크는 질문 30개를 위 5개 AI에 매일 묻고, 답변 원문과 인용 URL, 화면 캡처를 보관해 주차별 보고서로 정리합니다. <a href="https://www.plurank.com/geo-agency" rel="noopener">GEO 모니터링 범위와 가격</a></p>
+<p>측정한 뒤 무엇을 고쳤는지와 전후 결과는 <a href="https://www.plurank.com/blog/geo-case-studies-2026" rel="noopener">GEO 사례</a>에 정리했습니다.</p>
+  </article>
+
+  <div class="tags-row"><span class="tag">AI 점유율</span> · <span class="tag">경쟁사 비교</span> · <span class="tag">AI 검색 모니터링</span> · <span class="tag">브랜드 언급 추적</span> · <span class="tag">GEO 모니터링</span></div>
+
+
+  <div class="cta-card">
+    <h2>AI 답변 안의 우리 브랜드를 <em>직접 확인</em>하세요</h2>
+    <p>추적할 고객 질문과 필요한 플랫폼을 플루랭크 팀과 상의하세요.</p>
+    <a href="/#contact" class="btn">도입 상담 <span style="font-family:var(--f-display);font-style:italic;">→</span></a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-lead">플루랭크 · 주식회사 투스텝스어헤드</div>
+  © 2026 TwoStepsAhead Inc · <a href="mailto:glenn.kim@twostepsahead.co.kr">glenn.kim@twostepsahead.co.kr</a> · <a href="/privacy">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

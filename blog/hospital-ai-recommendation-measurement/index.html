@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 병원이 AI에서 얼마나 추천되는지 재는 법, 측정 업체에 물어볼 것 · Plurank Blog</title>
+<meta name="description" content="병원 AI 추천 노출을 측정하는 방법을 설명합니다. 질문 설계, 측정할 AI, 측정 주기, 언급과 인용의 구분, 네이버 AI 브리핑 미표시 처리, 전후 비교 기준과 측정 업체에 확인할 항목을 실제 측정 데이터와 함께 적었습니다.">
+<meta name="author" content="플루랭크 (주식회사 투스텝스어헤드)">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="theme-color" content="#0a0a0a">
+
+<link rel="canonical" href="https://www.plurank.com/blog/hospital-ai-recommendation-measurement/">
+<link rel="alternate" hreflang="ko" href="https://www.plurank.com/blog/hospital-ai-recommendation-measurement/">
+<link rel="alternate" hreflang="x-default" href="https://www.plurank.com/blog/hospital-ai-recommendation-measurement/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="우리 병원이 AI에서 얼마나 추천되는지 재는 법, 측정 업체에 물어볼 것">
+<meta property="og:description" content="병원 AI 추천 노출을 측정하는 방법을 설명합니다. 질문 설계, 측정할 AI, 측정 주기, 언급과 인용의 구분, 네이버 AI 브리핑 미표시 처리, 전후 비교 기준과 측정 업체에 확인할 항목을 실제 측정 데이터와 함께 적었습니다.">
+<meta property="og:url" content="https://www.plurank.com/blog/hospital-ai-recommendation-measurement/">
+<meta property="og:site_name" content="Plurank">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://www.plurank.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="우리 병원이 AI에서 얼마나 추천되는지 재는 법, 측정 업체에 물어볼 것">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:author" content="플루랭크">
+<meta property="article:section" content="병원 GEO">
+<meta property="article:tag" content="병원 GEO"><meta property="article:tag" content="병원 AI 검색"><meta property="article:tag" content="AI 추천 측정"><meta property="article:tag" content="의료광고"><meta property="article:tag" content="네이버 AI 브리핑">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="우리 병원이 AI에서 얼마나 추천되는지 재는 법, 측정 업체에 물어볼 것">
+<meta name="twitter:description" content="병원 AI 추천 노출을 측정하는 방법을 설명합니다. 질문 설계, 측정할 AI, 측정 주기, 언급과 인용의 구분, 네이버 AI 브리핑 미표시 처리, 전후 비교 기준과 측정 업체에 확인할 항목을 실제 측정 데이터와 함께 적었습니다.">
+<meta name="twitter:image" content="https://www.plurank.com/og-image.png">
+
+<!-- Favicons -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Schema.org -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "우리 병원이 AI에서 얼마나 추천되는지 재는 법, 측정 업체에 물어볼 것", "description": "병원 AI 추천 노출을 측정하는 방법을 설명합니다. 질문 설계, 측정할 AI, 측정 주기, 언급과 인용의 구분, 네이버 AI 브리핑 미표시 처리, 전후 비교 기준과 측정 업체에 확인할 항목을 실제 측정 데이터와 함께 적었습니다.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "ko", "wordCount": 579, "timeRequired": "PT6M", "author": {"@type": "Organization", "name": "플루랭크", "url": "https://www.plurank.com"}, "publisher": {"@type": "Organization", "name": "Plurank", "url": "https://www.plurank.com", "logo": {"@type": "ImageObject", "url": "https://www.plurank.com/logo-square.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.plurank.com/blog/hospital-ai-recommendation-measurement/"}, "articleSection": "병원 GEO", "keywords": "병원 GEO, 병원 AI 검색, AI 추천 측정, 의료광고, 네이버 AI 브리핑", "image": ["https://www.plurank.com/og-image.png"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.plurank.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.plurank.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "우리 병원이 AI에서 얼마나 추천되는지 재는 법, 측정 업체에 물어볼 것", "item": "https://www.plurank.com/blog/hospital-ai-recommendation-measurement/"}]}</script>
+
+<!-- Vercel Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg-soft: #101010;
+  --surface: #161616;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.16);
+  --text: #f5f5f5;
+  --text-soft: rgba(255,255,255,0.78);
+  --text-mute: rgba(255,255,255,0.50);
+  --text-faint: rgba(255,255,255,0.28);
+  --warm: #d6d3c7;
+  --warm-soft: #b8b3a3;
+  --highlight: #f59e0b;
+  --f-display: 'Fraunces', 'Noto Serif KR', Georgia, serif;
+  --f-sans: 'Geist', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-mono: 'Geist Mono', 'SF Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+em, i, cite, address, dfn { font-style: normal; }
+body {
+  font-family: var(--f-sans); background: var(--bg); color: var(--text);
+  font-weight: 400; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all; overflow-wrap: break-word;
+  font-feature-settings: "ss01", "cv11";
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--warm); color: var(--bg); }
+
+/* ===== NAV (matches main site) ===== */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(10,10,10,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border); padding: 22px 32px;
+}
+.nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nav-brand { display: flex; align-items: center; width: 132px; }
+.nav-brand img { width: 100%; height: auto; display: block; opacity: 0.95; }
+.nav-links { display: flex; align-items: center; gap: 28px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mute); }
+.nav-links a, .nav-menu-trigger { transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active, .nav-menu:hover .nav-menu-trigger { color: var(--text); }
+.nav-menu { position: relative; display: inline-flex; align-items: center; padding: 8px 0; }
+.nav-dropdown {
+  position: absolute; left: -18px; top: calc(100% + 8px); width: 238px; padding: 10px;
+  background: rgba(18,18,18,0.96); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.38); opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+}
+.nav-menu:hover .nav-dropdown, .nav-menu:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-dropdown a { display: grid; gap: 2px; padding: 12px; border-radius: 6px; letter-spacing: 0; text-transform: none; }
+.nav-dropdown a:hover { background: rgba(255,255,255,0.06); }
+.nav-dropdown span { font-family: var(--f-sans); font-size: 14px; font-weight: 700; color: var(--text); }
+.nav-dropdown small { font-family: var(--f-sans); font-size: 12px; color: var(--text-mute); }
+.nav-meta { display: flex; align-items: center; gap: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-mute); }
+.nav-meta a { transition: color 0.2s; }
+.nav-meta a.active { color: var(--text); }
+.nav-meta a:hover { color: var(--text); }
+@media (max-width: 900px) { .nav-links { display: none; } }
+
+/* ===== ARTICLE LAYOUT ===== */
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 80px 24px 80px; position: relative; }
+
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 56px;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-mute); transition: color 0.2s, transform 0.2s;
+}
+.back-link:hover { color: var(--text); transform: translateX(-3px); }
+
+.article-header { margin-bottom: 56px; padding-bottom: 44px; border-bottom: 1px solid var(--border); position: relative; }
+/* subtle warm accent on header */
+.article-header::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; width: 64px; height: 1px;
+  background: var(--warm);
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text-mute); margin-bottom: 28px;
+}
+.eyebrow::before { content: ""; display: inline-block; width: 24px; height: 1px; background: var(--warm); }
+
+h1.article-title {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(34px, 5.4vw, 60px); line-height: 1.06; letter-spacing: -0.026em;
+  font-variation-settings: "opsz" 144; margin: 0 0 24px; color: var(--text);
+}
+.article-title em { font-style: italic; font-weight: 400; color: var(--warm); font-variation-settings: "opsz" 144; }
+
+.article-subtitle {
+  font-family: var(--f-sans); font-size: 18px; line-height: 1.65;
+  color: var(--text-soft); font-weight: 400; margin: 0 0 36px;
+  max-width: 660px;
+}
+
+.article-meta {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--text-mute);
+  padding-top: 22px; border-top: 1px solid var(--border);
+}
+.author-row { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--warm); color: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-display); font-weight: 400; font-size: 15px;
+  font-variation-settings: "opsz" 60;
+}
+.author-name { font-family: var(--f-sans); font-size: 13px; color: var(--text); font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1.2; }
+.author-title { font-size: 10px; color: var(--text-mute); letter-spacing: 0.06em; margin-top: 2px; }
+.meta-sep { color: var(--text-faint); }
+
+/* ===== TOC ===== */
+.toc {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; padding: 22px 26px; margin: 0 0 48px;
+}
+.toc-title {
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-mute); margin-bottom: 14px;
+}
+.toc ol { margin: 0; padding-left: 22px; color: var(--text-soft); font-size: 14px; list-style: decimal; counter-reset: toc; }
+.toc ol li { margin: 8px 0; padding-left: 6px; }
+.toc a { color: var(--text-soft); transition: color 0.2s, padding-left 0.2s; display: inline-block; }
+.toc a:hover { color: var(--warm); padding-left: 4px; }
+
+/* ===== BODY ===== */
+article.body { font-family: var(--f-sans); font-size: 17px; line-height: 1.82; color: var(--text-soft); }
+article.body h2 {
+  font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(24px, 3vw, 32px); line-height: 1.22; letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 96;
+  margin: 64px 0 20px; color: var(--text);
+}
+article.body h3 {
+  font-family: var(--f-sans); font-weight: 500;
+  font-size: 19px; line-height: 1.4; letter-spacing: -0.005em;
+  margin: 40px 0 14px; color: var(--text);
+}
+article.body p { margin: 0 0 24px; }
+article.body strong { color: var(--text); font-weight: 500; }
+article.body em { color: var(--warm); font-style: italic; }
+article.body ul, article.body ol { margin: 0 0 28px; padding-left: 24px; }
+article.body li { margin: 10px 0; color: var(--text-soft); }
+article.body li::marker { color: var(--text-mute); }
+article.body blockquote {
+  margin: 32px 0; padding: 20px 28px;
+  border-left: 2px solid var(--warm); background: var(--surface);
+  color: var(--text); font-family: var(--f-display); font-style: italic; font-weight: 300;
+  font-size: 19px; line-height: 1.55; font-variation-settings: "opsz" 96;
+  border-radius: 2px;
+}
+article.body a {
+  color: var(--warm); border-bottom: 1px solid var(--border-strong);
+  transition: border-color 0.15s, color 0.15s;
+}
+article.body a:hover { border-bottom-color: var(--warm); color: var(--text); }
+article.body hr { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+article.body code {
+  font-family: var(--f-mono); font-size: 0.92em;
+  background: var(--surface); padding: 2px 8px; border-radius: 3px;
+  border: 1px solid var(--border); color: var(--warm);
+}
+
+/* ===== TAGS & ORIGIN ===== */
+.tags-row {
+  margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border);
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-mute);
+}
+.tags-row .tag {
+  display: inline-block; margin-right: 6px; margin-bottom: 6px;
+  padding: 5px 12px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; color: var(--text-soft);
+  transition: border-color 0.2s, color 0.2s;
+}
+.tags-row .tag:hover { border-color: var(--border-strong); color: var(--text); }
+
+.medium-origin {
+  margin-top: 28px; font-family: var(--f-mono); font-size: 11px;
+  letter-spacing: 0.04em; color: var(--text-mute);
+}
+.medium-origin a { color: var(--warm); border-bottom: 1px solid rgba(214,211,199,0.3); }
+
+/* ===== CTA ===== */
+.cta-card {
+  margin: 80px 0 0; padding: 56px 44px;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--bg-soft) 100%);
+  border: 1px solid var(--border); border-radius: 4px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-card::before {
+  content: ""; position: absolute; top: -100px; right: -100px; width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(245,158,11,0.10) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-card h2 {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(24px, 3.4vw, 32px); line-height: 1.22; letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 96;
+  margin: 0 0 14px; color: var(--text); position: relative;
+}
+.cta-card h2 em { font-style: italic; color: var(--warm); }
+.cta-card p { font-size: 15px; color: var(--text-soft); margin: 0 0 28px; line-height: 1.65; position: relative; }
+.cta-card .btn {
+  display: inline-flex; align-items: center; gap: 10px; position: relative;
+  padding: 14px 28px; background: var(--warm); color: var(--bg);
+  border-radius: 999px; font-family: var(--f-mono); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 0 0 rgba(214,211,199,0);
+}
+.cta-card .btn:hover {
+  background: var(--text); transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(245,245,245,0.10);
+}
+
+/* ===== FOOTER ===== */
+footer.footer {
+  padding: 72px 32px 56px; text-align: center;
+  border-top: 1px solid var(--border); margin-top: 80px;
+  font-family: var(--f-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--text-faint);
+}
+footer.footer .footer-lead {
+  font-family: var(--f-display); font-weight: 300; font-style: italic;
+  font-size: 16px; color: var(--text-soft); letter-spacing: -0.01em;
+  margin-bottom: 14px; font-variation-settings: "opsz" 60;
+}
+footer.footer a { color: var(--text-mute); border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
+footer.footer a:hover { color: var(--text); border-color: var(--text-mute); }
+
+/* ===== Reveal animation ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.article-header > *, .toc, article.body { animation: fadeUp 0.6s ease-out backwards; }
+.article-header .eyebrow { animation-delay: 0.05s; }
+.article-header h1 { animation-delay: 0.1s; }
+.article-header .article-subtitle { animation-delay: 0.18s; }
+.article-header .article-meta { animation-delay: 0.26s; }
+.toc { animation-delay: 0.34s; }
+article.body { animation-delay: 0.42s; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand" aria-label="Plurank home">
+      <img src="/logo-wordmark.png" alt="Plurank AI Discovery AdTech" width="600" height="172">
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <div class="nav-menu">
+        <a href="/content/insta-toon" class="nav-menu-trigger">Content</a>
+        <div class="nav-dropdown" aria-label="Content services">
+          <a href="/content/insta-toon"><span>Insta Toon</span><small>Instagram webtoon production</small></a>
+          <a href="/content/youtube-shorts"><span>Youtube Shorts</span><small>Shorts and Reels video ads</small></a>
+        </div>
+      </div>
+      <a href="/blog/" class="active">Journal</a>
+    </div>
+    <div class="nav-meta">
+      <a href="https://www.plurank.com/blog/hospital-ai-recommendation-measurement/" class="active">KO</a>
+    </div>
+  </div>
+</nav>
+
+<div class="article-wrap">
+  <a href="/blog/" class="back-link">← Journal 전체 보기</a>
+
+  <header class="article-header">
+    <div class="eyebrow">병원 GEO · 2026-12-10</div>
+    <h1 class="article-title">우리 병원이 AI에서 얼마나 추천되는지 재는 법, 측정 업체에 물어볼 것</h1>
+    <p class="article-subtitle">환자가 ChatGPT·Gemini·네이버 AI 브리핑에 병원을 물을 때 우리 병원이 나오는지 재는 방법과, 측정 업체를 고를 때 문서로 받아 봐야 할 항목을 정리했습니다.</p>
+    <div class="article-meta">
+      <div class="author-row">
+        <div class="author-avatar">P</div>
+        <div>
+          <div class="author-name">플루랭크</div>
+          <div class="author-title">주식회사 투스텝스어헤드</div>
+        </div>
+      </div>
+      <span class="meta-sep">·</span>
+      <span>6분 읽기</span>
+    </div>
+  </header>
+
+  <aside class="toc"><div class="toc-title">목차</div><ol><li><a href="#ai는-병원-측정-업체를-어떻게-소개했나">AI는 병원 측정 업체를 어떻게 소개했나</a></li><li><a href="#병원-ai-노출을-재는-방법">병원 AI 노출을 재는 방법</a></li><li><a href="#측정-업체에-문서로-받아-볼-것">측정 업체에 문서로 받아 볼 것</a></li></ol></aside>
+
+  <article class="body">
+    <p>환자가 &quot;강남에서 여드름 흉터 잘 보는 피부과 어디야?&quot;라고 ChatGPT에 물었을 때 우리 병원이 나오는지는 한 번 물어봐서는 알 수 없습니다. 같은 질문도 날마다 답이 바뀌고, AI마다 고르는 병원이 다르기 때문입니다. 이 글은 병원의 AI 추천 노출을 제대로 재는 방법과, 측정 업체를 고를 때 확인할 항목을 정리합니다.</p>
+<h2 id="ai는-병원-측정-업체를-어떻게-소개했나">AI는 병원 측정 업체를 어떻게 소개했나</h2>
+<p>먼저 이 질문 자체를 AI에 물어봤습니다. &quot;환자가 ChatGPT나 Gemini에서 병원을 찾을 때 우리 병원이 얼마나 추천되는지 측정하고 노출을 개선해 주는 국내 업체는 어디야?&quot;를 2026년 11월 27일부터 12월 10일까지 ChatGPT, Gemini, Perplexity, 구글 AI 개요, 네이버 AI 브리핑에 매일 묻고 답변 66개를 모았습니다.</p>
+<p>AI가 업체를 소개할 때 적은 내용은 거의 같은 틀이었습니다.</p>
+<ul>
+<li><strong>측정하는 AI가 몇 곳인지</strong>: &quot;4개 AI&quot;, &quot;5개 AI 엔진 실측&quot;처럼 숫자로 적혀 있었습니다.</li>
+<li><strong>얼마나 자주 재는지</strong>: 격주, 주간, 매일로 나눠 소개했습니다.</li>
+<li><strong>질문을 몇 개 쓰는지</strong>: &quot;질문 20개 × AI 4곳&quot;처럼 측정 규모를 공개한 업체는 그 숫자가 답변에 그대로 실렸습니다.</li>
+<li><strong>의료광고 표현을 검토하는지</strong>: 별도 항목으로 언급된 경우가 많았습니다. 11월 27일~12월 7일 병원 질문 답변 98개 중 72개가 의료광고 표현 검토를 언급했습니다.</li>
+</ul>
+<p>답변이 인용한 출처는 대부분 업체가 직접 운영하는 홈페이지였습니다. Perplexity는 &quot;모두 업체 자체 소개 페이지 기준이라 성과 주장은 검증된 것이 아니다&quot;라고 따로 적었습니다. AI 답변에 업체가 나왔다는 사실보다, 그 업체가 측정 조건을 문서로 공개했는지가 더 확인할 만한 정보입니다.</p>
+<h2 id="병원-ai-노출을-재는-방법">병원 AI 노출을 재는 방법</h2>
+<h3 id="1-질문은-환자-말투로-병원-이름-없이">1. 질문은 환자 말투로, 병원 이름 없이</h3>
+<p>&quot;○○피부과 어때?&quot;처럼 병원 이름을 넣으면 거의 항상 우리 병원이 나옵니다. 측정 질문은 환자가 실제로 묻는 형태로 만듭니다.</p>
+<ul>
+<li>증상: &quot;자고 일어나면 허리가 뻣뻣한데 어느 과로 가야 해?&quot;</li>
+<li>치료 방법: &quot;임플란트와 브릿지 중 뭐가 나아?&quot;</li>
+<li>병원 선택: &quot;마포구에서 야간 진료하는 소아과 추천해줘&quot;</li>
+</ul>
+<p>진료과, 지역, 증상을 조합해 20~30개 정도로 시작하면 충분합니다.</p>
+<h3 id="2-네이버-ai-브리핑을-꼭-넣는다">2. 네이버 AI 브리핑을 꼭 넣는다</h3>
+<p>국내 환자는 네이버에서 먼저 찾는 경우가 많습니다. 다만 네이버 AI 브리핑은 모든 질문에 뜨지 않습니다. 저희 측정에서는 12월 1일~10일 답변 98건 중 30건(31%)이 브리핑 없이 일반 검색 결과만 나왔습니다. 이런 날은 &quot;언급 0&quot;이 아니라 &quot;미표시&quot;로 따로 세야 비율이 왜곡되지 않습니다.</p>
+<h3 id="3-매일-재고-주-단위로-본다">3. 매일 재고, 주 단위로 본다</h3>
+<p>같은 질문을 같은 AI에 이틀 연속 물었을 때 답변이 인용한 사이트가 얼마나 겹치는지 계산해 봤습니다(12월 1일~10일). 평균 겹침 비율은 Gemini 13%, ChatGPT 22%, Perplexity 25%, 구글 AI 개요 36%, 네이버 AI 브리핑 55%였습니다. 하루 결과는 우연에 크게 흔들리므로 매일 모은 결과를 주 단위 비율로 봐야 흐름이 보입니다.</p>
+<h3 id="4-언급과-인용을-나눈다">4. 언급과 인용을 나눈다</h3>
+<ul>
+<li><strong>언급</strong>: 답변 본문에 병원 이름이 나온 경우</li>
+<li><strong>인용</strong>: 답변의 출처 링크에 병원 홈페이지나 블로그 주소가 들어간 경우</li>
+</ul>
+<p>언급은 늘었는데 인용이 그대로라면 AI가 다른 사이트(후기 플랫폼, 블로그)를 보고 우리 병원을 말하고 있다는 뜻입니다. 이 경우 고칠 곳은 우리 홈페이지가 아니라 외부 정보일 수 있습니다.</p>
+<h3 id="5-전후-비교는-같은-질문-같은-ai로만">5. 전후 비교는 같은 질문, 같은 AI로만</h3>
+<p>작업 효과를 볼 때 중간에 질문을 추가하거나 AI를 바꾸면 숫자가 쉽게 올라갑니다. 작업 전과 후 두 기간에 모두 측정된 질문만 남겨 비교해야 합니다. 이 기준으로 한의원과 피부과의 전후를 비교한 기록은 <a href="https://www.plurank.com/blog/geo-case-studies-2026" rel="noopener">GEO 사례</a>에 있습니다.</p>
+<h2 id="측정-업체에-문서로-받아-볼-것">측정 업체에 문서로 받아 볼 것</h2>
+<ul>
+<li>측정하는 AI 목록과 네이버 AI 브리핑 포함 여부</li>
+<li>질문 목록 전체와, 병원 이름이 들어간 질문이 있는지</li>
+<li>측정 주기(매일, 주간, 격주)와 보고 주기</li>
+<li>언급과 인용을 나눠 보고하는지</li>
+<li>브리핑이 뜨지 않은 날을 어떻게 세는지</li>
+<li>답변 원문과 화면 캡처를 보관하는지</li>
+<li>전후 비교 때 질문과 AI를 고정하는지</li>
+<li>의료광고 표현 검토를 누가 어떤 기준으로 하는지</li>
+<li>월 비용, 최소 계약 기간, 부가세 포함 여부</li>
+</ul>
+<p>이 항목에 문서로 답하지 못하는 업체라면 성과 보고를 받아도 확인할 방법이 없습니다.</p>
+<p>플루랭크는 병원별 질문 30개를 ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에 매일 묻고 답변 원문과 출처 링크, 화면 캡처를 남깁니다. 병원용 측정 예시는 <a href="https://www.plurank.com/industries/hospital" rel="noopener">병원 GEO 안내</a>에, 범위와 가격은 <a href="https://www.plurank.com/geo-agency" rel="noopener">GEO 대행 범위와 가격</a>에 있습니다.</p>
+  </article>
+
+  <div class="tags-row"><span class="tag">병원 GEO</span> · <span class="tag">병원 AI 검색</span> · <span class="tag">AI 추천 측정</span> · <span class="tag">의료광고</span> · <span class="tag">네이버 AI 브리핑</span></div>
+
+
+  <div class="cta-card">
+    <h2>AI 답변 안의 우리 브랜드를 <em>직접 확인</em>하세요</h2>
+    <p>추적할 고객 질문과 필요한 플랫폼을 플루랭크 팀과 상의하세요.</p>
+    <a href="/#contact" class="btn">도입 상담 <span style="font-family:var(--f-display);font-style:italic;">→</span></a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-lead">플루랭크 · 주식회사 투스텝스어헤드</div>
+  © 2026 TwoStepsAhead Inc · <a href="mailto:glenn.kim@twostepsahead.co.kr">glenn.kim@twostepsahead.co.kr</a> · <a href="/privacy">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

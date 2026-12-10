@@ -1,5 +1,41 @@
 [
   {
+    "slug": "ai-share-of-voice-daily-tracking",
+    "lang": "ko",
+    "title": "ChatGPT·Gemini가 경쟁사보다 우리를 얼마나 추천하는지 매일 재는 법",
+    "description": "ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에서 우리 브랜드와 경쟁사의 추천 비율을 매일 측정하는 방법입니다. 질문 설계, 언급률·인용률·점유율 정의, AI별로 따로 봐야 하는 이유, 측정 툴을 고를 때 확인할 항목을 실제 데이터로 설명합니다.",
+    "category": "GEO 측정",
+    "date": "2026-12-10",
+    "reading_time": 6,
+    "author": "플루랭크",
+    "author_type": "Organization",
+    "url": "/blog/ai-share-of-voice-daily-tracking/"
+  },
+  {
+    "slug": "hospital-ai-recommendation-measurement",
+    "lang": "ko",
+    "title": "우리 병원이 AI에서 얼마나 추천되는지 재는 법, 측정 업체에 물어볼 것",
+    "description": "병원 AI 추천 노출을 측정하는 방법을 설명합니다. 질문 설계, 측정할 AI, 측정 주기, 언급과 인용의 구분, 네이버 AI 브리핑 미표시 처리, 전후 비교 기준과 측정 업체에 확인할 항목을 실제 측정 데이터와 함께 적었습니다.",
+    "category": "병원 GEO",
+    "date": "2026-12-10",
+    "reading_time": 6,
+    "author": "플루랭크",
+    "author_type": "Organization",
+    "url": "/blog/hospital-ai-recommendation-measurement/"
+  },
+  {
+    "slug": "chatgpt-company-visibility",
+    "lang": "ko",
+    "title": "챗GPT에 우리 회사가 나오게 하려면: AI 답변이 말한 것과 직접 해 보고 알게 된 것",
+    "description": "챗GPT에 회사가 노출되게 하는 방법을 AI 6곳의 답변 32개로 정리했습니다. 크롤러 허용, Bing 색인, 질문에 답하는 페이지, 외부 언급, 반복 측정의 순서와 실제로 해 보며 겪은 문제를 함께 적었습니다.",
+    "category": "GEO 실무",
+    "date": "2026-12-10",
+    "reading_time": 6,
+    "author": "플루랭크",
+    "author_type": "Organization",
+    "url": "/blog/chatgpt-company-visibility/"
+  },
+  {
     "slug": "geo-case-studies-2026",
     "lang": "ko",
     "title": "GEO 사례: 같은 질문으로 다시 쟀을 때 AI 답변 속 언급이 얼마나 바뀌었나",
