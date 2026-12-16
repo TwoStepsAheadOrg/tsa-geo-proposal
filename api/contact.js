@@ -1,3 +1,4 @@
+import { displayUrl, leadEntry } from './_lib/lead-entry.js';
 // Vercel Serverless Function: /api/contact
 // Receives form submissions from Plurank (Hero modal & #contact section)
 // and posts to Slack via Incoming Webhook.
@@ -111,16 +112,16 @@ export default async function handler(req, res) {
   if (service) fields.push({ type: 'mrkdwn', text: `*관심 서비스*\n${service}` });
   if (request) fields.push({ type: 'mrkdwn', text: `*요청 자료*\n${request}` });
   if (slot)  fields.push({ type: 'mrkdwn', text: `*희망 미팅 시간*\n${slot}` });
-  if (pageUrl) fields.push({ type: 'mrkdwn', text: `*접수 페이지*\n${String(pageUrl).slice(0, 300)}` });
-  if (referrer) fields.push({ type: 'mrkdwn', text: `*이전 페이지*\n${String(referrer).slice(0, 300)}` });
-  // The ChatGPT ads form sends the landing URL with the campaign tags.
-  let landingTags = new URLSearchParams();
-  if (type === 'chatgpt-ads' && typeof pageUrl === 'string' && URL.canParse(pageUrl)) {
-    const landing = new URL(pageUrl);
-    if (['https://www.plurank.com', 'https://plurank.com'].includes(landing.origin) &&
-        ['/chatgpt-ads', '/chatgpt-ads/'].includes(landing.pathname)) {
-      landingTags = landing.searchParams;
-    }
+  if (displayUrl(pageUrl)) fields.push({ type: 'mrkdwn', text: `*접수 페이지*\n${displayUrl(pageUrl)}` });
+  if (displayUrl(referrer)) fields.push({ type: 'mrkdwn', text: `*이전 페이지*\n${displayUrl(referrer)}` });
+
+  const first = leadEntry(pageUrl, body.landingEntry);
+  const landingTags = first.tags || new URLSearchParams();
+  if (first.observed) {
+    fields.push({ type: 'plain_text', text: `첫 관측 페이지\n${first.path}\n외부 출처 · ${first.external || '확인 불가'}` });
+  }
+  if (first.clicks?.length) {
+    fields.push({ type: 'plain_text', text: `광고 클릭 매개변수\n${first.clicks.join(', ')}` });
   }
   const campaignTags = {
     utm_source: utm_source || landingTags.get('utm_source') || '',
@@ -192,7 +193,7 @@ export default async function handler(req, res) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          page: body.page || (type === 'chatgpt-ads' ? '/chatgpt-ads' : source ? '/' + source.replace(/^\/+/, '') : ''),
+          page: body.page || first.path || (type === 'chatgpt-ads' ? '/chatgpt-ads' : source ? '/' + source.replace(/^\/+/, '') : ''),
           visitorId: body.visitorId || '',
           utmSource: body.utmSource || campaignTags.utm_source,
           utmMedium: body.utmMedium || campaignTags.utm_medium,

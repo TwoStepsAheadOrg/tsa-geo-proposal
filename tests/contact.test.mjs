@@ -96,3 +96,28 @@ test('ChatGPT ad inquiries recover campaign tags from their own landing page', a
     assert.equal(fields.some(f => f.text.includes('utm_source=naver\nutm_campaign=plurank_chatgpt_ads_kr')), expected);
   }
 });
+
+test('diagnosis keeps entry tags and omits raw click IDs and unrelated query parameters', async t => {
+  const fetch = notifications(t);
+  await submit({ ...audit, pageUrl: 'https://www.plurank.com/?gclid=SECRET#diagnosis',
+    referrer: 'https://www.plurank.com/geo-agency?private=SECRET',
+    landingEntry: { path: '/geo-agency', external: 'www.google.com', clicks: ['gclid', 'SECRET'],
+      tags: { utm_source: 'google', utm_campaign: 'geo', other: 'SECRET' } } });
+  const slack = fetch.mock.calls[0].arguments[1].body;
+  assert.match(slack, /www.google.com/);
+  assert.match(slack, /gclid/);
+  assert.doesNotMatch(slack, /SECRET/);
+  const event = JSON.parse(fetch.mock.calls[1].arguments[1].body);
+  assert.equal(event.page, '/geo-agency');
+  assert.equal(event.utmSource, 'google');
+  assert.equal(event.utmCampaign, 'geo');
+});
+
+test('untrusted entry paths fall back to the Plurank page without guessing a paid source', async t => {
+  const fetch = notifications(t);
+  await submit({ ...audit, pageUrl: 'https://www.plurank.com/tracker/naver-ai-briefing-tracker',
+    landingEntry: { path: '//fake', tags: { utm_source: 'naver' } } });
+  const event = JSON.parse(fetch.mock.calls[1].arguments[1].body);
+  assert.equal(event.utmSource, '');
+  assert.equal(event.page, '/tracker/naver-ai-briefing-tracker');
+});
