@@ -58,4 +58,4 @@ AI 검색 마케팅은 아직 표준 지표가 없습니다. 그래서 답변들
 - 마케팅팀이 직접 실행할 수 있으면 측정형, 사이트가 문제면 기술형, 쓸 사람이 없으면 실행형이 맞습니다.
 - 어느 곳에 맡기든 측정하는 AI, 질문 목록, 주기, 기준선, 원문 보관, 실행 범위, 비용, 보장 문구를 문서로 받아 두세요.
 
-업체별로 AI 답변에 어떻게 소개됐는지는 [AI 답변 226개로 본 국내 GEO 대행사 비교](https://www.plurank.com/blog/geo-agency-comparison-2026)에, 직접 해 볼 수 있는 방법은 [챗GPT에 우리 회사가 나오게 하려면](https://www.plurank.com/blog/chatgpt-company-visibility/)에 정리했습니다.
+업체별로 AI 답변에 어떻게 소개됐는지는 [AI 답변 226개로 본 국내 GEO 대행사 비교](https://www.plurank.com/blog/geo-agency-comparison-2026/)에, 직접 해 볼 수 있는 방법은 [챗GPT에 우리 회사가 나오게 하려면](https://www.plurank.com/blog/chatgpt-company-visibility/)에 정리했습니다.
