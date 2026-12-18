@@ -59,4 +59,4 @@ Bing 웹마스터 도구의 AI 인용 보고서를 보니, 3개월 동안 Copilo
 
 플루랭크는 질문 30개를 ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에 매일 묻고 답변 원문과 출처를 남기는 GEO 모니터링을 운영합니다. [GEO 모니터링 범위와 가격](https://www.plurank.com/geo-agency)
 
-GEO가 처음이라면 [GEO란? SEO와 다른 점](https://www.plurank.com/blog/what-is-geo)부터 보시면 됩니다.
+GEO가 처음이라면 [GEO란? SEO와 다른 점](https://www.plurank.com/blog/what-is-geo/)부터 보시면 됩니다.

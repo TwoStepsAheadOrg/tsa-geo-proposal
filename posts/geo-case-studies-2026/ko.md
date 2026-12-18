@@ -88,6 +88,6 @@ ChatGPT에서는 언급과 인용이 함께 늘었고, 인용이 10배로 늘었
 4. 언급과 인용을 어떻게 셌나요?
 5. 그 사이에 무엇을 고쳤나요?
 
-플루랭크는 계약 전에 이 조건을 문서로 드리고, 같은 조건으로 매일 잽니다. GEO가 무엇인지는 [GEO란? SEO와 다른 점](https://www.plurank.com/blog/what-is-geo)에, 대행 범위와 가격은 [GEO 대행 안내](https://www.plurank.com/geo-agency)에 있습니다.
+플루랭크는 계약 전에 이 조건을 문서로 드리고, 같은 조건으로 매일 잽니다. GEO가 무엇인지는 [GEO란? SEO와 다른 점](https://www.plurank.com/blog/what-is-geo/)에, 대행 범위와 가격은 [GEO 대행 안내](https://www.plurank.com/geo-agency)에 있습니다.
 
 사례에서 고친 항목(크롤러 허용, 색인, 질문에 답하는 페이지)을 순서대로 보려면 [챗GPT에 우리 회사가 나오게 하려면](https://www.plurank.com/blog/chatgpt-company-visibility)을 참고하세요.

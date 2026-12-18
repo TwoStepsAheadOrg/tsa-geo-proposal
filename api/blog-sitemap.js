@@ -26,7 +26,7 @@ export default async function handler(req, res) {
     { loc: `${SITE_URL}/blog`, lastmod: null },
     { loc: `${SITE_URL}/blog/en`, lastmod: null },
     { loc: `${SITE_URL}/blog/ja`, lastmod: null },
-    ...LOCAL_POSTS.map((e) => ({ loc: `${SITE_URL}${e.url}`, lastmod: e.date || null })),
+    ...LOCAL_POSTS.map((e) => ({ loc: `${SITE_URL}${e.url}`, lastmod: e.modified || e.date || null })),
     ...platform.map((p) => ({ loc: `${SITE_URL}/blog/${p.slug}`, lastmod: fmtDate(p.publishedAt) || null })),
   ];
 

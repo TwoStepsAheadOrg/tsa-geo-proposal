@@ -59,3 +59,5 @@ SEO가 "검색 결과 목록에서 몇 번째에 나오느냐"를 다룬다면, 
 플루랭크는 질문 30개를 AI 5곳에 매일 물어 언급과 인용을 기록하고, 빠진 답변을 홈페이지와 콘텐츠로 채우는 GEO 모니터링·대행 서비스입니다. 범위와 가격은 [GEO 대행 안내](https://www.plurank.com/geo-agency)에 공개해 두었습니다.
 
 ChatGPT 검색에 회사가 나오게 하는 구체적인 순서(크롤러, Bing 색인, 질문형 페이지)는 [챗GPT에 우리 회사가 나오게 하려면](https://www.plurank.com/blog/chatgpt-company-visibility)에 따로 정리했습니다.
+
+[왕홍 체험단 질문으로 살펴본 인용과 언급의 차이](https://www.plurank.com/blog/crew-wanghong-ai-citation/)에서 같은 서비스의 견적표가 출처에만 나온 경우와 이름까지 나온 경우를 비교해 보세요.

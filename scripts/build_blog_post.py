@@ -241,7 +241,7 @@ def build_post_html(slug: str, lang: str, meta: dict, body_md: str) -> str:
         "headline": title,
         "description": description,
         "datePublished": pub_date,
-        "dateModified": pub_date,
+        "dateModified": meta.get("modified", pub_date),
         "inLanguage": html_lang,
         "wordCount": word_count,
         "timeRequired": f"PT{reading_time}M",

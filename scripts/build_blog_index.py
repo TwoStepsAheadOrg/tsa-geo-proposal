@@ -49,6 +49,7 @@ def collect():
                 "description": m.get(f"description_{lang}", ""),
                 "category": m.get(f"category_{lang}", m.get("category", "")),
                 "date": m.get("date", ""),
+                **({"modified": m["modified"]} if "modified" in m else {}),
                 "reading_time": m.get("reading_time", 0),
                 "author": m["author"][f"name_{lang}"],
                 **({"author_type": m["author"]["type"]} if "type" in m["author"] else {}),
