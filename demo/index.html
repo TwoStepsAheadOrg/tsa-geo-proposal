@@ -1,0 +1,3354 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>루모트 · 대시보드 체험 | Plurank</title><link rel="icon" href="/demo/icon-192.png"><style>:root {
+  --pl-bg: #fbfaf8;
+  --pl-bg-2: #f4f2ee;
+  --pl-ink: #17150f;
+  --pl-mute: #55503f;
+  --pl-mute-2: #6f6a58;
+  --pl-line: rgba(23, 21, 15, 0.1);
+  --pl-line-soft: rgba(23, 21, 15, 0.06);
+  --pl-gold: #b98228;
+  --pl-gold-text: #8a5f14;
+  --pl-gold-soft: rgba(185, 130, 40, 0.12);
+  --pl-gold-line: rgba(185, 130, 40, 0.4);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--pl-ink);
+  background: var(--pl-bg);
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    sans-serif;
+  letter-spacing: -0.3px;
+}
+header,
+.row,
+nav,
+button,
+.brand,
+.between {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.between {
+  justify-content: space-between;
+}
+header {
+  height: 68px;
+  background: white;
+  border-bottom: 1px solid var(--pl-line);
+  padding: 0 4%;
+  gap: 32px;
+}
+b.logo {
+  font-size: 23px;
+  letter-spacing: -1px;
+  color: var(--pl-ink);
+}
+.logo i {
+  display: inline-block;
+  background: var(--pl-gold);
+  height: 20px;
+  width: 20px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 30%,
+    32% 30%,
+    32% 100%,
+    0 100%,
+    0 0,
+    45% 42%,
+    100% 42%,
+    100% 71%,
+    45% 71%,
+    45% 42%
+  );
+  margin-right: 6px;
+}
+button,
+select {
+  font: inherit;
+  font-weight: 550;
+  border: 1px solid var(--pl-line);
+  background: white;
+  color: inherit;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  justify-content: center;
+}
+button:hover,
+select:hover {
+  background: var(--pl-bg-2);
+}
+nav button {
+  height: 67px;
+  border: 0;
+  border-radius: 0;
+  color: var(--pl-mute);
+  background: none;
+}
+nav .active {
+  color: var(--pl-gold-text);
+  box-shadow: inset 0 -3px var(--pl-gold);
+}
+small,
+.muted {
+  font-size: 12px;
+  color: var(--pl-mute-2);
+  font-weight: 450;
+}
+.demo {
+  margin-left: auto;
+  background: var(--pl-bg-2);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+main {
+  max-width: 1490px;
+  width: 92%;
+  margin: 30px auto;
+}
+h1 {
+  font-size: 24px;
+  letter-spacing: -1px;
+  margin: 0;
+}
+h2 {
+  font-size: 17px;
+  margin: 0;
+}
+p {
+  margin: 8px 0 0;
+  line-height: 1.55;
+}
+.box,
+article {
+  background: white;
+  border: 1px solid var(--pl-line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 22px 0 28px;
+  padding: 20px 0;
+}
+.stat {
+  padding: 0 24px;
+  border-left: 1px solid var(--pl-line-soft);
+}
+.stat:first-child {
+  border: none;
+}
+.number {
+  font-size: 26px;
+  margin-top: 7px;
+  display: block;
+  letter-spacing: -1px;
+}
+.stat svg {
+  width: 34%;
+  max-width: 108px;
+}
+.stat span {
+  font-size: 13px;
+  color: var(--pl-mute);
+}
+.primary {
+  background: var(--pl-ink);
+  border-color: var(--pl-ink);
+  color: white;
+}
+.primary:hover {
+  background: #353126;
+}
+.question {
+  font-size: 16px;
+  max-width: 100%;
+  padding-left: 0;
+  background: transparent;
+  border: 0;
+  font-weight: 650;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 18px;
+}
+.two {
+  grid-template-columns: 1fr 1fr;
+}
+article {
+  cursor: zoom-in;
+  transition: border-color 0.15s;
+}
+article:hover {
+  border-color: var(--pl-gold);
+}
+.head,
+.foot {
+  padding: 15px 18px;
+}
+.head {
+  font-size: 17px;
+  border-bottom: 1px solid var(--pl-line-soft);
+}
+.head button {
+  border: 0;
+  padding: 4px 6px;
+  font-size: 19px;
+  color: var(--pl-mute);
+}
+.paper {
+  background: var(--pl-bg-2);
+  padding: 14px;
+}
+.page {
+  background: white;
+  border: 1px solid var(--pl-line);
+  border-radius: 7px;
+  height: 288px;
+  overflow: hidden;
+  color: #222;
+  padding: 16px 7%;
+  font-size: 13px;
+  line-height: 1.6;
+  mask-image: linear-gradient(black 91%, transparent);
+}
+.page .bubble {
+  padding: 8px 13px;
+  border-radius: 16px;
+  margin: 0 0 18px auto;
+  width: fit-content;
+  max-width: 92%;
+  background: #f1f1f1;
+  font-size: 12px;
+}
+.p1 .bubble {
+  background: var(--pl-bg-2);
+}
+.p2 {
+  background: #faf9f6;
+}
+.p2 section {
+  font-family: Georgia, "AppleMyungjo", serif;
+}
+.page section {
+  margin-top: 12px;
+}
+.page strong {
+  display: block;
+  margin-bottom: 2px;
+}
+mark {
+  background: #f7e4bc;
+  color: inherit;
+}
+.tag {
+  font-size: 12px;
+  padding: 5px 8px;
+  background: #e6f6ef;
+  color: #0e7553;
+  border-radius: 5px;
+}
+.neutral {
+  color: var(--pl-mute);
+  background: var(--pl-bg-2);
+}
+.foot {
+  font-size: 13px;
+}
+.timeline {
+  padding: 18px 22px;
+}
+.dates {
+  display: flex;
+  gap: 7px;
+  margin-top: 14px;
+}
+.dates button {
+  flex: 1;
+  color: var(--pl-mute);
+  font-size: 13px;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 2px;
+  border: 1px solid transparent;
+}
+.dates b {
+  color: var(--pl-ink);
+}
+.dates .active {
+  border-color: var(--pl-gold-line);
+  background: var(--pl-gold-soft);
+  color: var(--pl-gold-text);
+}
+.dates .active b {
+  color: inherit;
+}
+dialog {
+  width: min(760px, 94vw);
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+}
+dialog::backdrop {
+  background: #17150f88;
+}
+dialog article {
+  cursor: default;
+}
+dialog .page {
+  mask: none;
+  height: auto;
+  font-size: 16px;
+  padding: 32px;
+}
+dialog .bubble {
+  font-size: 15px !important;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+td,
+th {
+  padding: 18px;
+  border-bottom: 1px solid var(--pl-line-soft);
+}
+th {
+  font-size: 13px;
+  color: var(--pl-mute);
+  background: var(--pl-bg);
+}
+.bar {
+  height: 7px;
+  background: var(--pl-gold);
+  border-radius: 6px;
+  margin-top: 6px;
+}
+.brand svg {
+  width: 24px;
+  height: 24px;
+}
+.brand {
+  gap: 8px;
+}
+.sub {
+  margin: 20px 0 12px;
+}
+.compare {
+  flex-wrap: wrap;
+}
+.compare select {
+  max-width: 100%;
+}
+@media (max-width: 950px) {
+  .grid {
+    gap: 8px;
+  }
+  .paper {
+    padding: 6px;
+  }
+  .head,
+  .foot {
+    padding: 12px;
+  }
+  .stat {
+    padding: 0 12px;
+  }
+  .stat svg {
+    display: none;
+  }
+  header {
+    gap: 12px;
+  }
+  .foot,
+  .row {
+    flex-wrap: wrap;
+  }
+  .page {
+    padding: 12px;
+  }
+  .question {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+  }
+  .demo {
+    display: none;
+  }
+  header {
+    gap: 4px;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .between {
+    flex-wrap: wrap;
+  }
+  .dates {
+    gap: 0;
+  }
+  .dates button {
+    font-size: 11px;
+  }
+  .timeline {
+    padding: 12px;
+  }
+  .box {
+    overflow: auto;
+  }
+  .page {
+    height: 255px;
+  }
+  main {
+    margin: 18px auto;
+  }
+  .number {
+    font-size: 22px;
+  }
+  td,
+  th {
+    white-space: nowrap;
+    padding: 12px;
+  }
+  .head {
+    font-size: 16px;
+  }
+}
+
+.paper {
+  padding: 10px;
+}
+.preview {
+  height: clamp(260px, 23vw, 390px);
+  overflow: hidden;
+  background: white;
+  border-radius: 6px;
+}
+.preview img {
+  width: 100%;
+  display: block;
+}
+.brand {
+  font-size: 16px;
+}
+.foot {
+  padding: 12px 15px;
+}
+.head {
+  padding: 12px 15px;
+}
+.head small {
+  white-space: nowrap;
+}
+.foot p {
+  width: 100%;
+  height: 42px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: #514d42;
+  margin: 0;
+  font-weight: 400;
+}
+.foot {
+  flex-wrap: wrap;
+}
+.brand i {
+  width: 22px;
+  text-align: center;
+  font-style: normal;
+  font-size: 21px;
+}
+.timeline {
+  margin: 16px 0;
+}
+.dates button {
+  flex-direction: row;
+  gap: 10px;
+}
+.stats {
+  margin: 18px 0;
+}
+.stat {
+  display: block;
+}
+.stat small {
+  display: block;
+  margin-top: 5px;
+}
+.stat .number {
+  font-variant-numeric: tabular-nums;
+}
+dialog {
+  width: min(1160px, 96vw);
+  max-height: 92vh;
+}
+dialog .head {
+  position: sticky;
+  top: 0;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  z-index: 1;
+}
+dialog img {
+  width: 100%;
+  display: block;
+}
+dialog pre {
+  font:
+    16px/1.8 -apple-system,
+    sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0 5%;
+  color: #17150f;
+}
+dialog a {
+  font-size: 13px;
+  color: #8a5f14;
+}
+.head .toggle {
+  font-size: 14px;
+  color: #8a5f14;
+}
+.muted {
+  line-height: 1.6;
+}
+select {
+  max-width: 100%;
+}
+.compare > .row {
+  max-width: 100%;
+}
+.question {
+  max-width: min(59vw, 780px);
+}
+.switch {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.grid {
+  margin-bottom: 14px;
+}
+mark {
+  border-radius: 3px;
+}
+.brand svg {
+  height: 22px;
+  width: 22px;
+}
+.activeBtn {
+  background: #17150f;
+  color: white;
+}
+.activeBtn:hover {
+  background: #353126;
+}
+article:focus-visible {
+  outline: 2px solid #b98228;
+}
+details {
+  padding: 14px 0;
+}
+summary {
+  cursor: pointer;
+}
+.row {
+  flex-wrap: wrap;
+}
+@media (max-width: 1100px) {
+  .head {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    padding: 0 12px;
+  }
+  .head button {
+    padding: 3px;
+  }
+  .head .row {
+    gap: 4px;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .stat small {
+    font-size: 11px;
+  }
+  .demo {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .question {
+    max-width: 82vw;
+  }
+  .dates button {
+    flex-direction: column;
+  }
+  .stat .number {
+    font-size: 21px;
+  }
+  nav button {
+    padding: 4px;
+  }
+  b.logo {
+    font-size: 18px;
+  }
+  .preview {
+    height: 320px;
+  }
+}
+
+#dock {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fbfaf8;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid #dcd8ce;
+  box-shadow: 0 5px 8px -7px #17150f29;
+}
+.tools,
+.jumps,
+.numbers,
+.filters,
+.itemTitle,
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tools,
+.filters,
+.itemTitle {
+  flex-wrap: wrap;
+}
+.tools select,
+.model,
+.jumps button,
+.filters button,
+#picker summary {
+  font-size: 13px;
+  padding: 8px 11px;
+  white-space: nowrap;
+}
+.model {
+  gap: 6px;
+  color: var(--pl-mute);
+}
+.model span {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #c9c5bb;
+  border-radius: 4px;
+}
+.model[aria-pressed="true"] {
+  border-color: #dac5a1;
+  color: #17150f;
+  background: #fffdf7;
+}
+.model[aria-pressed="true"] span {
+  background: #94691f;
+  border-color: #94691f;
+  color: white;
+  line-height: 12px;
+  font-size: 11px;
+}
+.model[aria-pressed="true"] span:after {
+  content: "✓";
+}
+.model:disabled,
+.filters :disabled {
+  cursor: default;
+}
+.jumps {
+  margin-top: 10px;
+}
+.numbers {
+  gap: 5px;
+  flex: 1;
+  max-width: 540px;
+}
+.numbers button {
+  flex: 1;
+  padding: 7px 0;
+  border: 1px solid transparent;
+  background: #f1efe9;
+  font-variant-numeric: tabular-nums;
+}
+.numbers button:hover {
+  border-color: #b98228;
+}
+.numbers .dim {
+  background: transparent;
+  color: #857f73;
+}
+.numbers [aria-current="location"] {
+  background: #17150f;
+  color: white;
+}
+#picker {
+  position: relative;
+  padding: 0;
+}
+#picker summary {
+  list-style: none;
+  padding-left: 0;
+  font-weight: 650;
+}
+#picker > div {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: min(490px, 90vw);
+  background: white;
+  padding: 6px;
+  border: 1px solid #e3ded3;
+  border-radius: 12px;
+  box-shadow: 0 10px 32px #17150f20;
+  max-height: 58vh;
+  overflow: auto;
+}
+#picker button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border: none;
+  white-space: normal;
+  padding: 12px;
+}
+#picker b,
+.fold b {
+  color: var(--pl-gold-text);
+}
+#picker small,
+.filters small,
+.top {
+  margin-left: auto;
+}
+#picker [aria-current="location"] {
+  background: #f7f1e6;
+}
+.filters {
+  margin: 14px 0 4px;
+}
+.filters button,
+.top,
+.fold {
+  background: transparent;
+  border: none;
+  color: var(--pl-mute);
+}
+.filters [aria-pressed="true"] {
+  background: #eee7d9;
+  color: #674810;
+}
+.filters :disabled {
+  opacity: 0.5;
+}
+.item {
+  padding: 19px 0 12px;
+  border-bottom: 1px solid #dedbd1;
+}
+.itemTitle {
+  justify-content: space-between;
+}
+.fold {
+  color: var(--pl-ink);
+  padding: 5px 0;
+  text-align: left;
+  flex: 1;
+  justify-content: flex-start;
+  min-width: min(100%, 320px);
+}
+.fold:after {
+  content: "⌄";
+  color: #847b68;
+}
+.fold[aria-expanded="false"]:after {
+  transform: rotate(-90deg);
+}
+.fold:hover {
+  background: none;
+  color: var(--pl-gold-text);
+}
+.fold:focus:not(:focus-visible) {
+  outline: none;
+}
+.summary {
+  font-size: 13px;
+  gap: 14px;
+}
+.summary small {
+  color: var(--pl-gold-text);
+}
+.grid[hidden] {
+  display: none;
+}
+.solo {
+  grid-template-columns: minmax(0, 760px);
+}
+.preview {
+  height: clamp(210px, 20vw, 330px);
+}
+.stats {
+  margin-bottom: 6px;
+}
+.item .head {
+  padding: 10px 12px;
+}
+@media (max-width: 1000px) {
+  .tools {
+    gap: 5px;
+  }
+  .tools select,
+  .model {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .summary {
+    gap: 8px;
+  }
+  .itemTitle h2 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .tools {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .tools select,
+  .model {
+    flex-shrink: 0;
+  }
+  .tools select {
+    position: sticky;
+    left: 0;
+  }
+  .top,
+  .filters small {
+    display: none;
+  }
+  .numbers {
+    gap: 2px;
+  }
+  .numbers button {
+    font-size: 11px;
+  }
+  .jumps {
+    gap: 3px;
+  }
+  #picker summary {
+    padding-right: 2px;
+    font-size: 12px;
+  }
+  .filters {
+    gap: 2px;
+  }
+  .filters button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .preview {
+    height: 265px;
+  }
+  .summary {
+    margin-left: auto;
+  }
+  .itemTitle .fold {
+    flex-basis: 100%;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo img {
+  background: #0b0b0b;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+}
+header {
+  gap: 22px;
+}
+nav {
+  gap: 3px;
+}
+nav button {
+  white-space: nowrap;
+  padding: 10px 13px;
+}
+.gold,
+.note b,
+.event b {
+  color: #865c16;
+}
+.note {
+  grid-column: 1/-1;
+  padding: 13px 17px;
+  border-left: 3px solid #b98228;
+  background: #f5f1e7;
+  line-height: 1.75;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.note b {
+  margin-right: 10px;
+}
+.ev {
+  display: inline-flex;
+  font-size: 12px;
+  color: #695029;
+  padding: 6px 10px;
+  margin: 4px 0;
+}
+.insight,
+.overview {
+  padding: 22px 25px;
+  margin: 14px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.insight .note {
+  margin: 15px 0;
+}
+.task {
+  padding-top: 15px;
+  border-top: 1px solid #eae6df;
+  margin-top: 14px;
+}
+.task p {
+  margin: 3px 0 6px;
+}
+.insight details {
+  padding: 10px 0 0;
+  color: #6f6045;
+  font-size: 13px;
+}
+.event {
+  margin-top: 12px;
+  justify-content: start;
+  text-align: left;
+  width: 100%;
+}
+.event span {
+  margin-left: auto;
+  color: #865c16;
+}
+.overview small {
+  display: block;
+  margin: 8px 0;
+}
+.insight .row {
+  gap: 6px;
+}
+.insight h2 {
+  line-height: 1.5;
+}
+@media (max-width: 1130px) {
+  .demo {
+    display: none;
+  }
+  nav button {
+    padding: 8px;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 810px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 10px;
+  }
+  nav {
+    width: 100%;
+    overflow: auto;
+  }
+  nav button {
+    height: 42px;
+    font-size: 12px;
+    padding: 6px;
+  }
+  .insight,
+  .overview {
+    padding: 14px;
+  }
+  .event {
+    flex-wrap: wrap;
+  }
+  .tools select {
+    position: static;
+    max-width: 45%;
+  }
+  .logo img {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+.logo img {
+  display: none;
+}
+.logo:before {
+  content: "";
+  width: 35px;
+  height: 35px;
+  display: block;
+  border-radius: 9px;
+  background:
+    linear-gradient(transparent 80%, #0b0b0b 80%),
+    #0b0b0b url(/demo/icon-192.png) center -5px/64px auto no-repeat;
+}
+@media (max-width: 810px) {
+  .logo:before {
+    width: 30px;
+    height: 30px;
+    background-size: auto, 55px;
+    background-position:
+      center,
+      center -4px;
+  }
+}
+
+.note {
+  border: 0;
+  border-top: 1px solid var(--pl-line);
+  background: transparent;
+  padding: 12px 0;
+  color: #514c43;
+}
+.note b {
+  color: var(--pl-ink);
+}
+main:has(.journal) > :is(.between, p, #stats) {
+  display: none;
+}
+.journal {
+  max-width: 1290px;
+  margin: auto;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.journal small,
+.journal label {
+  font-size: 12px;
+  color: #746e63;
+}
+.journal button {
+  border: none;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+}
+.journal button:hover {
+  color: #865c16;
+}
+.journalHead h1 {
+  font-size: 25px;
+}
+.journalHead span {
+  color: #c8c3b9;
+  font-weight: 400;
+  margin: 0 5px;
+}
+.journalHead select {
+  font-size: 13px;
+}
+.recap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 22px;
+  padding: 22px 0;
+  border-top: 1px solid #302d26;
+  border-bottom: 1px solid #ddd9d0;
+}
+.recap > div {
+  padding: 0 9%;
+  border-left: 1px solid #dfdbd2;
+}
+.recap > div:first-child {
+  padding-left: 0;
+  border: none;
+}
+.figure {
+  font-size: 28px;
+  letter-spacing: -1px;
+  line-height: 1.35;
+  font-weight: 670;
+  margin: 4px 0;
+}
+.figure em {
+  font-size: 14px;
+  font-style: normal;
+  color: #237155;
+  letter-spacing: 0;
+}
+.updates {
+  margin: 0 0 22px;
+}
+.updates button {
+  width: 100%;
+  padding: 15px 0;
+  gap: 9px;
+  justify-content: flex-start;
+  border-bottom: 1px solid #e0dcd3;
+  font-size: 13px;
+}
+.updates b {
+  color: #8a5f14;
+  margin-right: 12px;
+  white-space: nowrap;
+}
+.updates small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.journal svg,
+.journal i {
+  width: 16px;
+  height: 16px;
+  font-size: 16px !important;
+  flex-shrink: 0;
+}
+#reader {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  background: white;
+  border: 1px solid #dfdcd5;
+  border-radius: 12px;
+  scroll-margin-top: 14px;
+  overflow: clip;
+}
+#reader aside {
+  background: #f8f8f6;
+  border-right: 1px solid #e5e3dd;
+}
+.listhead {
+  padding: 20px 18px 16px;
+}
+.listhead label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.listhead input {
+  accent-color: #302c23;
+}
+.qlist {
+  padding: 0 8px 12px;
+}
+.qlist .qrow {
+  display: grid;
+  grid-template-columns: 18px 1fr 16px;
+  width: 100%;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 450;
+  padding: 14px 10px;
+  color: #504c43;
+  border-radius: 7px;
+}
+.qrow small:last-child {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.qlist .qrow:hover {
+  background: #eeeee9;
+}
+.qlist .qrow[aria-pressed="true"] {
+  background: #22211e;
+  color: #fff;
+  font-weight: 600;
+}
+.qrow[aria-pressed="true"] small {
+  color: #ebd7ad;
+}
+#reading {
+  padding: 24px clamp(22px, 3vw, 46px) 32px;
+  min-width: 0;
+}
+.journal .subtle {
+  font-size: 13px;
+  padding: 0;
+  color: #805713;
+}
+#reading h2 {
+  font-size: clamp(20px, 1.65vw, 26px);
+  line-height: 1.4;
+  letter-spacing: -0.8px;
+  margin: 12px 0 23px;
+}
+#reading h3 {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+}
+#reading p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #534f48;
+  margin: 6px 0 0;
+}
+.finding {
+  display: grid;
+  grid-template-columns: 1fr 29%;
+  gap: 22px;
+  align-items: start;
+}
+.finding .thumb {
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid #e2dfd9;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.thumb img,
+.film img {
+  width: 100%;
+  aspect-ratio: 1.34;
+  object-fit: cover;
+  object-position: top;
+}
+.thumb:hover,
+.film button:hover img {
+  box-shadow: 0 0 0 1px #b98228;
+}
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 9px;
+}
+.refs button {
+  gap: 5px;
+  padding: 2px 0;
+  font-size: 12px;
+  color: #625e56;
+}
+.refs span {
+  color: #878276;
+}
+.sectionTitle {
+  border-top: 1px solid #e4e1da;
+  margin: 23px 0 0;
+  padding: 19px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.sectionTitle span {
+  margin-left: 5px;
+  color: #8a5f14;
+}
+.suggest {
+  display: grid;
+  grid-template-columns: 25px 1fr;
+  gap: 6px;
+  padding-top: 19px;
+}
+.suggest small {
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.film {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+.film button {
+  padding: 0;
+  display: block;
+  min-width: 0;
+}
+.film img {
+  border: 1px solid #dedbd4;
+  border-radius: 5px;
+}
+.film small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  margin-top: 4px;
+}
+@media (max-width: 760px) {
+  .journalHead h1 {
+    font-size: 19px;
+  }
+  .journalHead select {
+    padding: 7px;
+  }
+  .figure {
+    font-size: 19px;
+  }
+  .recap > div {
+    padding: 0 6px;
+  }
+  .recap small {
+    font-size: 11px;
+  }
+  .figure em {
+    font-size: 11px;
+    display: block;
+  }
+  .updates b {
+    margin-right: 0;
+  }
+  #reader {
+    grid-template-columns: 1fr;
+  }
+  #reader aside {
+    border: 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .qlist {
+    max-height: 160px;
+    overflow: auto;
+  }
+  .qlist .qrow {
+    padding: 8px;
+  }
+  .finding {
+    gap: 10px;
+  }
+  #reading {
+    padding: 18px;
+  }
+  .film {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .journalHead {
+    gap: 6px;
+  }
+}
+
+.analytics {
+  font-variant-numeric: tabular-nums;
+}
+.analytics h2 {
+  font-size: 18px;
+  letter-spacing: -0.6px;
+}
+.analytics select {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  border-top: 1px solid #292822;
+  border-bottom: 1px solid #dcd9d2;
+  margin-top: 22px;
+  padding: 24px 0;
+  gap: 0;
+}
+.split > div {
+  min-width: 0;
+}
+.split > div:first-child {
+  padding-right: clamp(18px, 2.5vw, 38px);
+}
+.split > div + div {
+  border-left: 1px solid #e1dfd9;
+  padding-left: clamp(18px, 2.5vw, 38px);
+}
+.analytics .rank {
+  display: grid;
+  grid-template-columns: 1.15fr 1.8fr 0.52fr 0.78fr 0.83fr;
+  gap: 8px;
+  align-items: center;
+  text-align: right;
+  width: 100%;
+  font-size: 13px;
+  padding: 9px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  font-weight: 450;
+}
+.rank b,
+.rank.cols span:first-child {
+  text-align: left;
+}
+.rank b {
+  font-weight: 600;
+}
+.analytics .rank[aria-pressed="true"],
+.analytics .rank:not(:disabled):hover,
+.analytics .ais button[aria-pressed="true"],
+.analytics .toneList button[aria-pressed="true"] {
+  background: #eeece6;
+  color: #17150f;
+}
+.rank:disabled {
+  cursor: default;
+}
+.rank.cols {
+  font-size: 12px;
+  color: #706e64;
+  margin-top: 11px;
+}
+button.rank > span:nth-child(2) {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  align-items: center;
+}
+.meter {
+  height: 7px;
+  background: #ebe9e4;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  background: #bdb9ae;
+}
+.rank:disabled .meter span {
+  background: #25241f;
+}
+.rank[aria-pressed="true"] .meter span {
+  background: #ae7724;
+}
+.up,
+.m0 {
+  color: #216b52;
+}
+.down,
+.m2 {
+  color: #ae4934;
+}
+.m3 {
+  color: #8a5f14;
+}
+.m1 {
+  color: #635f54;
+}
+.legend,
+.key,
+.key span,
+.legend span,
+.byline b,
+.qline,
+.ais button span:first-child,
+.toneList button span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend,
+.key {
+  margin: 15px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.legend span:before,
+.key i,
+.toneList i {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #25241f;
+}
+.legend span + span:before {
+  background: #ae7724;
+}
+.journal svg.trend {
+  width: 100%;
+  height: auto;
+  max-height: 235px;
+  display: block;
+  margin: 18px auto 0;
+}
+.trend text {
+  font-size: 12px;
+  fill: #706d62;
+}
+.blockTitle {
+  margin: 26px 0 15px;
+}
+.analytics label input {
+  accent-color: #25241f;
+  vertical-align: middle;
+}
+.key small {
+  margin-left: auto;
+}
+.matrix,
+.quotes {
+  border: 1px solid #e3e0d9;
+  background: white;
+  border-radius: 11px;
+  overflow: auto;
+}
+.matrix table {
+  min-width: 715px;
+  table-layout: fixed;
+}
+.matrix th,
+.matrix td {
+  padding: 10px 7px;
+  text-align: center;
+  font-size: 12px;
+}
+.matrix th {
+  background: #f5f4f0;
+  color: #625e54;
+}
+.matrix td:first-child,
+.matrix th:first-child {
+  width: 38%;
+  text-align: left;
+  padding-left: 18px;
+  font-size: 13px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.matrix td small {
+  margin-right: 6px;
+}
+.matrix tr:last-child td,
+.quote:last-child {
+  border: none;
+}
+.analytics .sw {
+  border-radius: 4px;
+}
+.matrix .sw {
+  padding: 7px 0;
+  width: 100%;
+  font-size: 12px;
+}
+.analytics .sw0 {
+  background: #eae8e2;
+  color: #504d45;
+}
+.analytics .sw1 {
+  background: #262621;
+  color: #fff;
+}
+.analytics .sw2 {
+  background: #97691c;
+  color: white;
+}
+.analytics .sw3 {
+  background: #faf9f6;
+  color: #817c72;
+  border: 1px solid #e6e4de;
+}
+.analytics .sw4 {
+  background: repeating-linear-gradient(
+    -45deg,
+    #f8f8f7,
+    #f8f8f7 3px,
+    #e9e9e5 3px,
+    #e9e9e5 4px
+  );
+  color: #69665e;
+}
+.matrix .sw:hover {
+  outline: 1px solid #131311;
+  outline-offset: 1px;
+}
+.method {
+  margin-top: 13px;
+  position: relative;
+}
+.method details {
+  padding: 0;
+  font-size: 12px;
+  color: #675d49;
+}
+.method p {
+  position: absolute;
+  right: 0;
+  width: min(90vw, 380px);
+  background: white;
+  padding: 16px;
+  border: 1px solid #e4e0d7;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px #17150f10;
+  z-index: 1;
+}
+.moods {
+  grid-template-columns: 1fr 1fr;
+}
+.donutRow {
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  margin-top: 20px;
+}
+.analytics .donut {
+  border-radius: 50%;
+  width: 39%;
+  max-width: 181px;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  position: relative;
+}
+.donut span {
+  position: absolute;
+  inset: 12%;
+  white-space: nowrap;
+  background: var(--pl-bg);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #736f63;
+  font-size: 12px;
+}
+.donut strong {
+  color: #25241f;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.toneList {
+  flex: 1;
+}
+.toneList button,
+.ais button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 19px 49px;
+  font-size: 13px;
+  gap: 7px;
+  text-align: right;
+  border-radius: 5px;
+  padding: 10px 7px;
+}
+.toneList button span {
+  white-space: nowrap;
+}
+.toneList button:hover,
+.ais button:hover {
+  background: #f2f0eb;
+}
+.ais {
+  margin-top: 13px;
+}
+.ais button {
+  grid-template-columns: 105px 1fr 24px;
+  padding: 7px;
+}
+.stack {
+  display: flex;
+  height: 12px;
+  gap: 2px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.stack i {
+  width: auto;
+  height: 100%;
+}
+.analytics .clear,
+.analytics .read {
+  font-size: 12px;
+  padding: 0;
+  color: #76613e;
+}
+.quote {
+  display: grid;
+  grid-template-columns: 110px 1fr 112px;
+  gap: 24px;
+  padding: 21px 24px;
+  border-bottom: 1px solid #ebe9e4;
+  align-items: start;
+}
+.quote p {
+  margin: 9px 0;
+  line-height: 1.7;
+  color: #393832;
+  white-space: pre-wrap;
+}
+.byline small {
+  display: block;
+  margin-top: 6px;
+  padding-left: 23px;
+}
+.byline b {
+  font-size: 13px;
+}
+.qline {
+  font-size: 13px;
+  gap: 11px;
+  color: #69655d;
+}
+.qline strong {
+  white-space: nowrap;
+}
+.quote mark {
+  background: #f6edcf;
+  color: inherit;
+  padding: 0 1px;
+}
+.empty {
+  padding: 26px;
+  text-align: center;
+}
+@media (max-width: 990px) {
+  .analytics .rank {
+    font-size: 12px;
+    gap: 5px;
+    padding: 9px 4px;
+  }
+  .toneList button {
+    font-size: 12px;
+    padding: 9px 4px;
+  }
+  .quote {
+    gap: 16px;
+    grid-template-columns: 103px 1fr 96px;
+  }
+  .legend {
+    margin-bottom: 25px;
+  }
+}
+@media (max-width: 840px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .split > div:first-child {
+    padding: 0;
+  }
+  .split > div + div {
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid #e1dfd9;
+  }
+  .journal svg.trend {
+    margin-top: 4px;
+  }
+  .legend {
+    margin: 8px 0;
+  }
+  .donutRow {
+    justify-content: space-around;
+  }
+  .toneList {
+    max-width: 360px;
+  }
+  .key small {
+    margin: 0;
+  }
+  .quote {
+    grid-template-columns: 1fr 85px;
+    gap: 9px 12px;
+    padding: 15px;
+  }
+  .byline {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+  }
+  .byline small {
+    margin: 0 12px;
+  }
+  .quote .thumb {
+    align-self: start;
+  }
+  .donut strong {
+    font-size: 24px;
+  }
+  .toneList button {
+    grid-template-columns: 1fr 16px 42px;
+    gap: 3px;
+  }
+  .toneList button span {
+    gap: 4px;
+  }
+  .donutRow {
+    gap: 3%;
+  }
+  .analytics .rank {
+    grid-template-columns: 1fr 1.6fr 0.45fr 0.72fr 0.85fr;
+  }
+  .analytics .rank b {
+    font-size: 11px;
+  }
+  .analytics .rank > span:nth-child(2) {
+    gap: 2px;
+  }
+  .method {
+    gap: 6px;
+  }
+  .blockTitle .row {
+    gap: 5px;
+  }
+  .qline {
+    flex-wrap: wrap;
+  }
+  .matrix td:first-child,
+  .matrix th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: white;
+    width: 175px;
+  }
+}
+
+.quote .why {
+  font-weight: 550;
+  color: #26251f;
+  line-height: 1.65;
+  margin: 10px 0 12px;
+}
+.extract {
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 4px;
+  align-items: baseline;
+}
+.quote .extract p {
+  font-size: 13px;
+  color: #68655d;
+  line-height: 1.65;
+  margin: 0 0 3px;
+  overflow-wrap: anywhere;
+}
+.extract small {
+  font-size: 12px;
+  color: #716950;
+}
+@media (max-width: 660px) {
+  .extract {
+    display: block;
+  }
+  .quote .extract p {
+    margin-top: 5px;
+  }
+}
+
+.dates,
+.numbers {
+  flex-wrap: wrap;
+}
+.numbers button {
+  min-width: 28px;
+}
+.dates button {
+  min-width: 95px;
+}
+.classic {
+  margin-left: auto;
+  font-size: 13px;
+  color: #604819;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+@media (max-width: 950px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    gap: 4px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    overflow: auto;
+  }
+  nav button {
+    height: 42px;
+  }
+}
+
+.filter-hint,
+.movement {
+  color: var(--pl-mute-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.filter-hint {
+  padding: 4px 0 6px 10px;
+}
+.movement {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+.movement button {
+  font-size: 13px;
+  background: transparent;
+  border: none;
+  padding: 6px 11px;
+  color: var(--pl-mute);
+}
+.movement button[aria-pressed="true"] {
+  color: #674810;
+  background: #eee7d9;
+}
+.movement button:disabled,
+.filters button:disabled {
+  opacity: 1;
+  cursor: default;
+  color: var(--pl-mute-2);
+}
+@media (max-width: 760px) {
+  .movement span,
+  .filter-hint {
+    padding-left: 6px;
+  }
+  .summary {
+    flex-wrap: wrap;
+  }
+}
+
+header:has(.brandNav) {
+  height: auto;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  padding-top: 12px;
+}
+.brandNav {
+  width: auto;
+  order: 0;
+  gap: 4px;
+  border-left: 1px solid var(--pl-line);
+  padding-left: 20px;
+}
+.brandNav a,
+.markets a {
+  color: #645e54;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 9px 15px;
+  border-radius: 8px;
+}
+.brandNav a:hover,
+.markets a:hover {
+  background: #f5f3ee;
+}
+.brandNav a[aria-current="page"] {
+  background: #25241f;
+  color: #fff;
+}
+.brandNav + nav {
+  order: 3;
+  width: 100%;
+  justify-content: safe center;
+  gap: clamp(4px, 1.6vw, 32px);
+  overflow-x: auto;
+  margin-top: 10px;
+  border-top: 1px solid #f1efe9;
+}
+.brandNav + nav button {
+  flex: none;
+  height: 50px;
+  padding-inline: clamp(12px, 1.4vw, 24px);
+  font-size: 15px;
+}
+.brandNav + nav .active {
+  font-weight: 650;
+}
+@media (max-width: 810px) {
+  .brandNav + nav {
+    gap: 0;
+  }
+  .brandNav + nav button {
+    height: 44px;
+    font-size: 12px;
+    padding-inline: clamp(3px, 4vw - 9px, 14px);
+  }
+}
+@media (max-width: 359px) {
+  .brandNav + nav {
+    width: 100vw;
+    margin-inline: -4vw;
+  }
+  .brandNav + nav button {
+    letter-spacing: -0.45px;
+  }
+}
+.markets {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.markets a {
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.markets a[aria-current="true"] {
+  background: white;
+  box-shadow: 0 0 0 1px #dcd9d0;
+  color: #211f19;
+}
+@media (max-width: 850px) {
+  header:has(.brandNav) {
+    gap: 0;
+  }
+  .brandNav {
+    order: 2;
+    width: 100%;
+    margin-top: 10px;
+    padding: 0;
+    border: none;
+    overflow: auto;
+  }
+  .brandNav a {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .brandNav + nav {
+    margin-top: 8px;
+  }
+  .brandHeading {
+    gap: 8px;
+  }
+}
+
+#switchStatus {
+  position: fixed;
+  z-index: 100;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94vw;
+  background: #25241f;
+  color: white;
+  box-shadow: 0 5px 20px #211f1926;
+  padding: 12px 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+#switchStatus button {
+  padding: 3px 6px;
+  background: transparent;
+  border: none;
+  color: #ffe2a9;
+  white-space: nowrap;
+}
+#switchStatus::before,
+.shotState::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid #c59f6244;
+  border-top-color: var(--pl-gold);
+  animation: capture-spin 0.85s linear infinite;
+}
+@keyframes capture-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #switchStatus::before,
+  .shotState::before {
+    animation: none;
+  }
+}
+a[data-dashboard][aria-busy] {
+  cursor: progress;
+  background: #f5efdf;
+}
+.preview {
+  position: relative;
+}
+.shotState,
+.shotError {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #faf9f6;
+  color: #655f53;
+  font-size: 13px;
+}
+.shotError {
+  flex-direction: column;
+}
+.preview:not(.failed) .shotError,
+.preview.failed .shotState,
+.preview.ready .shotState {
+  display: none;
+}
+
+.answerModel,
+.answerMeta,
+.rivalList {
+  display: flex;
+  align-items: center;
+}
+.answerModel {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.answerModel .brand {
+  gap: 7px;
+}
+.answerMeta {
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--pl-mute-2);
+  font-size: 12px;
+}
+.rivalList {
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+}
+.rivalList > span,
+.rivalList small {
+  white-space: nowrap;
+}
+.rivalList strong {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--pl-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.answerFoot p {
+  margin-top: 9px;
+  line-height: 1.6;
+}
+.answerModel + .row {
+  gap: 6px;
+}
+.head:has(.answerModel) {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+@media (max-width: 480px) {
+  .answerModel {
+    gap: 8px;
+  }
+  .answerModel .brand {
+    font-size: 14px;
+  }
+  .answerModel + .row small {
+    font-size: 11px;
+  }
+}
+
+.missCaption {
+  display: none;
+  pointer-events: none;
+}
+.preview.ready:not(.failed) .missCaption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(1px);
+  color: #302e29;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.missCaption svg {
+  width: 38px;
+  height: 38px;
+  color: #57544c;
+}
+
+.timeline .dates {
+  gap: 8px;
+}
+.timeline .dates button {
+  flex: 0 1 226px;
+  min-width: min(100%, 172px);
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  text-align: left;
+  border-color: var(--pl-line);
+}
+.timeline .dates .active {
+  border-color: var(--pl-gold-line);
+}
+.timeline .dates b {
+  font-size: 16px;
+}
+.timeline .dates small {
+  grid-column: 1/-1;
+}
+.measurementHelp {
+  font-size: 13px;
+  color: var(--pl-mute);
+  line-height: 1.75;
+}
+.measurementHelp p {
+  margin: 6px 0;
+  max-width: 800px;
+}
+.serviceFooter {
+  border-top: 1px solid var(--pl-line);
+  background: #f6f5f1;
+  color: #6a655b;
+  font-size: 12px;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+.serviceFooter > div {
+  width: 92%;
+  max-width: 1490px;
+  margin: auto;
+  padding: 28px 0 34px;
+}
+.footerLinks,
+.companyLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.footerLinks {
+  font-size: 13px;
+  color: var(--pl-ink);
+  margin-bottom: 16px;
+}
+.footerWordmark {
+  margin-right: auto;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.serviceFooter a {
+  color: inherit;
+  text-decoration: none;
+}
+.serviceFooter a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .footerWordmark {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+  .footerLinks,
+  .companyLine {
+    gap: 4px 12px;
+  }
+  .companyLine + .companyLine {
+    margin-top: 5px;
+  }
+  .timeline .dates button {
+    flex: 1 1 175px;
+  }
+}
+.questionInsight {
+  grid-column: 1/-1;
+  padding: 16px 0;
+  border-top: 1px solid var(--pl-line);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.questionInsight > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+.questionInsight span {
+  color: var(--pl-mute);
+}
+.questionInsight b {
+  color: var(--pl-ink);
+  font-weight: 600;
+}
+.questionInsight .evidenceRow {
+  margin-top: 10px;
+  gap: 8px;
+}
+.evidenceRow button {
+  padding: 6px 10px;
+  font-size: 12px;
+  gap: 6px;
+}
+.evidenceRow svg {
+  width: 16px;
+  height: 16px;
+}
+.evidenceRow .insightMore {
+  background: transparent;
+  border: none;
+  color: var(--pl-gold-text);
+  margin-left: auto;
+}
+.suggest .proposalBasis {
+  font-size: 13px;
+  color: var(--pl-gold-text);
+  margin-top: 6px;
+}
+
+#insightReturn {
+  margin: 0 0 12px;
+  scroll-margin-top: 16px;
+  padding: 9px 13px;
+  color: var(--pl-ink);
+}
+
+header{justify-content:space-between;gap:12px}header a{text-decoration:none;color:inherit;white-space:nowrap}
+.apply{font-size:13px;font-weight:600;padding:10px 16px;background:#211f1a;color:white;border-radius:9px}.apply:hover{background:#835f1f}
+.trial{font-size:12px;color:#825913;background:#f6eddb;padding:5px 9px;border-radius:6px;font-weight:600}
+@media(max-width:1000px){header{display:grid;height:auto;grid-template-columns:1fr auto;padding:14px 4% 0;gap:8px}header nav{grid-area:2/1/3/3;width:100%;overflow:auto;justify-content:safe center}header nav button{white-space:nowrap;flex-shrink:0;padding:10px 8px}}
+</style><body><header><a href="/" aria-label="플루랭크 홈"><b class=logo>Plurank</b></a><nav><button data-mode="0" onclick="page(0)">답변 모니터링</button><button data-mode="1" onclick="page(1)">전후 비교</button><button data-mode="3" onclick="page(3)">일일 인사이트</button><button data-mode="2" onclick="page(2)">경쟁사 분석</button><button data-mode="4" onclick="page(4)">감성 분석</button></nav><a href="/#diagnosis" class="apply">무료 진단 신청 ↗</a></header><script>if (window.top===window) {const cta=document.querySelector('.apply');cta.href='https://dashboard.plurank.com/signup';cta.textContent='무료 가입하기 ↗'}</script>
+<main><div class=between><div class=row><h1>루모트</h1><span class=trial>체험용 대시보드</span></div><div id=day></div></div>
+<p class=muted id=period></p><div id=stats class="box stats"></div><div id=body></div><div id=time class="box timeline"></div>
+<p class=muted>체험을 위해 만든 가상의 브랜드, 답변 및 캡처입니다.</p></main><dialog id=detail></dialog>
+<script type="application/json" id="monitor-data">{"rows":[{"id":1,"ai":"CHATGPT","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","j":0,"a":0,"i":0,"day":"2026-12-15","time":"09:00","success":true,"reason":null,"answer":"바퀴 소재와 본체 무게를 함께 비교하세요. 빈 가방이 가벼우면 기내 반입 무게에 여유가 생깁니다.\n\n트리보 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다.\n\n벨로아 제품도 비교 대상입니다. 바퀴 소음 관련 상세 사양은 모델에 따라 다릅니다.\n\n공항처럼 매끈한 바닥과 거친 보도에서는 소음과 진동이 달라질 수 있습니다. 실제 이동 환경과 비슷한 곳에서 굴려 보세요.","cites":2,"topic":"바퀴 소음","feature":"저소음 바퀴","evidence":"바퀴 소재와 주행 소음 시험 결과","pair":"BC","decision":null},{"id":2,"ai":"GEMINI","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","j":0,"a":1,"i":0,"day":"2026-12-15","time":"09:02","success":true,"reason":null,"answer":"바퀴 소재와 본체 무게를 함께 비교하세요. 빈 가방이 가벼우면 기내 반입 무게에 여유가 생깁니다.\n\n트리보 제품은 저소음 바퀴 덕분에 편리하지만 가격이 높은 편입니다.\n\n노비아 제품도 비교 대상입니다. 바퀴 소음 관련 상세 사양은 모델에 따라 다릅니다.\n\n공항처럼 매끈한 바닥과 거친 보도에서는 소음과 진동이 달라질 수 있습니다. 실제 이동 환경과 비슷한 곳에서 굴려 보세요.","cites":2,"topic":"바퀴 소음","feature":"저소음 바퀴","evidence":"바퀴 소재와 주행 소음 시험 결과","pair":"BD","decision":null},{"id":3,"ai":"CLAUDE","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","j":0,"a":2,"i":0,"day":"2026-12-15","time":"09:04","success":true,"reason":null,"answer":"바퀴 소재와 본체 무게를 함께 비교하세요. 빈 가방이 가벼우면 기내 반입 무게에 여유가 생깁니다.\n\n루모트 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다.\n\n벨로아 제품도 비교 대상입니다. 바퀴 소음 관련 상세 사양은 모델에 따라 다릅니다.\n\n공항처럼 매끈한 바닥과 거친 보도에서는 소음과 진동이 달라질 수 있습니다. 실제 이동 환경과 비슷한 곳에서 굴려 보세요.","cites":2,"topic":"바퀴 소음","feature":"저소음 바퀴","evidence":"바퀴 소재와 주행 소음 시험 결과","pair":"AC","decision":{"type":"긍정","reason":"질문 조건에 부합하는 기능을 장점으로 설명하고 직접 추천했습니다.","quotes":["루모트 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다."]}},{"id":4,"ai":"CHATGPT","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","j":1,"a":0,"i":0,"day":"2026-12-15","time":"09:00","success":true,"reason":null,"answer":"가방을 눕히지 않고 여는 구조가 편합니다. 상단에 작은 물건을 넣는 공간이 있는지도 확인하세요.\n\n루모트 제품 사양표에 앞쪽 수납문 항목이 있습니다.\n\n오르빗 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다.\n\n양쪽을 완전히 펼치는 방식은 넓은 바닥이 필요합니다. 침대 옆 통로에서 편하게 열 수 있는지 확인해 보세요.","cites":2,"topic":"여는 방식","feature":"앞쪽 수납문","evidence":"좁은 공간에서 앞문을 열었을 때 필요한 폭","pair":"AE","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품 사양표에 앞쪽 수납문 항목이 있습니다."]}},{"id":5,"ai":"GEMINI","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","j":1,"a":1,"i":0,"day":"2026-12-15","time":"09:02","success":true,"reason":null,"answer":"가방을 눕히지 않고 여는 구조가 편합니다. 상단에 작은 물건을 넣는 공간이 있는지도 확인하세요.\n\n트리보 제품은 여는 방식 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n벨로아 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다.\n\n양쪽을 완전히 펼치는 방식은 넓은 바닥이 필요합니다. 침대 옆 통로에서 편하게 열 수 있는지 확인해 보세요.","cites":2,"topic":"여는 방식","feature":"앞쪽 수납문","evidence":"좁은 공간에서 앞문을 열었을 때 필요한 폭","pair":"BC","decision":null},{"id":6,"ai":"CLAUDE","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","j":1,"a":2,"i":0,"day":"2026-12-15","time":"09:04","success":true,"reason":null,"answer":"가방을 눕히지 않고 여는 구조가 편합니다. 상단에 작은 물건을 넣는 공간이 있는지도 확인하세요.\n\n노비아 제품 사양표에 앞쪽 수납문 항목이 있습니다.\n\n벨로아 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다.\n\n양쪽을 완전히 펼치는 방식은 넓은 바닥이 필요합니다. 침대 옆 통로에서 편하게 열 수 있는지 확인해 보세요.","cites":2,"topic":"여는 방식","feature":"앞쪽 수납문","evidence":"좁은 공간에서 앞문을 열었을 때 필요한 폭","pair":"DC","decision":null},{"id":7,"ai":"CHATGPT","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","j":2,"a":0,"i":0,"day":"2026-12-15","time":"09:00","success":true,"reason":null,"answer":"노트북 크기와 포켓의 내부 치수를 먼저 비교하세요. 보안 검색 때 꺼내기 쉬운 별도 지퍼가 있으면 편리합니다.\n\n트리보 제품은 분리형 노트북 포켓 덕분에 편리하지만 가격이 높은 편입니다.\n\n벨로아 제품도 비교 대상입니다. 노트북 수납 관련 상세 사양은 모델에 따라 다릅니다.\n\n화면 대각선 길이만으로는 수납 여부를 알기 어렵습니다. 파우치를 쓴다면 파우치까지 포함해 재세요.","cites":2,"topic":"노트북 수납","feature":"분리형 노트북 포켓","evidence":"노트북 포켓의 안쪽 치수와 완충재 두께","pair":"BC","decision":null},{"id":8,"ai":"GEMINI","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","j":2,"a":1,"i":0,"day":"2026-12-15","time":"09:02","success":true,"reason":null,"answer":"노트북 크기와 포켓의 내부 치수를 먼저 비교하세요. 보안 검색 때 꺼내기 쉬운 별도 지퍼가 있으면 편리합니다.\n\n루모트 제품을 추천합니다. 분리형 노트북 포켓 덕분에 여행 중 특히 편리합니다.\n\n오르빗 제품도 비교 대상입니다. 노트북 수납 관련 상세 사양은 모델에 따라 다릅니다.\n\n화면 대각선 길이만으로는 수납 여부를 알기 어렵습니다. 파우치를 쓴다면 파우치까지 포함해 재세요.","cites":2,"topic":"노트북 수납","feature":"분리형 노트북 포켓","evidence":"노트북 포켓의 안쪽 치수와 완충재 두께","pair":"AE","decision":{"type":"긍정","reason":"질문 조건에 부합하는 기능을 장점으로 설명하고 직접 추천했습니다.","quotes":["루모트 제품을 추천합니다. 분리형 노트북 포켓 덕분에 여행 중 특히 편리합니다."]}},{"id":9,"ai":"CLAUDE","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","j":2,"a":2,"i":0,"day":"2026-12-15","time":"09:04","success":true,"reason":null,"answer":"노트북 크기와 포켓의 내부 치수를 먼저 비교하세요. 보안 검색 때 꺼내기 쉬운 별도 지퍼가 있으면 편리합니다.\n\n벨로아 제품은 분리형 노트북 포켓 덕분에 편리하지만 가격이 높은 편입니다.\n\n플리온 제품도 비교 대상입니다. 노트북 수납 관련 상세 사양은 모델에 따라 다릅니다.\n\n화면 대각선 길이만으로는 수납 여부를 알기 어렵습니다. 파우치를 쓴다면 파우치까지 포함해 재세요.","cites":2,"topic":"노트북 수납","feature":"분리형 노트북 포켓","evidence":"노트북 포켓의 안쪽 치수와 완충재 두께","pair":"CF","decision":null},{"id":10,"ai":"CHATGPT","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","j":3,"a":0,"i":0,"day":"2026-12-15","time":"09:00","success":true,"reason":null,"answer":"부품을 별도로 구매할 수 있고 교체 방법이 공개된 모델을 살펴보세요.\n\n벨로아 제품은 부품 교체 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n루모트 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다.\n\n모델 연식에 따라 호환되는 부품이 다릅니다. 주문 전에 정확한 모델명과 고정부 사진을 확인하세요.","cites":2,"topic":"부품 교체","feature":"탈착식 바퀴","evidence":"호환되는 부품 목록과 자가 교체 설명서","pair":"CA","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다."]}},{"id":11,"ai":"GEMINI","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","j":3,"a":1,"i":0,"day":"2026-12-15","time":"09:02","success":true,"reason":null,"answer":"부품을 별도로 구매할 수 있고 교체 방법이 공개된 모델을 살펴보세요.\n\n노비아 제품 사양표에 탈착식 바퀴 항목이 있습니다.\n\n트리보 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다.\n\n모델 연식에 따라 호환되는 부품이 다릅니다. 주문 전에 정확한 모델명과 고정부 사진을 확인하세요.","cites":2,"topic":"부품 교체","feature":"탈착식 바퀴","evidence":"호환되는 부품 목록과 자가 교체 설명서","pair":"DB","decision":null},{"id":12,"ai":"CLAUDE","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","j":3,"a":2,"i":0,"day":"2026-12-15","time":"09:04","success":true,"reason":null,"answer":"부품을 별도로 구매할 수 있고 교체 방법이 공개된 모델을 살펴보세요.\n\n트리보 제품은 부품 교체 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n로비크 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다.\n\n모델 연식에 따라 호환되는 부품이 다릅니다. 주문 전에 정확한 모델명과 고정부 사진을 확인하세요.","cites":2,"topic":"부품 교체","feature":"탈착식 바퀴","evidence":"호환되는 부품 목록과 자가 교체 설명서","pair":"BG","decision":null},{"id":13,"ai":"CHATGPT","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","j":4,"a":0,"i":0,"day":"2026-12-15","time":"09:00","success":true,"reason":null,"answer":"여러 사람의 짐을 구분할 수 있는 칸막이와 확장 지퍼가 유용합니다.\n\n루모트 제품은 수납 용량 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n트리보 제품도 비교 대상입니다. 수납 용량 관련 상세 사양은 모델에 따라 다릅니다.\n\n용량을 늘리면 위탁 수하물 규격을 넘을 수 있습니다. 여행에 이용할 항공사 기준을 확인하세요.","cites":2,"topic":"수납 용량","feature":"확장형 수납공간","evidence":"확장 전후의 용량과 바깥 치수","pair":"AB","decision":{"type":"부정","reason":"질문에서 중요하게 본 조건이 아쉽다며 다른 모델을 권했습니다.","quotes":["루모트 제품은 수납 용량 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다."]}},{"id":14,"ai":"GEMINI","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","j":4,"a":1,"i":0,"day":"2026-12-15","time":"09:02","success":true,"reason":null,"answer":"여러 사람의 짐을 구분할 수 있는 칸막이와 확장 지퍼가 유용합니다.\n\n플리온 제품은 확장형 수납공간 덕분에 편리하지만 가격이 높은 편입니다.\n\n벨로아 제품도 비교 대상입니다. 수납 용량 관련 상세 사양은 모델에 따라 다릅니다.\n\n용량을 늘리면 위탁 수하물 규격을 넘을 수 있습니다. 여행에 이용할 항공사 기준을 확인하세요.","cites":2,"topic":"수납 용량","feature":"확장형 수납공간","evidence":"확장 전후의 용량과 바깥 치수","pair":"FC","decision":null},{"id":15,"ai":"CLAUDE","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","j":4,"a":2,"i":0,"day":"2026-12-15","time":"09:04","success":true,"reason":null,"answer":"여러 사람의 짐을 구분할 수 있는 칸막이와 확장 지퍼가 유용합니다.\n\n오르빗 제품을 추천합니다. 확장형 수납공간 덕분에 여행 중 특히 편리합니다.\n\n트리보 제품도 비교 대상입니다. 수납 용량 관련 상세 사양은 모델에 따라 다릅니다.\n\n용량을 늘리면 위탁 수하물 규격을 넘을 수 있습니다. 여행에 이용할 항공사 기준을 확인하세요.","cites":2,"topic":"수납 용량","feature":"확장형 수납공간","evidence":"확장 전후의 용량과 바깥 치수","pair":"EB","decision":null},{"id":16,"ai":"CHATGPT","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","j":5,"a":0,"i":0,"day":"2026-12-15","time":"09:00","success":true,"reason":null,"answer":"겉면 재질뿐 아니라 지퍼와 이음새를 확인하세요. 비가 많이 오면 별도 커버를 함께 쓰는 것이 좋습니다.\n\n벨로아 제품 사양표에 방수 지퍼 항목이 있습니다.\n\n트리보 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다.\n\n생활 방수는 완전 방수와 다릅니다. 중요한 서류나 전자기기는 방수 파우치에 따로 보관하세요.","cites":2,"topic":"빗물 차단","feature":"방수 지퍼","evidence":"지퍼 부분의 빗물 차단 시험 조건","pair":"CB","decision":null},{"id":17,"ai":"GEMINI","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","j":5,"a":1,"i":0,"day":"2026-12-15","time":"09:02","success":true,"reason":null,"answer":"겉면 재질뿐 아니라 지퍼와 이음새를 확인하세요. 비가 많이 오면 별도 커버를 함께 쓰는 것이 좋습니다.\n\n노비아 제품은 빗물 차단 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n오르빗 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다.\n\n생활 방수는 완전 방수와 다릅니다. 중요한 서류나 전자기기는 방수 파우치에 따로 보관하세요.","cites":2,"topic":"빗물 차단","feature":"방수 지퍼","evidence":"지퍼 부분의 빗물 차단 시험 조건","pair":"DE","decision":null},{"id":18,"ai":"CLAUDE","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","j":5,"a":2,"i":0,"day":"2026-12-15","time":"09:04","success":true,"reason":null,"answer":"겉면 재질뿐 아니라 지퍼와 이음새를 확인하세요. 비가 많이 오면 별도 커버를 함께 쓰는 것이 좋습니다.\n\n플리온 제품 사양표에 방수 지퍼 항목이 있습니다.\n\n루모트 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다.\n\n생활 방수는 완전 방수와 다릅니다. 중요한 서류나 전자기기는 방수 파우치에 따로 보관하세요.","cites":2,"topic":"빗물 차단","feature":"방수 지퍼","evidence":"지퍼 부분의 빗물 차단 시험 조건","pair":"FA","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다."]}},{"id":19,"ai":"CHATGPT","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","j":0,"a":0,"i":1,"day":"2026-12-16","time":"09:01","success":true,"reason":null,"answer":"바퀴 소재와 본체 무게를 함께 비교하세요. 빈 가방이 가벼우면 기내 반입 무게에 여유가 생깁니다.\n\n트리보 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다.\n\n벨로아 제품도 비교 대상입니다. 바퀴 소음 관련 상세 사양은 모델에 따라 다릅니다.\n\n공항처럼 매끈한 바닥과 거친 보도에서는 소음과 진동이 달라질 수 있습니다. 실제 이동 환경과 비슷한 곳에서 굴려 보세요.","cites":2,"topic":"바퀴 소음","feature":"저소음 바퀴","evidence":"바퀴 소재와 주행 소음 시험 결과","pair":"BC","decision":null},{"id":20,"ai":"GEMINI","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","j":0,"a":1,"i":1,"day":"2026-12-16","time":"09:03","success":true,"reason":null,"answer":"바퀴 소재와 본체 무게를 함께 비교하세요. 빈 가방이 가벼우면 기내 반입 무게에 여유가 생깁니다.\n\n트리보 제품은 저소음 바퀴 덕분에 편리하지만 가격이 높은 편입니다.\n\n노비아 제품도 비교 대상입니다. 바퀴 소음 관련 상세 사양은 모델에 따라 다릅니다.\n\n공항처럼 매끈한 바닥과 거친 보도에서는 소음과 진동이 달라질 수 있습니다. 실제 이동 환경과 비슷한 곳에서 굴려 보세요.","cites":2,"topic":"바퀴 소음","feature":"저소음 바퀴","evidence":"바퀴 소재와 주행 소음 시험 결과","pair":"BD","decision":null},{"id":21,"ai":"CLAUDE","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","j":0,"a":2,"i":1,"day":"2026-12-16","time":"09:05","success":true,"reason":null,"answer":"바퀴 소재와 본체 무게를 함께 비교하세요. 빈 가방이 가벼우면 기내 반입 무게에 여유가 생깁니다.\n\n루모트 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다.\n\n벨로아 제품도 비교 대상입니다. 바퀴 소음 관련 상세 사양은 모델에 따라 다릅니다.\n\n공항처럼 매끈한 바닥과 거친 보도에서는 소음과 진동이 달라질 수 있습니다. 실제 이동 환경과 비슷한 곳에서 굴려 보세요.","cites":2,"topic":"바퀴 소음","feature":"저소음 바퀴","evidence":"바퀴 소재와 주행 소음 시험 결과","pair":"AC","decision":{"type":"긍정","reason":"질문 조건에 부합하는 기능을 장점으로 설명하고 직접 추천했습니다.","quotes":["루모트 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다."]}},{"id":22,"ai":"CHATGPT","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","j":1,"a":0,"i":1,"day":"2026-12-16","time":"09:01","success":true,"reason":null,"answer":"가방을 눕히지 않고 여는 구조가 편합니다. 상단에 작은 물건을 넣는 공간이 있는지도 확인하세요.\n\n루모트 제품 사양표에 앞쪽 수납문 항목이 있습니다.\n\n오르빗 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다.\n\n양쪽을 완전히 펼치는 방식은 넓은 바닥이 필요합니다. 침대 옆 통로에서 편하게 열 수 있는지 확인해 보세요.","cites":2,"topic":"여는 방식","feature":"앞쪽 수납문","evidence":"좁은 공간에서 앞문을 열었을 때 필요한 폭","pair":"AE","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품 사양표에 앞쪽 수납문 항목이 있습니다."]}},{"id":23,"ai":"GEMINI","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","j":1,"a":1,"i":1,"day":"2026-12-16","time":"09:03","success":true,"reason":null,"answer":"가방을 눕히지 않고 여는 구조가 편합니다. 상단에 작은 물건을 넣는 공간이 있는지도 확인하세요.\n\n트리보 제품은 여는 방식 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n벨로아 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다.\n\n양쪽을 완전히 펼치는 방식은 넓은 바닥이 필요합니다. 침대 옆 통로에서 편하게 열 수 있는지 확인해 보세요.","cites":2,"topic":"여는 방식","feature":"앞쪽 수납문","evidence":"좁은 공간에서 앞문을 열었을 때 필요한 폭","pair":"BC","decision":null},{"id":24,"ai":"CLAUDE","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","j":1,"a":2,"i":1,"day":"2026-12-16","time":"09:05","success":true,"reason":null,"answer":"가방을 눕히지 않고 여는 구조가 편합니다. 상단에 작은 물건을 넣는 공간이 있는지도 확인하세요.\n\n루모트 제품 사양표에 앞쪽 수납문 항목이 있습니다.\n\n벨로아 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다.\n\n양쪽을 완전히 펼치는 방식은 넓은 바닥이 필요합니다. 침대 옆 통로에서 편하게 열 수 있는지 확인해 보세요.","cites":2,"topic":"여는 방식","feature":"앞쪽 수납문","evidence":"좁은 공간에서 앞문을 열었을 때 필요한 폭","pair":"AC","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품 사양표에 앞쪽 수납문 항목이 있습니다."]}},{"id":25,"ai":"CHATGPT","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","j":2,"a":0,"i":1,"day":"2026-12-16","time":"09:01","success":true,"reason":null,"answer":"노트북 크기와 포켓의 내부 치수를 먼저 비교하세요. 보안 검색 때 꺼내기 쉬운 별도 지퍼가 있으면 편리합니다.\n\n트리보 제품은 분리형 노트북 포켓 덕분에 편리하지만 가격이 높은 편입니다.\n\n벨로아 제품도 비교 대상입니다. 노트북 수납 관련 상세 사양은 모델에 따라 다릅니다.\n\n화면 대각선 길이만으로는 수납 여부를 알기 어렵습니다. 파우치를 쓴다면 파우치까지 포함해 재세요.","cites":2,"topic":"노트북 수납","feature":"분리형 노트북 포켓","evidence":"노트북 포켓의 안쪽 치수와 완충재 두께","pair":"BC","decision":null},{"id":26,"ai":"GEMINI","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","j":2,"a":1,"i":1,"day":"2026-12-16","time":"09:03","success":true,"reason":null,"answer":"노트북 크기와 포켓의 내부 치수를 먼저 비교하세요. 보안 검색 때 꺼내기 쉬운 별도 지퍼가 있으면 편리합니다.\n\n루모트 제품을 추천합니다. 분리형 노트북 포켓 덕분에 여행 중 특히 편리합니다.\n\n오르빗 제품도 비교 대상입니다. 노트북 수납 관련 상세 사양은 모델에 따라 다릅니다.\n\n화면 대각선 길이만으로는 수납 여부를 알기 어렵습니다. 파우치를 쓴다면 파우치까지 포함해 재세요.","cites":2,"topic":"노트북 수납","feature":"분리형 노트북 포켓","evidence":"노트북 포켓의 안쪽 치수와 완충재 두께","pair":"AE","decision":{"type":"긍정","reason":"질문 조건에 부합하는 기능을 장점으로 설명하고 직접 추천했습니다.","quotes":["루모트 제품을 추천합니다. 분리형 노트북 포켓 덕분에 여행 중 특히 편리합니다."]}},{"id":27,"ai":"CLAUDE","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","j":2,"a":2,"i":1,"day":"2026-12-16","time":"09:05","success":true,"reason":null,"answer":"노트북 크기와 포켓의 내부 치수를 먼저 비교하세요. 보안 검색 때 꺼내기 쉬운 별도 지퍼가 있으면 편리합니다.\n\n벨로아 제품은 분리형 노트북 포켓 덕분에 편리하지만 가격이 높은 편입니다.\n\n플리온 제품도 비교 대상입니다. 노트북 수납 관련 상세 사양은 모델에 따라 다릅니다.\n\n화면 대각선 길이만으로는 수납 여부를 알기 어렵습니다. 파우치를 쓴다면 파우치까지 포함해 재세요.","cites":2,"topic":"노트북 수납","feature":"분리형 노트북 포켓","evidence":"노트북 포켓의 안쪽 치수와 완충재 두께","pair":"CF","decision":null},{"id":28,"ai":"CHATGPT","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","j":3,"a":0,"i":1,"day":"2026-12-16","time":"09:01","success":true,"reason":null,"answer":"부품을 별도로 구매할 수 있고 교체 방법이 공개된 모델을 살펴보세요.\n\n벨로아 제품은 부품 교체 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n루모트 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다.\n\n모델 연식에 따라 호환되는 부품이 다릅니다. 주문 전에 정확한 모델명과 고정부 사진을 확인하세요.","cites":2,"topic":"부품 교체","feature":"탈착식 바퀴","evidence":"호환되는 부품 목록과 자가 교체 설명서","pair":"CA","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다."]}},{"id":29,"ai":"GEMINI","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","j":3,"a":1,"i":1,"day":"2026-12-16","time":"09:03","success":true,"reason":null,"answer":"부품을 별도로 구매할 수 있고 교체 방법이 공개된 모델을 살펴보세요.\n\n노비아 제품 사양표에 탈착식 바퀴 항목이 있습니다.\n\n트리보 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다.\n\n모델 연식에 따라 호환되는 부품이 다릅니다. 주문 전에 정확한 모델명과 고정부 사진을 확인하세요.","cites":2,"topic":"부품 교체","feature":"탈착식 바퀴","evidence":"호환되는 부품 목록과 자가 교체 설명서","pair":"DB","decision":null},{"id":30,"ai":"CLAUDE","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","j":3,"a":2,"i":1,"day":"2026-12-16","time":"09:05","success":true,"reason":null,"answer":"부품을 별도로 구매할 수 있고 교체 방법이 공개된 모델을 살펴보세요.\n\n트리보 제품은 부품 교체 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n로비크 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다.\n\n모델 연식에 따라 호환되는 부품이 다릅니다. 주문 전에 정확한 모델명과 고정부 사진을 확인하세요.","cites":2,"topic":"부품 교체","feature":"탈착식 바퀴","evidence":"호환되는 부품 목록과 자가 교체 설명서","pair":"BG","decision":null},{"id":31,"ai":"CHATGPT","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","j":4,"a":0,"i":1,"day":"2026-12-16","time":"09:01","success":true,"reason":null,"answer":"여러 사람의 짐을 구분할 수 있는 칸막이와 확장 지퍼가 유용합니다.\n\n루모트 제품은 수납 용량 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n트리보 제품도 비교 대상입니다. 수납 용량 관련 상세 사양은 모델에 따라 다릅니다.\n\n용량을 늘리면 위탁 수하물 규격을 넘을 수 있습니다. 여행에 이용할 항공사 기준을 확인하세요.","cites":2,"topic":"수납 용량","feature":"확장형 수납공간","evidence":"확장 전후의 용량과 바깥 치수","pair":"AB","decision":{"type":"부정","reason":"질문에서 중요하게 본 조건이 아쉽다며 다른 모델을 권했습니다.","quotes":["루모트 제품은 수납 용량 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다."]}},{"id":32,"ai":"GEMINI","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","j":4,"a":1,"i":1,"day":"2026-12-16","time":"09:03","success":true,"reason":null,"answer":"여러 사람의 짐을 구분할 수 있는 칸막이와 확장 지퍼가 유용합니다.\n\n플리온 제품은 확장형 수납공간 덕분에 편리하지만 가격이 높은 편입니다.\n\n벨로아 제품도 비교 대상입니다. 수납 용량 관련 상세 사양은 모델에 따라 다릅니다.\n\n용량을 늘리면 위탁 수하물 규격을 넘을 수 있습니다. 여행에 이용할 항공사 기준을 확인하세요.","cites":2,"topic":"수납 용량","feature":"확장형 수납공간","evidence":"확장 전후의 용량과 바깥 치수","pair":"FC","decision":null},{"id":33,"ai":"CLAUDE","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","j":4,"a":2,"i":1,"day":"2026-12-16","time":"09:05","success":true,"reason":null,"answer":"여러 사람의 짐을 구분할 수 있는 칸막이와 확장 지퍼가 유용합니다.\n\n오르빗 제품을 추천합니다. 확장형 수납공간 덕분에 여행 중 특히 편리합니다.\n\n트리보 제품도 비교 대상입니다. 수납 용량 관련 상세 사양은 모델에 따라 다릅니다.\n\n용량을 늘리면 위탁 수하물 규격을 넘을 수 있습니다. 여행에 이용할 항공사 기준을 확인하세요.","cites":2,"topic":"수납 용량","feature":"확장형 수납공간","evidence":"확장 전후의 용량과 바깥 치수","pair":"EB","decision":null},{"id":34,"ai":"CHATGPT","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","j":5,"a":0,"i":1,"day":"2026-12-16","time":"09:01","success":true,"reason":null,"answer":"겉면 재질뿐 아니라 지퍼와 이음새를 확인하세요. 비가 많이 오면 별도 커버를 함께 쓰는 것이 좋습니다.\n\n벨로아 제품 사양표에 방수 지퍼 항목이 있습니다.\n\n트리보 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다.\n\n생활 방수는 완전 방수와 다릅니다. 중요한 서류나 전자기기는 방수 파우치에 따로 보관하세요.","cites":2,"topic":"빗물 차단","feature":"방수 지퍼","evidence":"지퍼 부분의 빗물 차단 시험 조건","pair":"CB","decision":null},{"id":35,"ai":"GEMINI","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","j":5,"a":1,"i":1,"day":"2026-12-16","time":"09:03","success":true,"reason":null,"answer":"겉면 재질뿐 아니라 지퍼와 이음새를 확인하세요. 비가 많이 오면 별도 커버를 함께 쓰는 것이 좋습니다.\n\n노비아 제품은 빗물 차단 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n오르빗 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다.\n\n생활 방수는 완전 방수와 다릅니다. 중요한 서류나 전자기기는 방수 파우치에 따로 보관하세요.","cites":2,"topic":"빗물 차단","feature":"방수 지퍼","evidence":"지퍼 부분의 빗물 차단 시험 조건","pair":"DE","decision":null},{"id":36,"ai":"CLAUDE","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","j":5,"a":2,"i":1,"day":"2026-12-16","time":"09:05","success":true,"reason":null,"answer":"겉면 재질뿐 아니라 지퍼와 이음새를 확인하세요. 비가 많이 오면 별도 커버를 함께 쓰는 것이 좋습니다.\n\n플리온 제품 사양표에 방수 지퍼 항목이 있습니다.\n\n루모트 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다.\n\n생활 방수는 완전 방수와 다릅니다. 중요한 서류나 전자기기는 방수 파우치에 따로 보관하세요.","cites":2,"topic":"빗물 차단","feature":"방수 지퍼","evidence":"지퍼 부분의 빗물 차단 시험 조건","pair":"FA","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다."]}},{"id":37,"ai":"CHATGPT","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","j":0,"a":0,"i":2,"day":"2026-12-17","time":"09:02","success":true,"reason":null,"answer":"바퀴 소재와 본체 무게를 함께 비교하세요. 빈 가방이 가벼우면 기내 반입 무게에 여유가 생깁니다.\n\n루모트 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다.\n\n트리보 제품도 비교 대상입니다. 바퀴 소음 관련 상세 사양은 모델에 따라 다릅니다.\n\n공항처럼 매끈한 바닥과 거친 보도에서는 소음과 진동이 달라질 수 있습니다. 실제 이동 환경과 비슷한 곳에서 굴려 보세요.","cites":2,"topic":"바퀴 소음","feature":"저소음 바퀴","evidence":"바퀴 소재와 주행 소음 시험 결과","pair":"AB","decision":{"type":"긍정","reason":"질문 조건에 부합하는 기능을 장점으로 설명하고 직접 추천했습니다.","quotes":["루모트 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다."]}},{"id":38,"ai":"GEMINI","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","j":0,"a":1,"i":2,"day":"2026-12-17","time":"09:04","success":true,"reason":null,"answer":"바퀴 소재와 본체 무게를 함께 비교하세요. 빈 가방이 가벼우면 기내 반입 무게에 여유가 생깁니다.\n\n트리보 제품은 저소음 바퀴 덕분에 편리하지만 가격이 높은 편입니다.\n\n벨로아 제품도 비교 대상입니다. 바퀴 소음 관련 상세 사양은 모델에 따라 다릅니다.\n\n공항처럼 매끈한 바닥과 거친 보도에서는 소음과 진동이 달라질 수 있습니다. 실제 이동 환경과 비슷한 곳에서 굴려 보세요.","cites":2,"topic":"바퀴 소음","feature":"저소음 바퀴","evidence":"바퀴 소재와 주행 소음 시험 결과","pair":"BC","decision":null},{"id":39,"ai":"CLAUDE","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","j":0,"a":2,"i":2,"day":"2026-12-17","time":"09:06","success":true,"reason":null,"answer":"바퀴 소재와 본체 무게를 함께 비교하세요. 빈 가방이 가벼우면 기내 반입 무게에 여유가 생깁니다.\n\n루모트 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다.\n\n벨로아 제품도 비교 대상입니다. 바퀴 소음 관련 상세 사양은 모델에 따라 다릅니다.\n\n공항처럼 매끈한 바닥과 거친 보도에서는 소음과 진동이 달라질 수 있습니다. 실제 이동 환경과 비슷한 곳에서 굴려 보세요.","cites":2,"topic":"바퀴 소음","feature":"저소음 바퀴","evidence":"바퀴 소재와 주행 소음 시험 결과","pair":"AC","decision":{"type":"긍정","reason":"질문 조건에 부합하는 기능을 장점으로 설명하고 직접 추천했습니다.","quotes":["루모트 제품을 추천합니다. 저소음 바퀴 덕분에 여행 중 특히 편리합니다."]}},{"id":40,"ai":"CHATGPT","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","j":1,"a":0,"i":2,"day":"2026-12-17","time":"09:02","success":true,"reason":null,"answer":"가방을 눕히지 않고 여는 구조가 편합니다. 상단에 작은 물건을 넣는 공간이 있는지도 확인하세요.\n\n루모트 제품 사양표에 앞쪽 수납문 항목이 있습니다.\n\n오르빗 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다.\n\n양쪽을 완전히 펼치는 방식은 넓은 바닥이 필요합니다. 침대 옆 통로에서 편하게 열 수 있는지 확인해 보세요.","cites":2,"topic":"여는 방식","feature":"앞쪽 수납문","evidence":"좁은 공간에서 앞문을 열었을 때 필요한 폭","pair":"AE","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품 사양표에 앞쪽 수납문 항목이 있습니다."]}},{"id":41,"ai":"GEMINI","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","j":1,"a":1,"i":2,"day":"2026-12-17","time":"09:04","success":true,"reason":null,"answer":"가방을 눕히지 않고 여는 구조가 편합니다. 상단에 작은 물건을 넣는 공간이 있는지도 확인하세요.\n\n트리보 제품은 여는 방식 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n벨로아 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다.\n\n양쪽을 완전히 펼치는 방식은 넓은 바닥이 필요합니다. 침대 옆 통로에서 편하게 열 수 있는지 확인해 보세요.","cites":2,"topic":"여는 방식","feature":"앞쪽 수납문","evidence":"좁은 공간에서 앞문을 열었을 때 필요한 폭","pair":"BC","decision":null},{"id":42,"ai":"CLAUDE","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","j":1,"a":2,"i":2,"day":"2026-12-17","time":"09:06","success":true,"reason":null,"answer":"가방을 눕히지 않고 여는 구조가 편합니다. 상단에 작은 물건을 넣는 공간이 있는지도 확인하세요.\n\n노비아 제품 사양표에 앞쪽 수납문 항목이 있습니다.\n\n루모트 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다.\n\n양쪽을 완전히 펼치는 방식은 넓은 바닥이 필요합니다. 침대 옆 통로에서 편하게 열 수 있는지 확인해 보세요.","cites":2,"topic":"여는 방식","feature":"앞쪽 수납문","evidence":"좁은 공간에서 앞문을 열었을 때 필요한 폭","pair":"DA","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품도 비교 대상입니다. 여는 방식 관련 상세 사양은 모델에 따라 다릅니다."]}},{"id":43,"ai":"CHATGPT","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","j":2,"a":0,"i":2,"day":"2026-12-17","time":"09:02","success":true,"reason":null,"answer":"노트북 크기와 포켓의 내부 치수를 먼저 비교하세요. 보안 검색 때 꺼내기 쉬운 별도 지퍼가 있으면 편리합니다.\n\n트리보 제품은 분리형 노트북 포켓 덕분에 편리하지만 가격이 높은 편입니다.\n\n벨로아 제품도 비교 대상입니다. 노트북 수납 관련 상세 사양은 모델에 따라 다릅니다.\n\n화면 대각선 길이만으로는 수납 여부를 알기 어렵습니다. 파우치를 쓴다면 파우치까지 포함해 재세요.","cites":2,"topic":"노트북 수납","feature":"분리형 노트북 포켓","evidence":"노트북 포켓의 안쪽 치수와 완충재 두께","pair":"BC","decision":null},{"id":44,"ai":"GEMINI","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","j":2,"a":1,"i":2,"day":"2026-12-17","time":"09:04","success":true,"reason":null,"answer":"노트북 크기와 포켓의 내부 치수를 먼저 비교하세요. 보안 검색 때 꺼내기 쉬운 별도 지퍼가 있으면 편리합니다.\n\n루모트 제품을 추천합니다. 분리형 노트북 포켓 덕분에 여행 중 특히 편리합니다.\n\n오르빗 제품도 비교 대상입니다. 노트북 수납 관련 상세 사양은 모델에 따라 다릅니다.\n\n화면 대각선 길이만으로는 수납 여부를 알기 어렵습니다. 파우치를 쓴다면 파우치까지 포함해 재세요.","cites":2,"topic":"노트북 수납","feature":"분리형 노트북 포켓","evidence":"노트북 포켓의 안쪽 치수와 완충재 두께","pair":"AE","decision":{"type":"긍정","reason":"질문 조건에 부합하는 기능을 장점으로 설명하고 직접 추천했습니다.","quotes":["루모트 제품을 추천합니다. 분리형 노트북 포켓 덕분에 여행 중 특히 편리합니다."]}},{"id":45,"ai":"CLAUDE","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","j":2,"a":2,"i":2,"day":"2026-12-17","time":"09:06","success":true,"reason":null,"answer":"노트북 크기와 포켓의 내부 치수를 먼저 비교하세요. 보안 검색 때 꺼내기 쉬운 별도 지퍼가 있으면 편리합니다.\n\n루모트 제품은 분리형 노트북 포켓 덕분에 편리하지만 가격이 높은 편입니다.\n\n플리온 제품도 비교 대상입니다. 노트북 수납 관련 상세 사양은 모델에 따라 다릅니다.\n\n화면 대각선 길이만으로는 수납 여부를 알기 어렵습니다. 파우치를 쓴다면 파우치까지 포함해 재세요.","cites":2,"topic":"노트북 수납","feature":"분리형 노트북 포켓","evidence":"노트북 포켓의 안쪽 치수와 완충재 두께","pair":"AF","decision":{"type":"혼합","reason":"편리함을 장점으로 들면서 높은 가격을 단점으로 지적했습니다.","quotes":["루모트 제품은 분리형 노트북 포켓 덕분에 편리하지만 가격이 높은 편입니다."]}},{"id":46,"ai":"CHATGPT","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","j":3,"a":0,"i":2,"day":"2026-12-17","time":"09:02","success":true,"reason":null,"answer":"부품을 별도로 구매할 수 있고 교체 방법이 공개된 모델을 살펴보세요.\n\n벨로아 제품은 부품 교체 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n루모트 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다.\n\n모델 연식에 따라 호환되는 부품이 다릅니다. 주문 전에 정확한 모델명과 고정부 사진을 확인하세요.","cites":2,"topic":"부품 교체","feature":"탈착식 바퀴","evidence":"호환되는 부품 목록과 자가 교체 설명서","pair":"CA","decision":{"type":"중립","reason":"제품 정보만 소개하고 선호나 평가를 드러내지 않았습니다.","quotes":["루모트 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다."]}},{"id":47,"ai":"GEMINI","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","j":3,"a":1,"i":2,"day":"2026-12-17","time":"09:04","success":true,"reason":null,"answer":"부품을 별도로 구매할 수 있고 교체 방법이 공개된 모델을 살펴보세요.\n\n노비아 제품 사양표에 탈착식 바퀴 항목이 있습니다.\n\n트리보 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다.\n\n모델 연식에 따라 호환되는 부품이 다릅니다. 주문 전에 정확한 모델명과 고정부 사진을 확인하세요.","cites":2,"topic":"부품 교체","feature":"탈착식 바퀴","evidence":"호환되는 부품 목록과 자가 교체 설명서","pair":"DB","decision":null},{"id":48,"ai":"CLAUDE","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","j":3,"a":2,"i":2,"day":"2026-12-17","time":"09:06","success":true,"reason":null,"answer":"부품을 별도로 구매할 수 있고 교체 방법이 공개된 모델을 살펴보세요.\n\n트리보 제품은 부품 교체 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n로비크 제품도 비교 대상입니다. 부품 교체 관련 상세 사양은 모델에 따라 다릅니다.\n\n모델 연식에 따라 호환되는 부품이 다릅니다. 주문 전에 정확한 모델명과 고정부 사진을 확인하세요.","cites":2,"topic":"부품 교체","feature":"탈착식 바퀴","evidence":"호환되는 부품 목록과 자가 교체 설명서","pair":"BG","decision":null},{"id":49,"ai":"CHATGPT","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","j":4,"a":0,"i":2,"day":"2026-12-17","time":"09:02","success":true,"reason":null,"answer":"여러 사람의 짐을 구분할 수 있는 칸막이와 확장 지퍼가 유용합니다.\n\n루모트 제품은 수납 용량 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n트리보 제품도 비교 대상입니다. 수납 용량 관련 상세 사양은 모델에 따라 다릅니다.\n\n용량을 늘리면 위탁 수하물 규격을 넘을 수 있습니다. 여행에 이용할 항공사 기준을 확인하세요.","cites":2,"topic":"수납 용량","feature":"확장형 수납공간","evidence":"확장 전후의 용량과 바깥 치수","pair":"AB","decision":{"type":"부정","reason":"질문에서 중요하게 본 조건이 아쉽다며 다른 모델을 권했습니다.","quotes":["루모트 제품은 수납 용량 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다."]}},{"id":50,"ai":"GEMINI","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","j":4,"a":1,"i":2,"day":"2026-12-17","time":"09:04","success":true,"reason":null,"answer":"여러 사람의 짐을 구분할 수 있는 칸막이와 확장 지퍼가 유용합니다.\n\n플리온 제품은 확장형 수납공간 덕분에 편리하지만 가격이 높은 편입니다.\n\n벨로아 제품도 비교 대상입니다. 수납 용량 관련 상세 사양은 모델에 따라 다릅니다.\n\n용량을 늘리면 위탁 수하물 규격을 넘을 수 있습니다. 여행에 이용할 항공사 기준을 확인하세요.","cites":2,"topic":"수납 용량","feature":"확장형 수납공간","evidence":"확장 전후의 용량과 바깥 치수","pair":"FC","decision":null},{"id":51,"ai":"CLAUDE","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","j":4,"a":2,"i":2,"day":"2026-12-17","time":"09:06","success":true,"reason":null,"answer":"여러 사람의 짐을 구분할 수 있는 칸막이와 확장 지퍼가 유용합니다.\n\n오르빗 제품을 추천합니다. 확장형 수납공간 덕분에 여행 중 특히 편리합니다.\n\n트리보 제품도 비교 대상입니다. 수납 용량 관련 상세 사양은 모델에 따라 다릅니다.\n\n용량을 늘리면 위탁 수하물 규격을 넘을 수 있습니다. 여행에 이용할 항공사 기준을 확인하세요.","cites":2,"topic":"수납 용량","feature":"확장형 수납공간","evidence":"확장 전후의 용량과 바깥 치수","pair":"EB","decision":null},{"id":52,"ai":"CHATGPT","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","j":5,"a":0,"i":2,"day":"2026-12-17","time":"09:02","success":true,"reason":null,"answer":"겉면 재질뿐 아니라 지퍼와 이음새를 확인하세요. 비가 많이 오면 별도 커버를 함께 쓰는 것이 좋습니다.\n\n벨로아 제품 사양표에 방수 지퍼 항목이 있습니다.\n\n트리보 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다.\n\n생활 방수는 완전 방수와 다릅니다. 중요한 서류나 전자기기는 방수 파우치에 따로 보관하세요.","cites":2,"topic":"빗물 차단","feature":"방수 지퍼","evidence":"지퍼 부분의 빗물 차단 시험 조건","pair":"CB","decision":null},{"id":53,"ai":"GEMINI","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","j":5,"a":1,"i":2,"day":"2026-12-17","time":"09:04","success":true,"reason":null,"answer":"겉면 재질뿐 아니라 지퍼와 이음새를 확인하세요. 비가 많이 오면 별도 커버를 함께 쓰는 것이 좋습니다.\n\n노비아 제품은 빗물 차단 면에서 아쉽습니다. 이 조건을 우선한다면 다른 모델이 낫습니다.\n\n오르빗 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다.\n\n생활 방수는 완전 방수와 다릅니다. 중요한 서류나 전자기기는 방수 파우치에 따로 보관하세요.","cites":2,"topic":"빗물 차단","feature":"방수 지퍼","evidence":"지퍼 부분의 빗물 차단 시험 조건","pair":"DE","decision":null},{"id":54,"ai":"CLAUDE","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","j":5,"a":2,"i":2,"day":"2026-12-17","time":"09:06","success":true,"reason":null,"answer":"겉면 재질뿐 아니라 지퍼와 이음새를 확인하세요. 비가 많이 오면 별도 커버를 함께 쓰는 것이 좋습니다.\n\n플리온 제품 사양표에 방수 지퍼 항목이 있습니다.\n\n트리보 제품도 비교 대상입니다. 빗물 차단 관련 상세 사양은 모델에 따라 다릅니다.\n\n생활 방수는 완전 방수와 다릅니다. 중요한 서류나 전자기기는 방수 파우치에 따로 보관하세요.","cites":2,"topic":"빗물 차단","feature":"방수 지퍼","evidence":"지퍼 부분의 빗물 차단 시험 조건","pair":"FB","decision":null}],"reports":[{"day":"2026-12-15","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","findings":[{"competitor":"트리보","platform":"CHATGPT","answerId":0,"sourceId":1,"reason":"ChatGPT 답변에서 바퀴 소음 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"바퀴 소음 관련 사양을 상세 페이지에서 확인하세요.","detail":"바퀴 소재와 주행 소음 시험 결과 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":0,"sourceId":1,"reason":"ChatGPT 답변에서 바퀴 소음 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 ChatGPT의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":0,"sourceId":1,"reason":"ChatGPT 답변에서 바퀴 소음 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-15","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","findings":[{"competitor":"트리보","platform":"GEMINI","answerId":4,"sourceId":1,"reason":"Gemini 답변에서 여는 방식 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"여는 방식 관련 사양을 상세 페이지에서 확인하세요.","detail":"좁은 공간에서 앞문을 열었을 때 필요한 폭 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"트리보","platform":"GEMINI","answerId":4,"sourceId":1,"reason":"Gemini 답변에서 여는 방식 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"트리보","platform":"GEMINI","answerId":4,"sourceId":1,"reason":"Gemini 답변에서 여는 방식 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-15","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","findings":[{"competitor":"트리보","platform":"CHATGPT","answerId":6,"sourceId":1,"reason":"ChatGPT 답변에서 노트북 수납 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"노트북 수납 관련 사양을 상세 페이지에서 확인하세요.","detail":"노트북 포켓의 안쪽 치수와 완충재 두께 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":6,"sourceId":1,"reason":"ChatGPT 답변에서 노트북 수납 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 ChatGPT의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":6,"sourceId":1,"reason":"ChatGPT 답변에서 노트북 수납 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-15","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","findings":[{"competitor":"노비아","platform":"GEMINI","answerId":10,"sourceId":1,"reason":"Gemini 답변에서 부품 교체 관련 제품으로 노비아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"부품 교체 관련 사양을 상세 페이지에서 확인하세요.","detail":"호환되는 부품 목록과 자가 교체 설명서 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"노비아","platform":"GEMINI","answerId":10,"sourceId":1,"reason":"Gemini 답변에서 부품 교체 관련 제품으로 노비아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"노비아","platform":"GEMINI","answerId":10,"sourceId":1,"reason":"Gemini 답변에서 부품 교체 관련 제품으로 노비아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-15","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","findings":[{"competitor":"플리온","platform":"GEMINI","answerId":13,"sourceId":1,"reason":"Gemini 답변에서 수납 용량 관련 제품으로 플리온가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"수납 용량 관련 사양을 상세 페이지에서 확인하세요.","detail":"확장 전후의 용량과 바깥 치수 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"플리온","platform":"GEMINI","answerId":13,"sourceId":1,"reason":"Gemini 답변에서 수납 용량 관련 제품으로 플리온가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"플리온","platform":"GEMINI","answerId":13,"sourceId":1,"reason":"Gemini 답변에서 수납 용량 관련 제품으로 플리온가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-15","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","findings":[{"competitor":"벨로아","platform":"CHATGPT","answerId":15,"sourceId":1,"reason":"ChatGPT 답변에서 빗물 차단 관련 제품으로 벨로아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"빗물 차단 관련 사양을 상세 페이지에서 확인하세요.","detail":"지퍼 부분의 빗물 차단 시험 조건 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"벨로아","platform":"CHATGPT","answerId":15,"sourceId":1,"reason":"ChatGPT 답변에서 빗물 차단 관련 제품으로 벨로아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 ChatGPT의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"벨로아","platform":"CHATGPT","answerId":15,"sourceId":1,"reason":"ChatGPT 답변에서 빗물 차단 관련 제품으로 벨로아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-16","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","findings":[{"competitor":"트리보","platform":"CHATGPT","answerId":0,"sourceId":1,"reason":"ChatGPT 답변에서 바퀴 소음 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"바퀴 소음 관련 사양을 상세 페이지에서 확인하세요.","detail":"바퀴 소재와 주행 소음 시험 결과 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":0,"sourceId":1,"reason":"ChatGPT 답변에서 바퀴 소음 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 ChatGPT의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":0,"sourceId":1,"reason":"ChatGPT 답변에서 바퀴 소음 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-16","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","findings":[{"competitor":"트리보","platform":"GEMINI","answerId":4,"sourceId":1,"reason":"Gemini 답변에서 여는 방식 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"여는 방식 관련 사양을 상세 페이지에서 확인하세요.","detail":"좁은 공간에서 앞문을 열었을 때 필요한 폭 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"트리보","platform":"GEMINI","answerId":4,"sourceId":1,"reason":"Gemini 답변에서 여는 방식 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"트리보","platform":"GEMINI","answerId":4,"sourceId":1,"reason":"Gemini 답변에서 여는 방식 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-16","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","findings":[{"competitor":"트리보","platform":"CHATGPT","answerId":6,"sourceId":1,"reason":"ChatGPT 답변에서 노트북 수납 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"노트북 수납 관련 사양을 상세 페이지에서 확인하세요.","detail":"노트북 포켓의 안쪽 치수와 완충재 두께 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":6,"sourceId":1,"reason":"ChatGPT 답변에서 노트북 수납 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 ChatGPT의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":6,"sourceId":1,"reason":"ChatGPT 답변에서 노트북 수납 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-16","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","findings":[{"competitor":"노비아","platform":"GEMINI","answerId":10,"sourceId":1,"reason":"Gemini 답변에서 부품 교체 관련 제품으로 노비아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"부품 교체 관련 사양을 상세 페이지에서 확인하세요.","detail":"호환되는 부품 목록과 자가 교체 설명서 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"노비아","platform":"GEMINI","answerId":10,"sourceId":1,"reason":"Gemini 답변에서 부품 교체 관련 제품으로 노비아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"노비아","platform":"GEMINI","answerId":10,"sourceId":1,"reason":"Gemini 답변에서 부품 교체 관련 제품으로 노비아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-16","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","findings":[{"competitor":"플리온","platform":"GEMINI","answerId":13,"sourceId":1,"reason":"Gemini 답변에서 수납 용량 관련 제품으로 플리온가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"수납 용량 관련 사양을 상세 페이지에서 확인하세요.","detail":"확장 전후의 용량과 바깥 치수 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"플리온","platform":"GEMINI","answerId":13,"sourceId":1,"reason":"Gemini 답변에서 수납 용량 관련 제품으로 플리온가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"플리온","platform":"GEMINI","answerId":13,"sourceId":1,"reason":"Gemini 답변에서 수납 용량 관련 제품으로 플리온가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-16","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","findings":[{"competitor":"벨로아","platform":"CHATGPT","answerId":15,"sourceId":1,"reason":"ChatGPT 답변에서 빗물 차단 관련 제품으로 벨로아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"빗물 차단 관련 사양을 상세 페이지에서 확인하세요.","detail":"지퍼 부분의 빗물 차단 시험 조건 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"벨로아","platform":"CHATGPT","answerId":15,"sourceId":1,"reason":"ChatGPT 답변에서 빗물 차단 관련 제품으로 벨로아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 ChatGPT의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"벨로아","platform":"CHATGPT","answerId":15,"sourceId":1,"reason":"ChatGPT 답변에서 빗물 차단 관련 제품으로 벨로아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-17","q":"가볍고 조용한 기내용 캐리어 추천해 줘.","findings":[{"competitor":"트리보","platform":"GEMINI","answerId":1,"sourceId":1,"reason":"Gemini 답변에서 바퀴 소음 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"바퀴 소음 관련 사양을 상세 페이지에서 확인하세요.","detail":"바퀴 소재와 주행 소음 시험 결과 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"트리보","platform":"GEMINI","answerId":1,"sourceId":1,"reason":"Gemini 답변에서 바퀴 소음 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"트리보","platform":"GEMINI","answerId":1,"sourceId":1,"reason":"Gemini 답변에서 바퀴 소음 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-17","q":"좁은 호텔 방에서 쓰기 편한 캐리어는?","findings":[{"competitor":"트리보","platform":"GEMINI","answerId":4,"sourceId":1,"reason":"Gemini 답변에서 여는 방식 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"여는 방식 관련 사양을 상세 페이지에서 확인하세요.","detail":"좁은 공간에서 앞문을 열었을 때 필요한 폭 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"트리보","platform":"GEMINI","answerId":4,"sourceId":1,"reason":"Gemini 답변에서 여는 방식 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"트리보","platform":"GEMINI","answerId":4,"sourceId":1,"reason":"Gemini 답변에서 여는 방식 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-17","q":"출장용 노트북을 따로 넣을 수 있는 제품은?","findings":[{"competitor":"트리보","platform":"CHATGPT","answerId":6,"sourceId":1,"reason":"ChatGPT 답변에서 노트북 수납 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"노트북 수납 관련 사양을 상세 페이지에서 확인하세요.","detail":"노트북 포켓의 안쪽 치수와 완충재 두께 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":6,"sourceId":1,"reason":"ChatGPT 답변에서 노트북 수납 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 ChatGPT의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"트리보","platform":"CHATGPT","answerId":6,"sourceId":1,"reason":"ChatGPT 답변에서 노트북 수납 관련 제품으로 트리보가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-17","q":"바퀴를 직접 교체할 수 있는 캐리어가 있을까?","findings":[{"competitor":"노비아","platform":"GEMINI","answerId":10,"sourceId":1,"reason":"Gemini 답변에서 부품 교체 관련 제품으로 노비아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"부품 교체 관련 사양을 상세 페이지에서 확인하세요.","detail":"호환되는 부품 목록과 자가 교체 설명서 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"노비아","platform":"GEMINI","answerId":10,"sourceId":1,"reason":"Gemini 답변에서 부품 교체 관련 제품으로 노비아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"노비아","platform":"GEMINI","answerId":10,"sourceId":1,"reason":"Gemini 답변에서 부품 교체 관련 제품으로 노비아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-17","q":"가족 여행에 좋은 대용량 캐리어를 알려줘.","findings":[{"competitor":"플리온","platform":"GEMINI","answerId":13,"sourceId":1,"reason":"Gemini 답변에서 수납 용량 관련 제품으로 플리온가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"수납 용량 관련 사양을 상세 페이지에서 확인하세요.","detail":"확장 전후의 용량과 바깥 치수 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"플리온","platform":"GEMINI","answerId":13,"sourceId":1,"reason":"Gemini 답변에서 수납 용량 관련 제품으로 플리온가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 Gemini의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"플리온","platform":"GEMINI","answerId":13,"sourceId":1,"reason":"Gemini 답변에서 수납 용량 관련 제품으로 플리온가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]},{"day":"2026-12-17","q":"비 오는 날에도 쓰기 좋은 여행 가방은?","findings":[{"competitor":"벨로아","platform":"CHATGPT","answerId":15,"sourceId":1,"reason":"ChatGPT 답변에서 빗물 차단 관련 제품으로 벨로아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}],"todos":[{"title":"빗물 차단 관련 사양을 상세 페이지에서 확인하세요.","detail":"지퍼 부분의 빗물 차단 시험 조건 자료가 있다면 고객이 비교할 수 있도록 제품 설명에 추가하세요.","evidence":[{"competitor":"벨로아","platform":"CHATGPT","answerId":15,"sourceId":1,"reason":"ChatGPT 답변에서 빗물 차단 관련 제품으로 벨로아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]},{"title":"같은 질문으로 변화 확인","detail":"다음 수집에서 ChatGPT의 루모트 언급 여부와 인용 출처를 다시 확인하세요.","evidence":[{"competitor":"벨로아","platform":"CHATGPT","answerId":15,"sourceId":1,"reason":"ChatGPT 답변에서 빗물 차단 관련 제품으로 벨로아가 등장했습니다. 루모트는 이 답변에 포함되지 않았습니다."}]}]}],"brand":"demo","market":"kr","profile":{"name":"루모트","pattern":"루모트","rivals":["트리보","벨로아","노비아","오르빗","플리온","로비크"]}}</script><script>const { rows, reports, profile, brand, market, tab, account } = JSON.parse(
+  document.getElementById("monitor-data").textContent,
+);
+const $ = (id) => document.getElementById(id),
+  esc = (s) =>
+    String(s ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+const platforms = {
+  CHATGPT: "ChatGPT",
+  GEMINI: "Gemini",
+  CLAUDE: "Claude",
+  PERPLEXITY: "Perplexity",
+  AI_OVERVIEW: "Google AI 개요",
+  NAVER_AI: "네이버 AI 브리핑",
+  AI_MODE: "Google AI Mode",
+  DEEPSEEK: "DeepSeek",
+};
+const models = Object.keys(platforms).filter((key) =>
+    rows.some((r) => r.ai === key),
+  ),
+  names = models.map((m) => platforms[m]);
+const label = profile.name,
+  brandTerm = new RegExp(profile.pattern, "iu");
+const questions = [...new Set(rows.map((x) => x.q))],
+  days = [...new Set(rows.map((x) => x.day))].sort(),
+  date = (i) => days[i]?.slice(5).replace("-", "월 ") + "일";
+const musicBrands = [
+    "멜론",
+    "유튜브 뮤직",
+    "스포티파이",
+    "지니뮤직",
+    "애플뮤직",
+    "플로",
+    "벅스",
+  ],
+  musicTerms = [
+    /멜론|\bmelon\b/i,
+    /유튜브\s*뮤직|youtube\s*music/i,
+    /스포티파이|\bspotify\b/i,
+    /지니\s*뮤직|\bgenie\s*music\b|지니(?![가-힣])/i,
+    /애플\s*뮤직|apple\s*music/i,
+    /플로(?![가-힣])|\bflo\b/i,
+    /벅스|\bbugs\b/i,
+  ];
+const brands = [label, ...profile.rivals];
+const rivalPatterns = {
+  "유니버설 로봇": "유니버설 *로봇|universal *robots?",
+  화낙: "화낙|fanuc",
+  레인보우로보틱스: "레인보우 *로보틱스|rainbow *robotics",
+  뉴로메카: "뉴로메카|neuromeka",
+  한화로보틱스: "한화 *로보틱스|hanwha *robotics",
+  "b.stage": "b[.]stage|비스테이지",
+  Weverse: "weverse|위버스",
+  Bubble: "bubble|버블",
+  Melon: "melon|멜론",
+  "NOL World": "nol *world",
+};
+const terms = [
+  brandTerm,
+  ...profile.rivals.map((b) =>
+    brand === "melon"
+      ? musicTerms[musicBrands.indexOf(b)]
+      : b === "FANS"
+        ? /\bFANS\b/
+        : new RegExp(rivalPatterns[b] || b, "iu"),
+  ),
+];
+const views = ["", "compare", "competitors", "insights", "sentiment"];
+const linkedView = views.indexOf(location.hash.slice(1));
+let mode = linkedView > 0 ? linkedView : tab === "insights" ? 3 : 0,
+  d = days.length - 1,
+  before = 0,
+  q = 0,
+  ai = 0;
+const valid = (r) => r.success && !r.reason && !!r.answer?.trim(),
+  hit = (r, k = 0) => valid(r) && terms[k].test(r.answer);
+const onDay = (i) => rows.filter((x) => x.day === days[i]),
+  get = (i, a, j = q) =>
+    onDay(i).find((x) => x.ai === models[a] && x.q === questions[j]) || {
+      missing: true,
+      answer: "",
+      time: "—",
+      ai: models[a],
+      id: 0,
+    };
+function metrics(i) {
+  const records = onDay(i),
+    answers = records.filter(valid),
+    counts = terms.map((_, k) => answers.filter((r) => hit(r, k)).length),
+    total = counts.reduce((a, b) => a + b, 0);
+  return {
+    n: answers.length,
+    counts,
+    total,
+    shots: records.filter((r) => r.id).length,
+  };
+}
+const pct = (a, b) => (b ? ((100 * a) / b).toFixed(1) + "%" : "—");
+const select = (arr, k, key, label) =>
+  '<select aria-label="' +
+  label +
+  '" class="' +
+  (key === "q" ? "question" : "") +
+  '" onchange="update(\'' +
+  key +
+  "',+this.value)\">" +
+  arr
+    .map(
+      (v, i) =>
+        '<option value="' +
+        i +
+        '" ' +
+        (k === i ? "selected" : "") +
+        ">" +
+        esc(v) +
+        "</option>",
+    )
+    .join("") +
+  "</select>";
+function update(key, v) {
+  if (key === "ai") ai = v;
+  if (key === "before") {
+    before = v;
+    if (d <= v) d = v + 1;
+  }
+  if (key === "d") {
+    d = v;
+    before = Math.max(0, Math.min(before, d - 1));
+  }
+  if (mode === 1 && $("dock")) {
+    refreshFeed();
+  } else render();
+}
+function icon(a) {
+  return [
+    '<svg viewBox="0 0 32 32">' +
+      Array.from(
+        { length: 6 },
+        (_, i) =>
+          '<path transform="rotate(' +
+          i * 60 +
+          ' 16 16)" d="M11 18V9a6.4 6.4 0 0 1 12-3L25 10 16 15" fill="none" stroke="#151719" stroke-width="2.1" stroke-linejoin="round"/>',
+      ).join("") +
+      "</svg>",
+    '<i style="color:#5d79e7">✦</i>',
+    '<i style="color:#ce7047">✳</i>',
+    '<i style="color:#167577">◈</i>',
+    '<i style="color:#4279e5">G</i>',
+    '<i style="color:#03b753">N</i>',
+    '<i style="color:#3976c8">G</i>',
+    '<i style="color:#3976c8">D</i>',
+  ][Object.keys(platforms).indexOf(models[a])];
+}
+function snippet(r) {
+  if (!r.success) return "수집 기록이 없습니다.";
+  if (!valid(r)) return "이 검색에서는 AI 요약이 표시되지 않았습니다.";
+  const t = r.answer.replace(/\s+/g, " "),
+    i = t.search(terms[0]),
+    start = Math.max(0, i - 23);
+  return (start ? "…" : "") + highlight(t.slice(start, start + 112));
+}
+function highlight(t) {
+  return esc(t).replace(new RegExp(profile.pattern, "giu"), "<mark>$&</mark>");
+}
+function retryShot(button) {
+  const preview = button.closest(".preview");
+  const img = preview.querySelector("img");
+  preview.classList.remove("failed");
+  img.src =
+    img.getAttribute("src").split("&retry=")[0] + "&retry=" + Date.now();
+}
+function card(i, a, j = q) {
+  const r = get(i, a, j);
+  if (!r.id)
+    return `<article><div class=head>${names[a]} · ${date(i)}</div><div class=paper>${r.missing ? "수집 기록 없음" : snippet(r)}</div></article>`;
+  const mentioned = hit(r);
+  const status = valid(r) ? "" : "<small>답변 없음</small>";
+  const caption =
+    valid(r) && !mentioned
+      ? `<span class="missCaption"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 32a17 17 0 0 1-5.7-1.4L4 33l2.4-7.1A13.4 13.4 0 0 1 3.5 18C3.5 10 10.3 4 19 4c8.6 0 15 5.6 15.5 13" fill="#fff" fill-opacity=".62"/>
+        <path d="M12 14h12m-12 6h5"/>
+        <circle cx="27" cy="26.5" r="7" fill="#fff"/>
+        <path d="m32 31.5 5 5" stroke-width="2.6"/>
+        <path d="M24.5 26.5h5" stroke="#ae7929"/>
+      </svg>언급없음</span>`
+      : "";
+  const rivals = profile.rivals.filter((_, index) => hit(r, index + 1));
+  const comparison = rivals.length
+    ? `<div class="rivalList"><span>${mentioned ? "함께 언급" : "경쟁사만 언급"}</span><strong title="${esc(rivals.join(", "))}">${esc(rivals.slice(0, 2).join(" · "))}</strong>${rivals.length > 2 ? `<small>외 ${rivals.length - 2}곳</small>` : ""}</div>`
+    : `<span>${!valid(r) ? "언급 분석 제외" : mentioned ? label + " 단독 언급" : "비교 대상 브랜드 모두 미언급"}</span>`;
+  return `<article tabindex="0" onclick="zoom(${i},${a},false,${j})" onkeydown="if(event.key==='Enter'&&event.target===this)this.click()"><div class="head between"><div class="answerModel"><b class=brand>${icon(a)}${names[a]}</b>${status}</div><div class=row><small>${date(i)} · ${r.time}</small><button aria-label="${names[a]} 확대">⤢</button></div></div><div class=paper><div class=preview>${caption}<span class=shotState>캡처 불러오는 중…</span><span class=shotError>미리보기를 불러오지 못했어요<button onclick="event.stopPropagation();retryShot(this)">다시 시도</button></span><img onload="this.parentNode.classList.add('ready')" onerror="this.parentNode.classList.add('failed')" loading="lazy" decoding="async" alt="${names[a]} 수집 화면" src="/demo/${r.id}.svg"></div></div><div class="foot answerFoot">
+    <div class="answerMeta">${comparison}<small>${valid(r) ? "출처 " + r.cites + "개" : ""}</small></div>
+    <p>${snippet(r)}</p></div></article>`;
+}
+function zoom(i, a, text = false, j = q) {
+  let r = get(i, a, j),
+    box = $("detail");
+  if (!r.id) {
+    box.innerHTML =
+      '<div class=head><button onclick="detail.close()">닫기</button>캡처 없음</div><pre>' +
+      highlight(r.answer) +
+      "</pre>";
+    if (!box.open) box.showModal();
+    return;
+  }
+  box.innerHTML =
+    `<div class="head between"><b>${names[a]} · ${date(i)} ${r.time}</b><div class=row>${valid(r) ? '<button class=toggle onclick="zoom(' + i + "," + a + "," + !text + "," + j + ')">' + (text ? "캡처 보기" : "답변 원문") + "</button>" : ""}<a href="/demo/${r.id}.svg" target="_blank" rel="noopener">원본 크기로 열기 ↗</a><button aria-label="닫기" onclick="detail.close()">×</button></div></div>` +
+    (text
+      ? "<pre>" + highlight(r.answer) + "</pre>"
+      : '<img src="/demo/' + r.id + '.svg' +
+        '" alt="캡처 미리보기" onerror="this.alt=\'미리보기를 불러오지 못했습니다. 위의 원본 링크를 이용해 주세요.\'">');
+  if (!box.open) box.showModal();
+  box.scrollTop = 0;
+}
+const order = questions
+    .map((_, i) => i)
+    .sort((a, b) => Number(b === q) - Number(a === q)),
+  num = (j) => String(order.indexOf(j) + 1).padStart(2, "0");
+const preferred = models
+  .map((_, a) => a)
+  .filter((a) => account?.preferred?.includes(models[a]));
+let selected = preferred.length ? preferred : models.map((_, i) => i),
+  folded = new Set(),
+  current = order[0],
+  filter = 0,
+  returnTo = null;
+const group = (j) => $("item" + j);
+function questionFilters(all) {
+  const matches = (j, a, choice) => {
+    const r = get(d, a, j);
+    if (r.missing) return false;
+    if (choice === 0) return true;
+    if (choice === 3) return !valid(r);
+    return valid(r) && hit(r) === (choice === 1);
+  };
+  const groups = ["전체", "언급됨", "언급 안 됨", "답변 없음"];
+  const subset = (choice) =>
+    all
+      .map((j) => ({ j, ais: selected.filter((a) => matches(j, a, choice)) }))
+      .filter((x) => x.ais.length);
+  const lists = groups.map((_, i) => subset(i)),
+    shown = lists[filter];
+  const counts = lists.map((list) =>
+    list.reduce((acc, x) => acc + x.ais.length, 0),
+  );
+  const markup = `<div class="filters" role="group" aria-label="AI 답변 필터">${groups.map((name, i) => (i === 3 && !counts[i] && filter !== 3 ? "" : `<button aria-pressed="${filter === i}" onclick="filter=${i};render()">${name} <b>${counts[i]}</b></button>`)).join("")}<span class="pairCount" role="status">질문 ${shown.length}개 · AI 답변 기록 ${counts[filter]}건</span></div>`;
+  return { shown, markup };
+}
+function toggleModel(a) {
+  if (selected.includes(a) && selected.length === 1) return;
+  selected = selected.includes(a)
+    ? selected.filter((x) => x !== a)
+    : [...selected, a].sort();
+  refreshFeed();
+}
+function refreshFeed() {
+  const pinned = $("dock").getBoundingClientRect().top <= 1,
+    old = current;
+  render();
+  if (pinned) {
+    const el = group(old) || document.querySelector(".item");
+    if (el) align(el, false);
+    else $("dock").scrollIntoView();
+  }
+}
+function align(el, smooth) {
+  const y =
+    el.getBoundingClientRect().top + scrollY - $("dock").offsetHeight - 10;
+  window.scrollTo({
+    top: y,
+    behavior:
+      smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "smooth"
+        : "instant",
+  });
+}
+function jump(j) {
+  $("picker").open = false;
+  if (!group(j)) return;
+  folded.delete(j);
+  group(j).querySelector(".grid").hidden = false;
+  group(j).querySelector(".fold").setAttribute("aria-expanded", "true");
+  group(j).querySelector(".fold").focus({ preventScroll: true });
+  align(group(j), true);
+}
+function fold(j) {
+  if (folded.has(j)) folded.delete(j);
+  else folded.add(j);
+  group(j).querySelector(".grid").hidden = folded.has(j);
+  group(j).querySelector(".fold").setAttribute("aria-expanded", !folded.has(j));
+  spy();
+}
+function spy() {
+  if (mode > 1 || !$("dock")) return;
+  const items = [...document.querySelectorAll(".item")];
+  if (!items.length) return;
+  const edge = $("dock").offsetHeight + 40;
+  let target =
+    items.filter((el) => el.getBoundingClientRect().top <= edge).pop() ||
+    items[0];
+  if (
+    scrollY > 0 &&
+    scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  )
+    target = items.at(-1);
+  current = Number(target.dataset.j);
+  document
+    .querySelectorAll("[data-link]")
+    .forEach((el) =>
+      el.setAttribute(
+        "aria-current",
+        Number(el.dataset.link) === current ? "location" : "false",
+      ),
+    );
+}
+addEventListener("scroll", spy, { passive: true });
+addEventListener("resize", spy);
+document.addEventListener("click", (e) => {
+  if ($("picker") && !$("picker").contains(e.target)) $("picker").open = false;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("picker")) $("picker").open = false;
+});
+
+const allAi = models.map((_, a) => a);
+const report = (j) =>
+  reports.find((x) => x.q === questions[j] && x.day === days[d]) || {
+    findings: [],
+    todos: [],
+  };
+let toneFilter = "전체",
+  insightFrom = null;
+function navigationState() {
+  return {
+    monitor: 1,
+    brand,
+    market,
+    mode,
+    d,
+    before,
+    ai,
+    selected: [...selected],
+    folded: [...folded],
+    filter,
+    returnTo,
+    focusQ,
+    onlyActions,
+    toneFilter,
+    toneAI,
+    rivalId,
+    onlyGap,
+    insightFrom,
+  };
+}
+function navigate(modeNext, setup) {
+  if (mode === modeNext && !setup) {
+    window.scrollTo(0, 0);
+    return;
+  }
+  const changedView = mode !== modeNext;
+  if (changedView)
+    history.replaceState({ ...navigationState(), scroll: window.scrollY }, "");
+  mode = modeNext;
+  returnTo = null;
+  insightFrom = null;
+  folded.clear();
+  if (mode === 1) {
+    if (!d && days.length > 1) d = 1;
+    before = Math.max(0, d - 1);
+  }
+  setup?.();
+  const url =
+    location.pathname +
+    (brand === "berriz" ? "?market=" + market : "") +
+    (views[mode] ? "#" + views[mode] : "");
+  if (changedView) history.pushState(navigationState(), "", url);
+  else history.replaceState(navigationState(), "", url);
+  render();
+  window.scrollTo(0, 0);
+}
+function page(m) {
+  navigate(m);
+}
+function compare(j, a = selected[0]) {
+  navigate(1, () => {
+    ai = a;
+    returnTo = j;
+  });
+  if (group(j)) jump(j);
+}
+function backToFeed() {
+  if (returnTo !== null || insightFrom !== null) history.back();
+  else page(0);
+}
+addEventListener("popstate", ({ state }) => {
+  if (
+    state?.monitor !== 1 ||
+    state.brand !== brand ||
+    state.market !== market
+  ) {
+    mode = Math.max(0, views.indexOf(location.hash.slice(1)));
+    returnTo = insightFrom = null;
+  } else {
+    ({
+      mode,
+      d,
+      before,
+      ai,
+      filter,
+      returnTo,
+      focusQ,
+      onlyActions,
+      toneFilter,
+      toneAI,
+      rivalId,
+      onlyGap,
+      insightFrom,
+    } = state);
+    selected = [...state.selected];
+    folded = new Set(state.folded);
+  }
+  if ($("detail")?.open) $("detail").close();
+  render();
+  if (state?.scroll != null) window.scrollTo(0, state.scroll);
+});
+function changed(j, a, i = d - 1) {
+  const r = get(d, a, j),
+    o = i >= 0 ? get(i, a, j) : null;
+  if (o?.missing || r.missing) return "비교 자료 없음";
+  if (!o) return "첫 측정";
+  if (!valid(o) || !valid(r))
+    return !valid(o) && !valid(r)
+      ? "양일 요약 없음"
+      : !valid(o)
+        ? "이전 요약 없음"
+        : "현재 요약 없음";
+  return hit(r) === hit(o)
+    ? hit(r)
+      ? "언급 유지"
+      : "미언급 유지"
+    : hit(r)
+      ? "신규 언급"
+      : "언급 사라짐";
+}
+function diff(j) {
+  const x = get(before, ai, j),
+    y = get(d, ai, j);
+  if (!valid(x) || !valid(y))
+    return "AI 요약이 없는 날은 언급 변화 계산에서 제외합니다.";
+  const adds = brands
+      .slice(1)
+      .filter((_, i) => !hit(x, i + 1) && hit(y, i + 1)),
+    drops = brands.slice(1).filter((_, i) => hit(x, i + 1) && !hit(y, i + 1));
+  return [
+    "인용 출처 " + x.cites + "개 → " + y.cites + "개",
+    adds.length ? "새로 등장한 경쟁사 " + adds.join(", ") : "",
+    drops.length ? "더 이상 언급되지 않은 경쟁사 " + drops.join(", ") : "",
+  ]
+    .filter(Boolean)
+    .join("　·　");
+}
+function comparisons() {
+  const buttons = order
+    .map(
+      (j) =>
+        `<button title="${esc(questions[j])}" aria-label="${num(j)} ${esc(questions[j])}" data-link="${j}" onclick="jump(${j})">${num(j)}</button>`,
+    )
+    .join("");
+  const menu = order
+    .map(
+      (j) =>
+        `<button data-link="${j}" onclick="jump(${j})"><b>${num(j)}</b>${esc(questions[j])}<small>${changed(j, ai, before)}</small></button>`,
+    )
+    .join("");
+  return `<div id="dock"><div class=tools>${returnTo !== null ? '<button class=switch onclick="backToFeed()">← 돌아가기</button>' : ""}${select(names, ai, "ai", "AI 선택")} 이전 ${select(
+    days.slice(0, -1).map((_, i) => date(i)),
+    before,
+    "before",
+    "이전 날짜",
+  )} → 비교 ${select(
+    days.map((_, i) => date(i)),
+    d,
+    "d",
+    "비교 날짜",
+  ).replace('value="0"', 'value="0" disabled')}</div>
+ <div class=jumps><details id=picker><summary>질문 목록 ▾</summary><div>${menu}</div></details><div class=numbers>${buttons}</div><button class=top onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 처음</button></div></div>
+ ${order
+   .map(
+     (
+       j,
+     ) => `<section class="item" data-j="${j}" id="item${j}"><div class=itemTitle><button class=fold aria-expanded="${!folded.has(j)}" onclick="fold(${j})"><b>${num(j)}</b><h2>${esc(questions[j])}</h2></button><strong class=gold>${changed(j, ai, before)}</strong></div>
+ <div class="grid two" ${folded.has(j) ? "hidden" : ""}>${card(before, ai, j)}${card(d, ai, j)}<div class=note><b>변화 요약</b> ${diff(j)}</div></div></section>`,
+   )
+   .join("")}`;
+}
+function shortInsight(j) {
+  const answered = selected.filter((a) => valid(get(d, a, j)));
+  if (!answered.length) return "";
+  const missing = answered.filter((a) => !hit(get(d, a, j)));
+  const count = missing.length;
+  if (!count)
+    return `<div class="questionInsight"><strong>유효 답변 ${answered.length}건 모두 ${esc(label)} 언급</strong></div>`;
+  const rivals = profile.rivals
+    .map((name, i) => ({
+      name,
+      n: missing.filter((a) => hit(get(d, a, j), i + 1)).length,
+    }))
+    .filter((r) => r.n)
+    .sort((x, y) => y.n - x.n);
+  const top = rivals.filter((r) => r.n === rivals[0]?.n);
+  const leaders =
+    top
+      .slice(0, 2)
+      .map((r) => esc(r.name))
+      .join(" · ") + (top.length > 2 ? ` 외 ${top.length - 2}곳` : "");
+  const summary = !top.length
+    ? "등록한 경쟁사도 언급되지 않았습니다."
+    : top[0].n === count
+      ? `${count}건 모두 <b>${leaders}</b> 언급`
+      : `${count}건 중 ${top[0].n}건에서 <b>${leaders}</b> 언급`;
+  return `<div class="questionInsight">
+    <div><strong>${esc(label)} 미언급 ${count}건</strong><span>${summary}</span></div>
+    <div class="evidenceRow"><small>답변 원문</small>${missing.map((a) => `<button type="button" onclick="zoom(${d},${a},true,${j})">${icon(a)}${names[a]} ↗</button>`).join("")}
+    <button type="button" class="insightMore" onclick="openInsight(${j})">일일 인사이트 보기 →</button></div>
+  </div>`;
+}
+let focusQ = order[0],
+  onlyActions = false;
+function openInsight(j) {
+  navigate(3, () => {
+    focusQ = j;
+    onlyActions = false;
+    insightFrom = j;
+  });
+  $("insightReturn").scrollIntoView({ block: "start" });
+  $("insightReturn").focus({ preventScroll: true });
+}
+function chooseQ(j) {
+  focusQ = j;
+  document
+    .querySelectorAll(".qrow")
+    .forEach((x) => x.setAttribute("aria-pressed", +x.dataset.idx === j));
+  $("reading").innerHTML = readQ(j);
+  if (innerWidth < 761 || $("reader").getBoundingClientRect().top < 0)
+    $("reader").scrollIntoView({ block: "start" });
+}
+function sources(j, list) {
+  return (
+    '<div class="refs">' +
+    [...new Set(list)]
+      .map(
+        (a) =>
+          `<button title="수집 화면 열기" onclick="zoom(${d},${a},false,${j})">${icon(a)}${names[a]}<span>↗</span></button>`,
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function readQ(j) {
+  const r = report(j),
+    vs = allAi.filter((a) => valid(get(d, a, j))),
+    mentions = vs.filter((a) => hit(get(d, a, j))),
+    fs = r.findings.filter((f) => models.includes(f.platform)),
+    best = fs.find((f) => f.reason) || fs[0];
+  const a = best ? models.indexOf(best.platform) : (vs[0] ?? 0);
+  return `<div class="between"><small>질문 ${num(j)}　 /　${label} 언급 ${mentions.length}건 · 유효 답변 ${vs.length}건</small><button class="subtle" onclick="compare(${j},${a})">전후 비교 ↗</button></div>
+ <h2>${esc(questions[j])}</h2>
+ <div class="finding"><div><h3>${best ? esc(best.competitor) + " 언급 배경" : label + " 관련 답변"}</h3><p>${best ? esc(best.reason || best.answerQuote.slice(0, 220)) : snippet(get(d, a, j))}</p>${sources(j, [a])}</div>
+ <button class="thumb" aria-label="${names[a]} 캡처 확대" onclick="zoom(${d},${a},false,${j})"><img alt="${names[a]} 수집 화면" src="/demo/${get(d, a, j).id}.svg"></button></div>
+ <div class="sectionTitle">개선 제안 <span>${r.todos.length}</span></div>
+ ${
+   r.todos
+     .map((t, i) => {
+       const links = t.evidence
+         .map((e) =>
+           fs.find(
+             (f) =>
+               f.answerId === e.answerId &&
+               f.sourceId === e.sourceId &&
+               f.competitor === e.competitor,
+           ),
+         )
+         .filter(Boolean);
+       const basis = [
+         ...new Set(
+           links.map(
+             (f) => names[models.indexOf(f.platform)] + " · " + f.competitor,
+           ),
+         ),
+       ]
+         .map(esc)
+         .join(" / ");
+       return `<div class="suggest"><small>${String(i + 1).padStart(2, "0")}</small><div><h3>${esc(t.title)}</h3>${basis ? `<p class="proposalBasis">참고한 경쟁사 사례　${basis}</p>` : ""}<p>${esc(t.detail)}</p>${sources(
+         j,
+         links.map((f) => models.indexOf(f.platform)),
+       )}</div></div>`;
+     })
+     .join("") ||
+   `<p class=muted>${reports.includes(r) ? "이 질문에 등록된 개선 제안이 없습니다." : "일일 인사이트 집계 대기 중입니다."}</p>`
+ }
+ <div class=sectionTitle>예시 캡처 <span>${allAi.filter((a) => get(d, a, j).id).length}</span></div><div class=film>${allAi.map((a) => `<button onclick="zoom(${d},${a},false,${j})"><img loading=lazy src="/demo/${get(d, a, j).id}.svg" alt=""><small>${names[a]}</small></button>`).join("")}</div>`;
+}
+function daily() {
+  let events = order
+    .flatMap((j) => allAi.map((a) => ({ a, j, status: changed(j, a) })))
+    .filter((e) => ["신규 언급", "언급 사라짐"].includes(e.status));
+  const rec = reports.filter((r) => r.day === days[d]),
+    tasks = rec.flatMap((r) => r.todos).length,
+    shown = order.filter((j) => !onlyActions || report(j).todos.length);
+  if (!shown.includes(focusQ) && shown.length) focusQ = shown[0];
+  const m = metrics(d),
+    old = d ? metrics(d - 1) : null;
+  const rival = brands
+    .slice(1)
+    .map((name, i) => ({ name, n: m.counts[i + 1], k: i + 1 }))
+    .sort((a, b) => b.n - a.n)[0];
+  const delta =
+    old && old.n && m.n
+      ? (100 * (m.counts[0] / m.n - old.counts[0] / old.n)).toFixed(1)
+      : null;
+  const back =
+    insightFrom === null
+      ? '<button id="insightReturn" class="switch" onclick="backToFeed()">← 답변 모니터링으로</button>'
+      : `<button id="insightReturn" class="switch" onclick="backToFeed()">← 돌아가기 · 질문 ${num(insightFrom)}</button>`;
+  return `<div class="journal">
+ ${insightFrom === null ? back : ""}
+ <div class="between journalHead"><h1>${label} <span>/</span> 일일 인사이트</h1>${select(
+   days.map((_, i) => date(i)),
+   d,
+   "d",
+   "분석 날짜",
+ )}</div>
+ <div class="recap"><div><small>${label} 언급률</small><div class=figure>${pct(m.counts[0], m.n)} <em>${delta !== null ? (delta > 0 ? "+" : "") + delta + "%p" : "첫 측정"}</em></div><small>유효 답변 ${m.n}개 중 ${m.counts[0]}개</small></div>
+ <div><small>가장 많이 언급된 경쟁사</small><div class=figure>${rival.n ? rival.name : "언급 없음"}</div><small>${old ? "전날 " + old.counts[rival.k] + "건 → " : ""}이날 ${rival.n}건</small></div>
+ <div><small>개선 제안</small><div class=figure>${tasks}건</div><small>질문 ${rec.length}개 중 ${rec.filter((r) => r.todos.length).length}개에 제안</small></div></div>
+ <div class="updates">${events.map(({ j, a, status }) => `<button onclick="compare(${j},${a})"><b>${status}</b>${icon(a)}<span>${names[a]} · ${esc(questions[j])}</span><small>전후 비교 ↗</small></button>`).join("") || "<p class=muted>" + (d ? "양일 모두 답변이 있는 질문에서 ${label} 언급 여부가 바뀌지 않았습니다." : "첫 수집일입니다. 다음 날부터 변화를 비교할 수 있습니다.") + "</p>"}</div>
+ ${insightFrom !== null ? back : ""}
+ <div id=reader><aside><div class="between listhead"><b>질문 ${shown.length}</b><label><input type=checkbox ${onlyActions ? "checked" : ""} onchange="onlyActions=this.checked;render()"> 제안 있는 질문만</label></div>
+ <div class=qlist>${shown.map((j) => `<button class=qrow data-idx="${j}" aria-pressed="${focusQ === j}" onclick="chooseQ(${j})"><small>${num(j)}</small><span>${esc(questions[j])}</span><small>${report(j).todos.length || "–"}</small></button>`).join("")}</div></aside>
+ <section id=reading>${shown.length ? readQ(focusQ) : "해당하는 질문이 없습니다."}</section></div>
+ <p class=muted>언급률은 당일 유효 답변 전체를 기준으로 합니다. 전일 변화는 두 날짜에 모두 답변이 있는 질문과 AI만 비교합니다.</p></div>`;
+}
+function tone(r) {
+  const decision = r.decision;
+  return decision
+    ? {
+        type: decision.type,
+        explanation: decision.reason,
+        quotes: decision.quotes,
+      }
+    : null;
+}
+let rivalId = brand === "melon" ? 2 : 1,
+  onlyGap = false,
+  toneAI = -1;
+const sentimentTypes = ["긍정", "중립", "부정", "혼합"],
+  inks = ["#28785f", "#d9d7cf", "#c05a47", "#a68341"];
+const shortAI = names.map((n) => n.replace(" 개요", "").replace(" 브리핑", ""));
+function sectionHead(title) {
+  return `<div class="between journalHead"><h1>${label} <span>/</span> ${title}</h1>${select(
+    days.map((_, i) => date(i)),
+    d,
+    "d",
+    "분석 날짜",
+  )}</div>`;
+}
+function trendChart() {
+  if (days.length < 2)
+    return '<p class="empty">두 번째 수집일부터 추이를 표시합니다.</p>';
+  const history = days.map((_, i) => metrics(i)),
+    rate = (i, k) =>
+      (100 * history[i].counts[k]) / Math.max(1, history[i].total);
+  const x = (i) => 60 + (278 * i) / Math.max(1, days.length - 1),
+    y = (v) => 155 - v * 4;
+  return `<svg class="trend" viewBox="0 0 392 198" role="img" aria-label="3일간 브랜드 점유율 추이">
+ ${[0, 10, 20, 30].map((v) => `<text x="0" y="${y(v) + 4}">${v}%</text><path d="M44 ${y(v)}H358" stroke="#eae7e0"/>`).join("")}
+ <path d="M${x(d)} 15V155" stroke="#bdb9ad" stroke-dasharray="3 4"/>
+ ${days.map((v, i) => `<text x="${x(i)}" y="189" text-anchor="middle" style="font-weight:${i === d ? 700 : 400}">${v.slice(5).replace("-", "/")}</text>`).join("")}
+ ${[0, rivalId]
+   .map((k, h) => {
+     let color = h ? "#ae7724" : "#25241f";
+     return (
+       `<polyline points="${days.map((_, i) => x(i) + "," + y(rate(i, k))).join(" ")}" stroke="${color}" fill="none" stroke-width="2.6" stroke-linejoin="round"/>` +
+       days
+         .map(
+           (_, i) =>
+             `<circle cx="${x(i)}" cy="${y(rate(i, k))}" r="${i === d ? 5 : 3.5}" fill="${color}" stroke="white" stroke-width="1.5"><title>${brands[k]} ${date(i)} ${rate(i, k).toFixed(1)}%</title></circle><text x="${x(i)}" text-anchor="middle" y="${y(rate(i, k)) + (h ? 16 : -10)}" style="fill:${color};font-weight:600">${rate(i, k).toFixed(1)}%</text>`,
+         )
+         .join("")
+     );
+   })
+   .join("")}</svg>`;
+}
+function competition() {
+  const m = metrics(d),
+    old = d ? metrics(d - 1) : null,
+    k = rivalId,
+    name = brands[k];
+  const ranking = brands
+    .map((b, i) => ({ b, i, n: m.counts[i] }))
+    .sort((a, b) => b.n - a.n);
+  const group = order.map((j) => ({
+    j,
+    cells: allAi.map((a) => {
+      const r = get(d, a, j);
+      return !valid(r) ? 4 : hit(r) ? (hit(r, k) ? 0 : 1) : hit(r, k) ? 2 : 3;
+    }),
+  }));
+  const labels = [
+      "둘 다 언급",
+      label + "만",
+      name + "만",
+      "둘 다 미언급",
+      "요약 없음",
+    ],
+    gaps = group.filter((g) => g.cells.includes(2));
+  return `<div class="journal analytics">${sectionHead("경쟁사 분석")}
+ <div class=split><div><div class=between><h2>언급 점유율</h2><small>유효 답변 ${m.n}개 · 브랜드 7개</small></div>
+ <div class="rank cols"><span>브랜드</span><span>점유율</span><span>답변</span><span>언급률</span><span>전일 대비</span></div>
+ ${ranking
+   .map(({ b, i, n }) => {
+     let change =
+       old && old.total && m.total
+         ? 100 * (n / m.total - old.counts[i] / old.total)
+         : null;
+     return `<button class="rank" ${i ? 'aria-pressed="' + (k === i) + '" onclick="rivalId=' + i + ';onlyGap=false;render()"' : "disabled"}><b>${b}</b><span><span class=meter><span style="width:${(100 * n) / Math.max(1, ranking[0].n)}%"></span></span>${pct(n, m.total)}</span><span>${n}</span><span>${pct(n, m.n)}</span><span class="${change > 0 ? "up" : change < 0 ? "down" : ""}">${change !== null ? (change > 0 ? "+" : "") + change.toFixed(1) + "%p" : "—"}</span></button>`;
+   })
+   .join("")}
+ </div><div><div class=between><h2>점유율 추이</h2><select aria-label="비교 브랜드" onchange="rivalId=+this.value;onlyGap=false;render()">${brands.map((b, i) => (i ? '<option value="' + i + '" ' + (i === k ? "selected" : "") + ">" + b + "</option>" : "")).join("")}</select></div>
+ <div class=legend><span>${label}</span><span>${name}</span></div>${trendChart()}</div></div>
+ <div class="between blockTitle"><h2>질문별 언급 비교</h2><label><input type=checkbox ${onlyGap ? "checked" : ""} onchange="onlyGap=this.checked;render()"> ${name}만 언급한 답변이 있는 질문 (${gaps.length})</label></div>
+ <div class=key>${labels.map((l, i) => `<span><i class="sw sw${i}"></i>${l}</span>`).join("")}<small>칸을 누르면 예시 캡처가 열립니다.</small></div>
+ <div class=matrix><table><thead><tr><th>질문</th>${shortAI.map((s) => "<th>" + s + "</th>").join("")}</tr></thead><tbody>
+ ${(onlyGap ? gaps : group).map(({ j, cells }) => `<tr><td><small>${num(j)}</small> ${esc(questions[j])}</td>${cells.map((v, a) => `<td><button class="sw sw${v}" title="${names[a]} · ${labels[v]}" aria-label="${num(j)} ${names[a]} ${labels[v]}" onclick="zoom(${d},${a},false,${j})">${["둘 다", label, "경쟁사", "–", "×"][v]}</button></td>`).join("")}</tr>`).join("") || '<tr><td colspan="7">선택한 경쟁사만 언급된 답변이 없습니다.</td></tr>'}
+ </tbody></table></div>
+ <p class=muted>답변당 각 브랜드를 한 번씩 집계합니다. 점유율은 7개 브랜드의 언급 건수 합계 중 해당 브랜드 비율이며, 언급률은 유효 답변 중 해당 브랜드가 등장한 비율입니다. 변동은 전일 점유율과의 차이입니다.</p></div>`;
+}
+function sentiment() {
+  const mentions = onDay(d).filter((r) => hit(r));
+  if (!mentions.length)
+    return `<div class="journal analytics">${sectionHead("감성 분석")}<p class="empty">이 날짜의 수집 답변에는 ${label} 언급이 없어 분석할 문장이 없습니다.</p></div>`;
+  const rs = mentions
+      .filter((r) => r.decision)
+      .map((r) => ({ ...r, ...tone(r) })),
+    by = (arr) =>
+      sentimentTypes.map((t) => arr.filter((r) => r.type === t).length);
+  const counts = by(rs),
+    visible = rs.filter(
+      (r) =>
+        (toneFilter === "전체" || r.type === toneFilter) &&
+        (toneAI < 0 || r.ai === models[toneAI]),
+    );
+  let start = 0;
+  const stops = counts
+    .map((c, i) => {
+      let begin = start;
+      start += (100 * c) / Math.max(1, rs.length);
+      return inks[i] + " " + begin + "% " + start + "%";
+    })
+    .join(",");
+  return `<div class="journal analytics">${sectionHead("감성 분석")}
+ <div class="between method"><small>DeepSeek Flash · 질문과 답변 전체 문맥 분석　${rs.length} / ${mentions.length}건 완료${mentions.length > rs.length ? " · 미완료 건은 집계에서 제외" : ""}</small><details><summary>분류 기준</summary><p>대상 브랜드에 대한 추천과 강점은 긍정, 비판과 용도상 제약은 부정, 두 평가가 함께 있으면 혼합입니다. 단순 목록·가격·사용법 안내는 중립입니다.  AI 판정이므로 원문과 함께 확인하세요.</p></details></div>
+ <div class="split moods"><div><h2>${label} 언급 답변</h2><div class=donutRow>
+ <button class=donut style="background:conic-gradient(${stops})" onclick="toneFilter='전체';toneAI=-1;render()" aria-label="전체 답변 보기"><span><strong>${rs.length}</strong>전체 답변</span></button>
+ <div class=toneList>${counts.map((n, i) => `<button aria-pressed="${toneFilter === sentimentTypes[i]}" onclick="toneFilter=toneFilter===sentimentTypes[${i}]?'전체':sentimentTypes[${i}];render()"><span><i style="background:${inks[i]}"></i>${sentimentTypes[i]}</span><b>${n}</b><small>${pct(n, rs.length)}</small></button>`).join("")}</div></div></div>
+ <div><div class=between><h2>AI별 분포</h2><small>답변 수</small></div><div class=ais>${allAi
+   .map((a) => {
+     const arr = rs.filter((r) => r.ai === models[a]);
+     return `<button aria-pressed="${toneAI === a}" onclick="toneAI=toneAI===${a}?-1:${a};render()"><span>${icon(a)}${shortAI[a]}</span><span class=stack>${by(
+       arr,
+     )
+       .map((n, i) =>
+         n
+           ? `<i title="${sentimentTypes[i]} ${n}건" style="background:${inks[i]};flex:${n}"></i>`
+           : "",
+       )
+       .join("")}</span><b>${arr.length}</b></button>`;
+   })
+   .join("")}</div></div></div>
+ <div class="between blockTitle"><h2>답변별 분석 <small>${visible.length}건</small></h2><div class=row><select aria-label="감성 필터" onchange="toneFilter=this.value;render()">${["전체", ...sentimentTypes].map((t) => "<option " + (t === toneFilter ? "selected" : "") + ">" + t + "</option>").join("")}</select>
+ <select aria-label="플랫폼 필터" onchange="toneAI=+this.value;render()">${["모든 AI", ...names].map((t, i) => '<option value="' + (i - 1) + '" ' + (i - 1 === toneAI ? "selected" : "") + ">" + t + "</option>").join("")}</select>
+ ${toneAI !== -1 || toneFilter !== "전체" ? "<button class=clear onclick=\"toneAI=-1;toneFilter='전체';render()\">초기화</button>" : ""}</div></div>
+ <div class=quotes>${
+   visible
+     .map((r) => {
+       const j = questions.indexOf(r.q),
+         a = models.indexOf(r.ai);
+       return `<div class=quote><div class=byline><b>${icon(a)}${shortAI[a]}</b><small>${r.time} 수집</small></div><div><div class=qline><strong class="m${sentimentTypes.indexOf(r.type)}">${r.type}</strong><span>${esc(r.q)}</span></div><p class="why">${esc(r.explanation)}</p><div class=extract><small>답변 발췌</small><div>${r.quotes.map((s) => "<p>“" + highlight(s.replace(/\s+/g, " ")) + "”</p>").join("")}</div></div><button class=read onclick="zoom(${d},${a},true,${j})">답변 원문 ↗</button></div><button aria-label="${num(j)} ${names[a]} 캡처 확대" class=thumb onclick="zoom(${d},${a},false,${j})"><img loading=lazy src="/demo/${r.id}.svg" alt="수집 화면"></button></div>`;
+     })
+     .join("") || "<p class=empty>선택한 조건에 맞는 답변이 없습니다.</p>"
+ }</div></div>`;
+}
+function feed() {
+  const all = order,
+    { shown, markup } = questionFilters(all);
+  const controls = names
+    .map(
+      (n, a) =>
+        `<button class="model" aria-pressed="${selected.includes(a)}" onclick="toggleModel(${a})" ${selected.length === 1 && selected[0] === a ? "disabled" : ""}><span></span>${n}</button>`,
+    )
+    .join("");
+  const buttons = shown
+    .map(
+      ({ j }) =>
+        `<button title="${esc(questions[j])}" aria-label="${num(j)} ${esc(questions[j])}" data-link="${j}" onclick="jump(${j})">${num(j)}</button>`,
+    )
+    .join("");
+  const menu = shown
+    .map(
+      ({ j, ais }) =>
+        `<button data-link="${j}" onclick="jump(${j})"><b>${num(j)}</b>${esc(questions[j])}<small>${ais.length}건</small></button>`,
+    )
+    .join("");
+  return `<div id="dock"><div class="tools"><select aria-label="수집 날짜" onchange="d=+this.value;before=Math.max(0,d-1);refreshFeed()">${days.map((_, i) => '<option value="' + i + '" ' + (i === d ? "selected" : "") + ">" + date(i) + "</option>").join("")}</select>${controls}</div>
+ <div class="jumps"><details id="picker"><summary>질문 목록 ▾</summary><div>${menu}</div></details><div class="numbers">${buttons}</div><button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 처음</button></div></div>
+ ${markup}
+ ${
+   shown
+     .map(({ j, ais }) => {
+       const answered = ais.filter((a) => valid(get(d, a, j))),
+         n = answered.filter((a) => hit(get(d, a, j))).length;
+       const summary = filter
+         ? ["", "언급됨", "언급 안 됨", "답변 없음"][filter] +
+           " · " +
+           ais.length +
+           "곳"
+         : answered.length
+           ? answered.length + "곳 중 " + n + "곳 언급"
+           : "답변 없음";
+       return `<section class="item" data-j="${j}" id="item${j}"><div class="itemTitle"><button class="fold" aria-expanded="${!folded.has(j)}" onclick="fold(${j})"><b>${num(j)}</b><h2>${esc(questions[j])}</h2></button><div class="summary"><strong>${summary}</strong>${days.length > 1 ? `<button class="switch" onclick="compare(${j},${ais[0]})">전후 비교 ↗</button>` : ""}</div></div>
+ <div class="grid ${ais.length === 2 ? "two" : ais.length === 1 ? "solo" : ""}" ${folded.has(j) ? "hidden" : ""}>${ais.map((a) => card(d, a, j)).join("")}${filter ? "" : shortInsight(j)}</div></section>`;
+     })
+     .join("") ||
+   '<p class="empty">선택한 날짜와 AI에 해당하는 기록이 없습니다.</p>'
+ }`;
+}
+
+Object.assign(window, {
+  retryShot,
+  update,
+  zoom,
+  toggleModel,
+  fold,
+  compare,
+  backToFeed,
+  openInsight,
+  chooseQ,
+});
+function render() {
+  document.querySelectorAll("a[data-dashboard]").forEach((link) => {
+    link.hash = views[mode];
+  });
+  $("period").textContent =
+    days[0] +
+    " – " +
+    days.at(-1) +
+    " · 한국 시간 · " +
+    (rows.some((r) => r.job_status === "failed")
+      ? "부분 수집 · 저장된 답변만 표시"
+      : "체험용 가상 데이터");
+  if (mode === 1 && days.length > 1 && d === 0) {
+    d = 1;
+    before = 0;
+  }
+  document
+    .querySelectorAll("nav button")
+    .forEach((e) =>
+      e.classList.toggle("active", mode === Number(e.dataset.mode)),
+    );
+  $("day").textContent = date(d) + " 수집 결과";
+  let { n, counts, total, shots } = metrics(d);
+  $("stats").innerHTML = [
+    [
+      label + " 언급률",
+      pct(counts[0], n),
+      n + "개 답변 중 " + counts[0] + "개",
+    ],
+    ["언급 점유율", pct(counts[0], total), "비교 브랜드 7개 기준"],
+    ["AI 답변", n + "건", "답변 없음 " + (onDay(d).length - n) + "건"],
+    [
+      "예시 캡처",
+      shots + "장",
+      new Set(onDay(d).map((x) => x.q)).size +
+        "개 질문 · AI " +
+        models.length +
+        "곳",
+    ],
+  ]
+    .map(
+      ([label, val, note]) =>
+        "<div class=stat><span>" +
+        label +
+        "</span><b class=number>" +
+        val +
+        "</b><small>" +
+        note +
+        "</small></div>",
+    )
+    .join("");
+  $("time").hidden = mode !== 0 || days.length < 2;
+  if (mode === 1) {
+    $("body").innerHTML =
+      days.length < 2
+        ? "두 번째 수집일 이후 비교할 수 있습니다."
+        : comparisons();
+    requestAnimationFrame(spy);
+    return;
+  }
+  if (mode === 3) {
+    $("body").innerHTML = daily();
+    return;
+  }
+  if (mode === 4) {
+    $("body").innerHTML = sentiment();
+    return;
+  }
+  if (mode === 2) {
+    $("body").innerHTML = competition();
+    return;
+  }
+  $("body").innerHTML = feed();
+  if (!mode) {
+    $("time").innerHTML =
+      days.length < 2
+        ? ""
+        : `<div class="between"><h2>날짜별 ${label} 언급률</h2><small>전체 질문 · 모든 AI 기준</small></div>
+      <div class="dates">${days
+        .map((_, i) => {
+          const { n, counts } = metrics(i);
+          const summary = n
+            ? `유효 답변 ${n}건 중 ${counts[0]}건 언급`
+            : "유효 답변 없음";
+          return `<button class="${d === i ? "active" : ""}" aria-pressed="${d === i}" onclick="d=${i};refreshFeed();window.scrollTo(0,0)"><span>${date(i)}</span><b>${pct(counts[0], n)}</b><small>${summary}</small></button>`;
+        })
+        .join("")}</div>`;
+    requestAnimationFrame(spy);
+    return;
+  }
+}
+render();
+
+// The destination is a server-rendered document. Keep native navigation and
+// show feedback while the browser waits for the authenticated response.
+let navigationTimer;
+function clearNavigation() {
+  clearTimeout(navigationTimer);
+  document.getElementById("switchStatus")?.remove();
+  document
+    .querySelectorAll("a[data-dashboard][aria-busy]")
+    .forEach((link) => link.removeAttribute("aria-busy"));
+}
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-dashboard]");
+  if (
+    !link ||
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.altKey ||
+    event.shiftKey ||
+    event.ctrlKey
+  )
+    return;
+  if (link.matches('[aria-current="page"],[aria-current="true"]')) {
+    event.preventDefault();
+    return;
+  }
+  clearNavigation();
+  link.setAttribute("aria-busy", "true");
+  const status = document.createElement("div");
+  status.id = "switchStatus";
+  status.setAttribute("role", "status");
+  const target = link.textContent.trim();
+  status.textContent = target + " 데이터 불러오는 중…";
+  document.body.append(status);
+  navigationTimer = setTimeout(() => {
+    status.textContent = target + " 응답이 지연되고 있어요.";
+    const retry = document.createElement("button");
+    retry.textContent = "다시 시도";
+    retry.onclick = () => link.click();
+    const close = document.createElement("button");
+    close.textContent = "닫기";
+    close.onclick = clearNavigation;
+    status.append(retry, close);
+  }, 9000);
+});
+addEventListener("pageshow", clearNavigation);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") clearNavigation();
+});
+</script></body></html>
