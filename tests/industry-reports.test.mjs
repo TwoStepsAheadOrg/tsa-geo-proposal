@@ -25,6 +25,7 @@ for (const [industry, valid, mentioned, cited] of [['hospital', 8, 0, 1], ['law-
     assert.equal(rows.filter(r => r[4] === '표시').length, valid);
     assert.equal(rows.filter(r => r[5] === '1').length, mentioned);
     assert.equal(rows.filter(r => r[6] === '1' && r[7]).length, cited);
+    assert.equal(rows[4][7], 'https://www.plurank.com/blog/geo-agency-comparison-2026/');
     for (const row of rows) {
       assert.ok(html.includes(row[2]));
       if (row[4] === '미표시') assert.deepEqual(row.slice(5), ['', '', '']);
