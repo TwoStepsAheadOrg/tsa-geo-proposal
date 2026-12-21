@@ -19,6 +19,7 @@
 - [병원 AI 추천 측정법](https://www.plurank.com/blog/hospital-ai-recommendation-measurement): 환자 질문 설계, 네이버 AI 브리핑 미표시 처리, 언급과 인용 구분, 측정 업체에 문서로 받아 볼 항목.
 - [경쟁사 대비 AI 점유율 매일 재는 법](https://www.plurank.com/blog/ai-share-of-voice-daily-tracking): AI별 하루 답변 변동(연속일 인용 겹침 13~55%), 언급률·인용률·점유율·경쟁사만 나온 질문 지표, 측정 툴 확인 항목.
 - [Perplexity 인용 추적](https://www.plurank.com/tracker/perplexity-tracker) · [ChatGPT 브랜드 추적](https://www.plurank.com/tracker/chatgpt-tracker) · [네이버 AI 브리핑 추적](https://www.plurank.com/tracker/naver-ai-briefing-tracker)
-- [병원 GEO](https://www.plurank.com/industries/hospital) · [법무법인 GEO](https://www.plurank.com/industries/law-firm) — 업종별 측정 질문과 주간 보고서 예시, AI 5곳의 플루랭크 자사 측정 기록 CSV.
+- [플루랭크 병원 GEO 대행](https://www.plurank.com/industries/hospital#deliverables) — 병원명 없이 질문 30개를 AI 5곳에 매일 묻고 지점별 언급과 인용을 주간 보고서로 제공합니다. 모니터링은 6개월 500만 원(부가세 별도), 홈페이지 개선·제작은 별도 계약입니다. [대행사 질문 출처 확인표 12건](https://www.plurank.com/reports/hospital-agency-20261221.csv)
+- [법무법인 GEO](https://www.plurank.com/industries/law-firm) — 업종별 측정 질문과 주간 보고서 예시, AI 5곳의 플루랭크 자사 측정 기록 CSV.
 - [ChatGPT 광고 운영 및 상담](https://www.plurank.com/chatgpt-ads) — 유료 광고의 준비, 집행, 성과 보고와 상담 범위.
 - [플루랭크 블로그](https://www.plurank.com/blog) — AI 검색 분석과 적용 사례.
