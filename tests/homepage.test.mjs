@@ -166,6 +166,17 @@ test('트래커는 템플릿 복제가 아니라 엔진별 고유 내용이다',
   assert.match(trackers['chatgpt-tracker'], /ChatGPT/);
 });
 
+test('플랫폼별 비교는 네이버 미표시와 실제 답변을 구분하고 출처를 연결한다', async () => {
+  const blog = await read('blog/plurank-geo-monitoring/index.html');
+  const service = await read('geo-agency.html');
+  for (const slug of TRACKER_SLUGS) {
+    for (const page of [blog, pricing, service]) assert.ok(page.includes(`href="/tracker/${slug}"`), slug);
+    assert.ok(trackers[slug].includes('href="/industries/hospital#agency-study"'), slug);
+  }
+  assert.match(trackers['naver-ai-briefing-tracker'], /미표시/);
+  assert.match(trackers['naver-ai-briefing-tracker'], /언급률을 계산할 수 없습니다/);
+});
+
 // ── 공통 ────────────────────────────────────────────
 test('전 페이지에 구조화 데이터 3종이 들어 있다 (peec.ai 결함 공략)', () => {
   const all = { index: html, en, ja, pricing, ...trackers };

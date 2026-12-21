@@ -20,7 +20,7 @@ Gemini가 인용한 적정마케팅연구소의 비교표에는 플루랭크가 
 
 12월 3일 같은 국내 GEO 도구 추천 질문에서 Perplexity는 플루랭크를 언급하고 공식 홈을 출처로 연결했습니다. 12월 4일 측정에서는 이름도 공식 홈 링크도 나오지 않았습니다. 실무에서는 질문마다 답변 본문에 브랜드가 등장했는지, 각주가 자사 사이트로 연결되는지, 어느 날짜에 다시 확인했는지를 함께 기록합니다. [Perplexity 인용 추적 방법](https://www.plurank.com/tracker/perplexity-tracker)
 
-[Gemini](/tracker/gemini-tracker) · [Perplexity](/tracker/perplexity-tracker) · [Google AI 개요](/tracker/google-ai-overview-tracker) · [Claude](/tracker/claude-tracker)의 측정 기준과 [병원·법무법인 질문 47쌍의 발행 전후 변화](/blog/hospital-law-firm-geo-before-after/)를 확인하세요.
+[네이버 AI 브리핑](/tracker/naver-ai-briefing-tracker) · [ChatGPT](/tracker/chatgpt-tracker) · [Gemini](/tracker/gemini-tracker) · [Perplexity](/tracker/perplexity-tracker) · [Google AI 개요](/tracker/google-ai-overview-tracker) · [Claude](/tracker/claude-tracker)의 측정 기준과 [병원·법무법인 질문 47쌍의 발행 전후 변화](/blog/hospital-law-firm-geo-before-after/)를 확인하세요.
 
 ## GEO 모니터링 비용은 얼마일까?
 
