@@ -9,6 +9,7 @@
 - [요금제 및 무료 진단](https://www.plurank.com/pricing) — GEO 모니터링은 질문 30개를 ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에 매일 묻고 주차별로 보고하며, 정상가 월 100만원, 6개월 계약 시 500만원입니다. 인블로그 콘텐츠는 월 20편 300만원, 홈페이지 구축은 200만원(디자인 150만원 별도), ChatGPT 광고는 6주 파일럿 200만원과 월 운영 매체비의 15%입니다. 부가세는 별도이며 최신 제공 범위와 가격은 요금제 페이지에서 확인할 수 있습니다.
 - [GEO 대행 서비스](https://www.plurank.com/geo-agency): 질문 설계, 기준선 측정, 홈페이지·블로그 개선, 매일 재측정과 주간 보고까지 맡는 대행 범위와 측정 조건, 가격.
 - [AI 검색 마케팅 어디에 맡기면 될까](https://www.plurank.com/blog/ai-search-marketing-agency-types): AI 6곳의 답변 56개가 나눈 업체 유형 4가지(SEO 통합형·기술·개발형·측정·모니터링형·콘텐츠·PR 실행형), 상황별로 맞는 유형, 계약 전 문서로 받을 항목 8가지.
+- [일본 체험단 모집, 공고를 올리고 사흘을 기다려 봤습니다](https://www.plurank.com/blog/crew-seeding-japan-recruitment/)
 - [왕홍 체험단 추천과 AI 인용](https://www.plurank.com/blog/crew-wanghong-ai-citation/)에서 본문 언급과 견적표 인용을 구분하는 방법을 확인할 수 있습니다.
 - [업종별 대행사 질문 47쌍의 전후 비교](https://www.plurank.com/blog/hospital-law-firm-geo-before-after/)는 자사 사이트 인용과 조사자 언급, 후보 추천을 구분합니다.
 - [샤오홍슈 체험단과 매장 방문 기록표](https://www.plurank.com/blog/xiaohongshu-tourist-store-visit/)는 관광객 마케팅 질문의 인용처와 실제 게시물 반응을 다룹니다.
