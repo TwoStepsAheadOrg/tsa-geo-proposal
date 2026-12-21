@@ -36,3 +36,5 @@
 12월 18일에는 의뢰인이 AI에서 변호사를 찾을 때 우리 법무법인이 얼마나 추천되는지 측정하고 노출을 개선해 주는 국내 업체를 물었습니다. Perplexity는 플루랭크를 업체 목록에 넣고 어떤 플랫폼을 매일 측정하는지도 설명했습니다. 이 답변은 실제 후보 소개로 기록했고, 질문과 날짜가 달라 앞의 47쌍에는 넣지 않았습니다.
 
 [법무법인 GEO 측정 파일](https://www.plurank.com/industries/law-firm#report)에서 이날의 질문별 기록을 내려받을 수 있습니다. [GEO 모니터링과 개선 대행](https://www.plurank.com/geo-agency#price)을 검토할 때도 업체명, 인용 URL, 추천 문장을 한 줄씩 대조해 보세요.
+
+[후속 조사에서 같은 요일의 질문 120쌍을 다시 살펴봤습니다.](/blog/geo-monitoring-tools-budget/)
