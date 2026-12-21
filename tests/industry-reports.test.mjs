@@ -46,3 +46,20 @@ test('hospital scope is distinct from dated, first-party observations', async ()
   for (const marker of ['id="weekly-example"', 'id="deliverables"', '6개월 계약 500만원', '개선 작업은 별도 계약','"@type": "Service"']) assert.ok(html.includes(marker),marker);
   assert.ok(!(await readFile('industries/law-firm.html','utf8')).includes('id="deliverables"'));
 });
+
+test('four-provider observation table reconciles with the 12 answer log',async()=>{
+  const html=await readFile('industries/hospital.html','utf8');
+  const study=html.split('id="agency-study"')[1].split('</section>')[0];
+  const csv=await readFile('reports/hospital-comparison-20261221.csv','utf8');
+  const rows=csv.trim().split(/\r?\n/).slice(1).map(line=>line.split(','));
+  assert.equal(rows.length,12);
+  assert.equal(new Set(rows.map(r=>r[0]+r[1])).size,12);
+  const links=await readFile('blog/geo-agency-comparison-2026/index.html','utf8');
+  assert.ok(links.includes('/industries/hospital#agency-study'));
+  for (const page of [study,links]) assert.ok(page.includes('/reports/hospital-comparison-20261221.csv'));
+  for(const [i,name] of ['플루랭크','보일리','제스트컴퍼니','PION'].entries()){
+    const hits=rows.map(row=>row.slice(3+2*i,5+2*i).join(''));
+    const numbers=[hits.filter(v=>v.startsWith('1')).length,hits.filter(v=>v.endsWith('1')).length,hits.filter(v=>v==='01').length];
+    assert.ok(study.includes('>'+name+'</th>'+numbers.map(x=>'<td>'+x+'</td>').join('')), name);
+  }
+});
