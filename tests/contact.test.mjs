@@ -121,3 +121,15 @@ test('untrusted entry paths fall back to the Plurank page without guessing a pai
   assert.equal(event.utmSource, '');
   assert.equal(event.page, '/tracker/naver-ai-briefing-tracker');
 });
+
+test('comparison blog preserves Google entry and selected vertical without labeling ads organic', async t => {
+  const fetch = notifications(t);
+  for(const clicks of [[],['gclid']]){
+    await submit({...audit, pageUrl:'https://www.plurank.com/?sector=hospital#diagnosis',
+      landingEntry:{path:'/blog/geo-agency-comparison-2026/',external:'www.google.co.kr',tags:{},clicks}});
+    const event=JSON.parse(fetch.mock.calls.at(-1).arguments[1].body);
+    assert.equal(event.utmCampaign,'diagnosis_hospital');
+    assert.equal(event.utmMedium,clicks.length?'internal':'organic');
+    assert.equal(event.page,'/blog/geo-agency-comparison-2026/');
+  }
+});

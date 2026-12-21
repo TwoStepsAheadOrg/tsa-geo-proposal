@@ -130,6 +130,17 @@ export default async function handler(req, res) {
     utm_content: utm_content || landingTags.get('utm_content') || '',
     utm_term: utm_term || landingTags.get('utm_term') || '',
   };
+  const fromSearch = first.observed && !first.clicks.length && !landingTags.size &&
+    !Object.values(campaignTags).some(Boolean) && /^(?:www\.)?google\.(?:com|co\.kr)$/i.test(first.external);
+  let sector = '';
+  try {
+    const target = new URL(pageUrl);
+    const chosen = target.searchParams.get('sector');
+    if (target.origin === 'https://www.plurank.com' && target.pathname === '/' &&
+        target.hash === '#diagnosis' && first.path === '/blog/geo-agency-comparison-2026/' &&
+        ['hospital','law-firm'].includes(chosen)) sector = chosen;
+  } catch {}
+  if (sector) fields.push({type:'plain_text',text:'진단 업종 · '+(sector === 'hospital'?'병원':'법무법인')});
   const campaignFields = [
     ...Object.entries(campaignTags),
     ['plurank_offer', plurank_offer],
@@ -195,9 +206,9 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           page: body.page || first.path || (type === 'chatgpt-ads' ? '/chatgpt-ads' : source ? '/' + source.replace(/^\/+/, '') : ''),
           visitorId: body.visitorId || '',
-          utmSource: body.utmSource || campaignTags.utm_source,
-          utmMedium: body.utmMedium || campaignTags.utm_medium,
-          utmCampaign: body.utmCampaign || campaignTags.utm_campaign,
+          utmSource: body.utmSource || campaignTags.utm_source || (fromSearch ? 'google' : sector ? 'blog' : ''),
+          utmMedium: body.utmMedium || campaignTags.utm_medium || (fromSearch ? 'organic' : sector ? 'internal' : ''),
+          utmCampaign: body.utmCampaign || campaignTags.utm_campaign || (sector ? 'diagnosis_'+sector : ''),
           utmContent: body.utmContent || campaignTags.utm_content,
           utmTerm: body.utmTerm || campaignTags.utm_term,
           fbclid: body.fbclid || '',

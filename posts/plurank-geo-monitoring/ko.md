@@ -20,6 +20,8 @@ Gemini가 인용한 적정마케팅연구소의 비교표에는 플루랭크가 
 
 12월 3일 같은 국내 GEO 도구 추천 질문에서 Perplexity는 플루랭크를 언급하고 공식 홈을 출처로 연결했습니다. 12월 4일 측정에서는 이름도 공식 홈 링크도 나오지 않았습니다. 실무에서는 질문마다 답변 본문에 브랜드가 등장했는지, 각주가 자사 사이트로 연결되는지, 어느 날짜에 다시 확인했는지를 함께 기록합니다. [Perplexity 인용 추적 방법](https://www.plurank.com/tracker/perplexity-tracker)
 
+[Gemini](/tracker/gemini-tracker) · [Perplexity](/tracker/perplexity-tracker) · [Google AI 개요](/tracker/google-ai-overview-tracker) · [Claude](/tracker/claude-tracker)의 측정 기준과 [병원·법무법인 질문 47쌍의 발행 전후 변화](/blog/hospital-law-firm-geo-before-after/)를 확인하세요.
+
 ## GEO 모니터링 비용은 얼마일까?
 
 **GEO 모니터링**은 질문 30개를 ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑 다섯 곳에 매일 묻습니다. 하루 150건의 답변을 모으고, 질문별 답변 원문과 출처 링크, 화면 캡처를 날짜별로 남깁니다. 결과는 브랜드 전용 대시보드와 주차별 보고서로 받습니다. 정상가는 월 100만원이고, 6개월 계약 시 500만원입니다.

@@ -115,6 +115,7 @@ ${headExtras()}
 <script type="application/ld+json">${jsonLd(articleJsonLd)}</script>
 <script type="application/ld+json">${jsonLd(breadcrumbJsonLd)}</script>
 <style>${POST_CSS}</style>
+<script type="module" src="/assets/blog-entry.js"></script>
 </head>
 <body>
 ${navHtml({ activeLang: 'ko', switchHrefs: { ko: canonical, en: `${SITE_URL}/blog/en`, ja: `${SITE_URL}/blog/ja` } })}

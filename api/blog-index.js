@@ -147,6 +147,7 @@ function renderIndex(lang, posts) {
 ${headExtras()}
 <script type="application/ld+json">${jsonLd(blogJsonLd)}</script>
 <style>${INDEX_CSS}</style>
+<script type="module" src="/assets/blog-entry.js"></script>
 </head>
 <body>
 ${navHtml({ activeLang: lang, switchHrefs: { ko: hrefKo, en: hrefEn, ja: hrefJa } })}
