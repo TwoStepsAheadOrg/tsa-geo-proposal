@@ -4,6 +4,7 @@ function inputNameSync(n){
  q=n
 }
 function chooseHospital(r){
+ if(r.ranked)window.plVisitor?.('select',{hospital:r.ranked})
  measure('search')
  go({hospital:r.ranked?null:r.id,clinic:r.ranked||null,q:document.querySelector("#search input")?.value.trim()||r.name,area:null,topic:null,model:null,days:null,subject:null,page:null,list:null,part:null,saved:null})
 }

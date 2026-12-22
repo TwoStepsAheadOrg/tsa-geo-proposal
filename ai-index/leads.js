@@ -12,6 +12,7 @@ function readTopics(fd,min=1){
  return chosen
 }
 function leadAuth(join,then,clinic,origin,intent=''){
+ if(join)window.plVisitor?.('start')
  const capture=origin==='capture'
  const nationalJoin=origin==="national",compare=origin.startsWith('compare'),diag=origin==='diagnosis',required=origin!=='account'
  const heading=capture?'AI 답변 원본 열기':nationalJoin?"병원 모니터링 신청":compare?'경쟁 병원 분석 열기':diag?'우리 병원 무료 진단':'무료 회원가입'

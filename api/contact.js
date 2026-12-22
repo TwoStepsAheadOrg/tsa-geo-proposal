@@ -1,3 +1,4 @@
+import {contactRecorded} from './_lib/visitor.js';
 import { displayUrl, leadEntry } from './_lib/lead-entry.js';
 // Vercel Serverless Function: /api/contact
 // Receives form submissions from Plurank (Hero modal & #contact section)
@@ -219,6 +220,7 @@ export default async function handler(req, res) {
       console.error('landing-conversion forward failed:', e && e.message);
     }
 
+    await contactRecorded(req,type);
     return res.status(200).json({ success: true });
   } catch (err) {
     console.error('Notification error:', err);

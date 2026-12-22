@@ -1,0 +1,23 @@
+import {createHmac} from 'node:crypto'
+
+export function visitorHeaders(req,key){
+  const h=req.headers
+  const id=req.cookies?.['__Host-pl_vis']
+  if(!key||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(id)||
+    req.cookies.pl_staff==='1'||h.dnt==='1'||h['sec-gpc']==='1'||/bot|spider|crawl|headless|preview/i.test(h['user-agent']||''))return {}
+  return {'X-Pl-Visitor':createHmac('sha256',key).update('visitor:'+id).digest('hex'),
+    'X-Pl-Country':/^[A-Z]{2}$/.test(h['x-vercel-ip-country'])?h['x-vercel-ip-country']:''}
+}
+
+export async function contactRecorded(req,type){
+  const key=process.env.PL_INDEX_KEY
+  const headers=visitorHeaders(req,key)
+  if(!headers['X-Pl-Visitor'])return
+  try {
+    const r=await fetch('https://api.plurank.com/clinic-api/contact-success',{
+      headers:{...headers,'X-Index-Key':key,'Content-Type':'application/json','X-Index-Client':headers['X-Pl-Visitor']},
+      method:'POST',redirect:'error',signal:AbortSignal.timeout(1800),
+      body:JSON.stringify({action:type==='diagnostic'?'diagnostic':'consult'})})
+    if(!r.ok)console.warn('Contact statistics unavailable',r.status)
+  } catch {console.warn('Contact statistics unavailable')}
+}
