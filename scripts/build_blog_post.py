@@ -597,7 +597,7 @@ footer.footer a:hover {{ color: var(--text); border-color: var(--text-mute); }}
 article.body {{ animation-delay: 0.42s; }}
 </style>
 <script type="module" src="/assets/blog-entry.js"></script>
-</head>
+<script defer src="/visitors.js"></script></head>
 <body>
 
 <nav class="nav">
