@@ -210,8 +210,20 @@ function questionView(){
  <div class="qtable">${list.map(row).join('')}</div></div>`
 }
 function runTabs(){
- const count=key=>data.catalog.filter(x=>x.purpose===key).length
- return `<div class="runTabs">${[['rank','순위 질문 보기',count('병원 선택')],['info','정보 탐색',count('정보 탐색')],['naver','네이버 브리핑',data.runs[3].valid]].map(([k,t,n])=>`<button data-research="${k}" aria-pressed="${stateKey('research')===k}">${k==='naver'?'<b>N</b> ':''}${t} <strong>${n}${k==='naver'?' / '+data.runs[3].count:''}</strong></button>`).join('')}</div>`
+ const rank=data.catalog.filter(x=>x.purpose==='병원 선택')
+ const info=data.catalog.filter(x=>x.purpose==='정보 탐색')
+ const shown=rows=>rows.filter(x=>x.states[3]===true).length
+ const link=(key,label)=>`<button data-research="${key}" aria-pressed="${stateKey('research')===key}">${label} →</button>`
+ return `<section class="researchGuide" aria-label="최근 수집일 질문과 검색 결과">
+ <div><h3>어떤 질문이 순위에 반영되나요?</h3>
+ <p>최근 조사한 질문 ${data.catalog.length}개 중 병원을 찾는 질문 ${rank.length}개만 순위에 반영해요. 가격·시술 정보 질문 ${info.length}개는 제외해요.</p>
+ <div class="runTabs">${link('rank','병원 선택 질문 '+rank.length+'개')}${link('info','가격·시술 질문 '+info.length+'개')}</div></div>
+ <div><h3>네이버 AI 브리핑은 얼마나 떴나요?</h3>
+ <p>검색 ${data.runs[3].count}건 중 ${data.runs[3].valid}건에 브리핑이 떴어요. 병원 선택 질문 ${shown(rank)}건, 가격·시술 질문 ${shown(info)}건이에요.</p>
+ <div class="runTabs">${link('naver','브리핑이 뜬 검색어 보기')}</div></div>
+ <details class="runCoverage"><summary>수집 현황 · 질문 ${data.catalog.length}개 × AI ${data.runs.length}곳 중 ${data.progress}건 확인</summary>
+ <p>${data.runs.map(r=>services[r.model]+' '+r.count+'건').join(' · ')}</p>
+ <p>브리핑이 뜨지 않은 화면도 수집 건수에 포함해요. 순위에는 병원 선택 질문에 AI 답변이 표시된 경우만 반영해요.</p></details></section>`
 }
 async function questionPreview(id){
  try{

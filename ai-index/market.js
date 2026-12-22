@@ -8,18 +8,43 @@ const btn=(text,action,cls='primary')=>'<button class="'+cls+'" data-action="'+a
 const cta=(label,info,action)=>'<section class="cta row"><div><h2>'+label+'</h2><p>'+info+'</p></div>'+action+'</section>'
 let data,name,q,model,days,sequence=0
 const clean=v=>v.replace(/\s/g,'')
+// Only keep a bounded, in-memory list cache. Never persist member or clinic detail.
+const listCache=new Map()
+let cacheGeneration=0
+function invalidateLists(){
+ cacheGeneration++
+ listCache.clear()
+ cacheShots.clear()
+}
+function listKey(topic){
+ return 'index?'+new URLSearchParams({clinic:name,days,model,topic,subject:subject()})
+}
+function listRequest(key){
+ const old=listCache.get(key)
+ if(old&&old.until>Date.now())return old.pending
+ if(listCache.size>=12)listCache.delete(listCache.keys().next().value)
+ const entry={until:Date.now()+60000}
+ entry.pending=api(key).catch(error=>{
+  if(listCache.get(key)===entry)listCache.delete(key)
+  throw error
+ })
+ listCache.set(key,entry)
+ return entry.pending
+}
 async function api(path,body){
  const endpoint=location.hostname.endsWith('plurank.com')?path.replace(/^index[?]/,'ranking?'):path
  const res=await fetch('/clinic-api/'+endpoint,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,sid:indexSession})}:{})
  if(!res.headers.get('content-type')?.includes('application/json'))throw Error('연결이 지연되고 있어요. 잠시 후 다시 시도해 주세요.')
  const obj=await res.json()
  if(!res.ok)throw Error(obj.error||'다시 시도해 주세요.')
+ if(body)invalidateLists()
  return obj
 }
 function go(values,replace=false){
  let url=new URL(location.href)
  for(const [key,val] of Object.entries(values))val==null?url.searchParams.delete(key):url.searchParams.set(key,val)
  history[replace?'replaceState':'pushState']({},'',url)
+ if('topic' in values)main.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.topic===topicId())))
  scrollTo(0,0);load()
 }
 function filters(){
@@ -69,12 +94,15 @@ async function load(){
  days=(!p.has('days')&&!name)||p.get('days')==='1'?1:p.get('days')==='30'?30:7;model=['0','1','2','3'].includes(p.get('model'))?Number(p.get('model')):-1
  main.setAttribute('aria-busy','true')
  try{
- const next=await api('index?'+new URLSearchParams({clinic:name,days,model,topic:topicId(),subject:subject()}))
+ const key=listKey(topicId())
+ const next=await (!name&&!p.has('mine')?listRequest(key):api(key))
  if(id!==sequence)return
  data=next
  if(data.observed){
    const remaining=Math.max(0,(data.expected||400)-data.progress)
-   document.querySelector('.demo').textContent=!data.beauty?'실제 수집':data.jobStatus==='running'?'수집 중 '+data.progress+'/'+data.expected:remaining?'전체 '+data.progress+'건 수집 · '+remaining+'건 미수집':'수집 완료'
+   const missingService=data.runs?.find(r=>data.catalog?.length-r.count===remaining)
+   const source=missingService?services[missingService.model]+' ':''
+   document.querySelector('.demo').textContent=!data.beauty?'실제 수집':data.jobStatus==='running'?'수집 중 '+data.progress+'/'+data.expected:remaining?source+remaining+'건 미수집':'수집 완료'
    document.querySelector('footer').innerHTML='강남구 피부과 관련 AI 답변의 병원명 언급 통계입니다. 순위는 AI 답변의 언급 빈도이며 진료 수준을 평가하지 않습니다. 투스텝스어헤드 주식회사 · <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>'
  }
  el('memberNav').hidden=!data.member
@@ -97,7 +125,7 @@ async function load(){
  if(data.registry)document.querySelector('.demo').title='최근 수집일 기준 · '+data.progress+' / '+data.expected+'건'
  if(r&&!saved&&data.registry&&(topicId()>=0||subject()||model!==-1||days===1))main.querySelector('.controls')?.insertAdjacentHTML('beforeend',btn('필터 초기화','clearFilters','gold'))
  if(name&&/^part[0-5]$/.test(p.get('part')))document.getElementById(p.get('part'))?.scrollIntoView()
- }catch(e){main.innerHTML='<p>'+html(e.message)+'</p>'+btn('다시 시도','retry')}
+ }catch(e){if(id!==sequence)return;main.innerHTML='<p>'+html(e.message)+'</p>'+btn('다시 시도','retry')}
  finally{if(id===sequence)main.removeAttribute('aria-busy')}
 }
 function modal(title,body,submit,label){
@@ -149,5 +177,14 @@ document.addEventListener('click',e=>{
 main.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='search')return;go({mine:null,area:null,topic:null,subject:null,part:null,model:null,days:null,hospital:null,q:new FormData(e.target).get('q').trim(),clinic:null,list:null,saved:null,page:null})})
 main.addEventListener('change',e=>{if(e.target.id==='area')go({area:data.areas[e.target.selectedIndex-1],page:null});if(e.target.id==='model')go({model:e.target.selectedIndex-1});if(e.target.id==='days')go({days:data.observed?(e.target.selectedIndex?7:1):e.target.selectedIndex?30:7})})
 window.onpopstate=()=>{dialog.close();load()}
-window.addEventListener('pageshow',e=>{if(e.persisted)load()})
+window.addEventListener('pageshow',e=>{if(e.persisted){invalidateLists();load()}})
+let warmTopic
+main.addEventListener('pointerover',e=>{
+ const b=e.target.closest('[data-topic]')
+ if(!b||name||e.pointerType!=='mouse')return
+ clearTimeout(warmTopic)
+ warmTopic=setTimeout(()=>{
+   if(b.isConnected&&b.matches(':hover')&&!subject())listRequest(listKey(+b.dataset.topic)).catch(()=>{})
+ },140)
+})
 load()

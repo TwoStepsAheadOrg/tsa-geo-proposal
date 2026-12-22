@@ -92,3 +92,17 @@ body:has(.ranking) .wrap{width:min(1200px,93%)}
 .leadForm .phoneRow{margin:10px 0}
 .leadForm .consent a{text-decoration:underline}
 @media(max-width:600px){.gate h2{font-size:17px}.gate{padding:20px 12px}.locked .wall{gap:5px}.locked .serviceLabel{font-size:11px}.locked .capturePanel{padding:6px}}
+
+.researchGuide {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0 12px;padding:24px 0;border-block:1px solid var(--line);text-align:left;word-break:keep-all}
+.researchGuide>div {display:flex;flex-direction:column}
+.researchGuide h3 {margin:0;font-size:16px}
+.researchGuide p {font-size:14px;line-height:1.65;color:#655f54;margin:7px 0 14px;max-width:48ch}
+.researchGuide .runTabs {margin:auto 0 0;justify-content:flex-start}
+.researchGuide .runTabs button {font-size:13px;padding:8px 11px}
+@media(max-width:760px){.researchGuide{grid-template-columns:1fr;gap:20px}.researchGuide .runTabs button{padding:8px;font-size:12px}}
+.researchGuide .runCoverage {grid-column:1/-1;font-size:14px}.runCoverage summary{cursor:pointer}.researchGuide .runCoverage p{max-width:none;margin-bottom:0}
+#main[aria-busy=true]::before{content:"";position:fixed;top:0;left:0;z-index:1000;height:3px;width:100%;background:linear-gradient(90deg,transparent,#b6781d,transparent);animation:rankingWait 1s ease-in-out infinite}
+@keyframes rankingWait{from{transform:translateX(-95%)}to{transform:translateX(95%)}}
+@media(prefers-reduced-motion:reduce){#main[aria-busy=true]::before{animation:none}}
+.locked .mini:has(>img){background:#f9f8f5}
+.locked .mini:not(:has(>img)){display:grid;place-items:center;color:#736a59;font-size:13px}

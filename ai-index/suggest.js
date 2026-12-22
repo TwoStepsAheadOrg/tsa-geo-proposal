@@ -14,10 +14,18 @@ function directoryRows(box,items,popup){
   if(b)chooseHospital(items[+b.dataset.i])
  }
 }
+let lastSearch
+function lookupDirectory(term){
+ if(lastSearch?.term===term&&lastSearch.until>Date.now()&&lastSearch.generation===cacheGeneration)return lastSearch.pending
+ const item={term,until:Date.now()+30000,generation:cacheGeneration}
+ item.pending=api('directory?q='+encodeURIComponent(term)).catch(e=>{if(lastSearch===item)lastSearch=null;throw e})
+ lastSearch=item
+ return item.pending
+}
 async function directoryResult(box){
  const id=stateKey('hospital')
  try{
-  const {items,requested}=await api('directory?'+new URLSearchParams(id?{id}:{q}))
+  const {items,requested}=await (id?api('directory?'+new URLSearchParams({id})):lookupDirectory(q))
   if(!box.isConnected)return
   if(!id){
    box.innerHTML=`<h2>${!items.length?'일치하는 병원이 없습니다':items[0].score===4?'혹시 이 병원을 찾으셨나요?':'전국 병원 검색 결과'}</h2><p>지역이나 지점명을 함께 입력하면 검색 범위를 좁힐 수 있어요.</p><div class="clinicPicks"></div>`
@@ -59,7 +67,7 @@ function bindSearch(){
   if(!term)return
   timer=setTimeout(async()=>{
    try{
-    const {items}=await api('directory?q='+encodeURIComponent(term))
+    const {items}=await lookupDirectory(term)
     if(ticket!==version||!input.isConnected)return
     if(items.length)directoryRows(box,items.slice(0,8),true)
     else box.innerHTML='<div class="dirMsg">일치하는 병원이 없어요. 병원명이나 지역을 확인해 주세요.</div>'
