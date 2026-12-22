@@ -1,4 +1,4 @@
-import {visitorHeaders} from './_lib/visitor.js'
+import {visitorHeaders,isOffice} from './_lib/visitor.js'
 import {createHmac} from 'node:crypto'
 export default async function handler(req,res) {
   res.setHeader('Cache-Control','private, no-store')
@@ -13,6 +13,11 @@ export default async function handler(req,res) {
   if(post&&(!['plurank.com','www.plurank.com'].includes(req.headers.host)||req.headers.origin!=='https://'+req.headers.host||!req.headers['content-type']?.startsWith('application/json')))return res.status(403).end()
   const body=post?JSON.stringify(req.body):undefined
   if(post&&(!body||Buffer.byteLength(body)>8192))return res.status(413).end()
+  const office=post&&isOffice(req)
+  if(office&&(route==='traffic'||route==='event'))return res.status(204).end()
+  // sid only attributes conversions. Preserve the actual account/lead operation.
+  const forwarded=office&&req.body&&typeof req.body==='object'&&!Array.isArray(req.body)
+    ? JSON.stringify({...req.body,sid:undefined}) : body
   const countOnly=route==='count'
   if(countOnly&&post)return res.status(405).end()
   const token=!countOnly&&req.cookies?.['__Host-pl_index']
@@ -21,7 +26,7 @@ export default async function handler(req,res) {
   try{
     // Match the unfiltered, most recent day shown on /ai-index/.
     const path=countOnly?'index?days=1&model=-1&topic=-1&clinic=&subject=':route+'?'+new URLSearchParams(params)
-    const upstream=await fetch('https://api.plurank.com/clinic-api/'+path,{headers,body,method:req.method,redirect:'error',signal:AbortSignal.timeout(15000)})
+    const upstream=await fetch('https://api.plurank.com/clinic-api/'+path,{headers,body:forwarded,method:req.method,redirect:'error',signal:AbortSignal.timeout(15000)})
     if(countOnly){
       if(!upstream.ok)return res.status(502).end()
       const {table}=await upstream.json()

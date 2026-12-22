@@ -38,3 +38,34 @@ test('no typed query or referrer path sent and filters are not views',()=>{
   assert.equal(sent[0].channel,'ChatGPT')
   assert.ok(!JSON.stringify(sent).includes('private'))
 })
+
+test('office visits and conversions excluded without dropping business requests',async t=>{
+  const env={...process.env}
+  process.env.PL_INDEX_KEY='test'
+  process.env.PL_VISITOR_EXCLUDE_IPS='192.0.2.1, 192.0.2.2'
+  t.after(()=>{for(const k of ['PL_INDEX_KEY','PL_VISITOR_EXCLUDE_IPS']){
+    if(env[k]===undefined)delete process.env[k];else process.env[k]=env[k]
+  }})
+  const headers={host:'plurank.com',origin:'https://plurank.com','content-type':'application/json','x-real-ip':'::ffff:192.0.2.2'}
+  const req={method:'POST',cookies:{'__Host-pl_vis':randomUUID()},headers,body:{sid:randomUUID(),interest:'test'}}
+  const requests=[]
+  t.mock.method(globalThis,'fetch',async(url,options)=>{requests.push(options);return new Response('{}')})
+  let code
+  const res={setHeader(){},status(n){code=n;return this},end(){}}
+  const {contactRecorded}=await import('../api/_lib/visitor.js')
+  await contactRecorded(req,'diagnostic')
+  for(const route of ['traffic','event']){
+    await handler({...req,query:{route}},res)
+    assert.equal(code,204)
+  }
+  assert.equal(requests.length,0)
+  await handler({...req,query:{route:'join'}},res)
+  assert.equal(code,200)
+  assert.deepEqual(JSON.parse(requests[0].body),{interest:'test'})
+  assert.equal(requests[0].headers['X-Pl-Visitor'],undefined)
+  headers['x-real-ip']='192.0.2.21'
+  headers['x-forwarded-for']='192.0.2.1'
+  await handler({...req,query:{route:'join'}},res)
+  assert.deepEqual(JSON.parse(requests[1].body),req.body)
+  assert.ok(requests[1].headers['X-Pl-Visitor'])
+})
