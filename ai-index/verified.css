@@ -1,0 +1,34 @@
+.registryline{font-size:13px;color:#6a6358;margin:12px 0 22px;line-height:2}
+.registryline span{font-weight:650;color:#17634e;background:#e8f3ec;padding:5px 9px;border-radius:7px;margin-right:8px}
+.registryline details,.rest{padding:9px 0;border:0;background:none;margin:0;font-size:13px}
+.registryline summary,.rest summary,.proof,.panel a,.help a,.registryline a,.refs a,.metric button:hover{color:#88500b;cursor:pointer;font-weight:600}
+.overview h2{font-size:clamp(21px,2.2vw,29px);margin:12px 0 24px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;border-top:1px solid var(--line);padding-top:20px}
+.facts b{display:block;font-size:28px;letter-spacing:-.05em;margin:4px auto}
+.jump,.refs{display:flex;gap:20px;overflow:auto;padding:20px 0 12px;white-space:nowrap;font-weight:600;font-size:14px}
+.refs{flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere}
+.jump button:hover{color:var(--gold)}
+.panel h3{font-size:17px;margin:26px 0 9px}
+.panel p{font-size:14px;line-height:1.65;margin:8px 0 15px}
+.metric,.finding,.check{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 24% 18%;gap:10px;padding:14px 0;border-bottom:1px solid #f1ede8;font-size:14px;overflow-wrap:anywhere}
+.metric button{text-align:left}
+.metric>*+*{text-align:right}
+.finding{grid-template-columns:minmax(0,1fr) auto;line-height:1.7}
+.finding small{display:block;margin:4px 0}
+.check{display:flex;cursor:pointer}
+.check input{width:17px;height:17px;accent-color:var(--gold)}
+.check:has(:checked){color:var(--muted);text-decoration:line-through}
+.tones{font-weight:650;margin:18px 0;color:#744807}
+#part0,#part1,#part2,#part3,#part4,#part5{scroll-margin:20px}
+.rankRow .engines{display:flex;gap:7px;align-items:center}
+.engines i{font-size:19px;font-style:normal}
+.engines svg{width:17px;height:17px}
+.registryNote{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:0 0 14px;color:#706c63}
+.registryNote a{color:#825319}
+@media(max-width:740px){.facts{grid-template-columns:1fr 1fr}.facts b{font-size:24px}.rankRow .engines{gap:3px}.engines svg{width:13px}.finding{font-size:13px}.metric{font-size:13px}.jump{gap:16px}.panel{min-width:0}}
+@media print{header,.cta,.jump,.proof,.overview button,.gallery,.back,.controls,.help,footer{display:none!important}body{background:white}.panel{break-inside:avoid}.grid{display:block}}
+.modes{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:15px}
+.modes small{margin-right:8px}
+.modes button{font-size:13px;padding:6px 11px;border-radius:7px}
+.modes button[aria-pressed=true]{color:#fff;background:#221f19}
+@media print{.modes{display:none}}

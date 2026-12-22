@@ -1,0 +1,30 @@
+dialog:has(.leadForm){width:min(540px,94vw);max-height:92dvh;padding:24px 26px}
+.leadForm p{font-size:14px;margin:8px 0;color:#665e51}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.leadForm label{margin-top:12px}
+.leadForm small{display:inline;color:#716b64;font-weight:400;margin:0;font-size:12px}
+.leadForm input:not([type=checkbox]){font-size:14px;padding:10px}
+.services{margin:16px 0 3px;padding:0;border:none;display:flex;flex-wrap:wrap;gap:6px}
+.services legend{padding:0;margin-bottom:8px;font-weight:600;font-size:14px}
+.services label{position:relative;margin:0;cursor:pointer}
+.services label span{display:block;padding:6px 10px;border-radius:9px;border:1px solid #e4ded5;font-size:13px;color:#635d53}
+.services input{position:absolute;opacity:0;width:1px;height:1px}
+.services input:checked+span{color:#81510c;background:#fff6e5;border-color:#b48235}
+.services input:checked+span:before{content:"✓ "}
+.services input:focus-visible+span{outline:2px solid #b47a21}
+.leadForm .optional{border:none;padding:0;margin:15px 0;font-size:13px}
+.leadForm .consent{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:450;cursor:pointer}
+.consent input{accent-color:#8d5916;width:16px;height:16px;margin:0}
+.leadForm .notice{display:block;margin-top:13px;line-height:1.5}
+.questionReview{max-height:42vh;overflow:auto;padding:0 10px 0 25px;font-size:14px}
+.questionReview li{border-bottom:1px solid #eee9df;padding:10px 3px}
+.questionReview li::marker,.adjust{color:#925b0c;font-weight:650}
+.adjust{font-size:13px}
+.noMatch h2{margin:10px 0}
+.noMatch small{display:block;margin-top:12px}
+.steps{font-size:13px;margin:23px auto 0;color:#a49a89;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.steps span{color:#564f42;font-weight:600}
+.seal .gapText{font-size:14px;font-weight:550;margin:3px 0 0;line-height:1.45;color:#514939}
+.seal .gapText b{color:#875814}
+.seal:has(.gapText) .frost{height:65px}
+@media(max-width:540px){dialog:has(.leadForm){padding:18px}.pair{grid-template-columns:1fr;gap:0}.services label span{font-size:12px;padding:6px}.steps{gap:5px;font-size:11px}}

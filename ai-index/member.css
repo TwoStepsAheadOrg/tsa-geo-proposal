@@ -1,0 +1,49 @@
+#memberNav{white-space:nowrap;font-weight:650;color:var(--gold)}
+#memberNav.alert:after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c78220;vertical-align:top;margin-left:3px}
+.myHeader,.myOffer,.myLine,.myNav,.myActions,.memberTools,.myIcons{display:flex;align-items:center;gap:12px}
+.myHeader,.myOffer,.memberTools{justify-content:space-between}
+.myHeader{margin-top:12px;flex-wrap:wrap}
+.myLabel,.myNote,.myOffer p{font-size:14px;color:var(--muted)}
+.myHeader h1{font-size:clamp(25px,3vw,34px);margin:4px 0 0;letter-spacing:-.055em}
+.myHeader h1 button{font-size:14px;color:var(--muted);vertical-align:middle;margin-left:6px}
+.myNav{background:#efede7;padding:4px;border-radius:11px;gap:2px}
+.myNav a{font-size:14px;border-radius:8px;padding:9px 16px;color:var(--muted)}
+.myNav .current{background:white;color:#221f19;box-shadow:0 1px 4px #37270b16}
+.myActions,.memberTools{margin:16px 0 6px;justify-content:flex-end;gap:20px;font-size:14px;color:#815111;flex-wrap:wrap}
+.myColumns,.myPlans{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}
+.myColumns .panel,.myPlans .panel{padding:24px}
+.myColumns h2,.myPlans h2,.myOffer h2{margin:0;font-size:20px}
+.myColumns .row button{color:var(--gold);font-size:14px}
+.myLine{border-top:1px solid #eeeae3;min-height:54px;width:100%;padding:12px 0;font-size:14px;text-align:left}
+.myLine:last-child{padding-bottom:3px}
+.myLine .lineLink{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.lineLink small{display:block;font-weight:400;font-size:12px}
+.watchBtn{font-size:23px;color:#847966;line-height:1;width:24px;flex-shrink:0}
+.watchBtn[aria-pressed=true]{color:#bd7d18}
+.myIcons{gap:7px}.myIcons span{display:flex;align-items:center}.myIcons svg{width:16px;height:16px}.myIcons i{font-style:normal;font-weight:700;font-size:17px}
+.mineTag,.sent{color:var(--gold);font-weight:700}
+.miniBar{height:6px;border-radius:7px;background:#f1eee9;width:20%;overflow:hidden}
+.miniBar i{display:block;background:#b8ac98;height:100%;border-radius:inherit}
+.mineTag~.miniBar i{background:#b58538}
+.myLine b:last-child{min-width:38px;text-align:right}
+.myOffer{background:#f5efe4;border:1px solid #e8dcc7;border-radius:16px;padding:24px 28px;margin-top:18px}
+.myOffer p{margin:5px 0 0}
+.myOffer a{background:#231f19;color:white;border-radius:10px;padding:13px 20px;white-space:nowrap;font-size:14px}
+.myPlans{grid-template-columns:1fr 1fr;margin-top:10px}
+.myPlans ul{padding:17px 0 0;list-style:none;border-top:1px solid var(--line);line-height:2.1;margin:15px 0 26px}
+.myPlans li:before{content:"✓";margin-right:10px;color:var(--gold)}
+.myPlans button{width:100%}.sent{display:block;text-align:center;border-radius:10px;padding:12px;background:#faf5ec}
+.myNote{margin:16px 0 24px}
+#myPicks{max-height:48vh;overflow:auto;margin:14px 0}
+#myPicks b{margin-left:auto;color:var(--gold)}
+dialog textarea{width:100%;font:inherit;resize:vertical;border:1px solid var(--line);border-radius:9px;min-height:90px;padding:10px;display:block;margin-top:6px}
+dialog:has(#myPicks){width:min(510px,94vw)}
+@media(max-width:900px){.myColumns{grid-template-columns:1fr;gap:0}.myOffer{align-items:start;flex-direction:column}.myPlans .panel{padding:18px}}
+@media(max-width:680px){.myPlans{grid-template-columns:1fr;gap:0}.myColumns .panel,.myOffer{padding:17px}.myHeader{margin:0}.myActions,.memberTools{justify-content:flex-start;gap:12px;font-size:13px}.myIcons{gap:4px}.myLine{gap:8px}.myNav a{padding:7px 12px}header:has(#memberNav:not([hidden])) .demo{display:none}#memberNav{margin-left:auto;font-size:13px}header:has(#memberNav:not([hidden])) .home{display:none}.myColumns h2{font-size:18px}.myLine{flex-wrap:wrap}}
+
+.rankRow .topic{padding-right:10px;line-height:1.6;font-size:13px}
+.rankRow .topic>span{display:inline-block;white-space:nowrap;margin-right:10px}
+@media(min-width:701px){.rankRow{grid-template-columns:6% 23% 21% 24% 12% 14%}}
+@media(min-width:701px) and (max-width:900px){.rankRow .topic>span{display:block}.rankRow .hospital{padding-right:8px}}
+@media(max-width:680px){header:has(#memberNav:not([hidden])) .home{display:inline-block;font-size:12px;padding-left:8px;margin-left:0}header .wrap{gap:8px}}
+@media(min-width:901px){.rankRow .topic>span+span{border-left:1px solid #ddd7cc;padding-left:9px;line-height:1.1}}

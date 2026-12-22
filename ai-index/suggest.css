@@ -1,0 +1,22 @@
+#search{position:relative}
+.clinicPicks{border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;overflow:hidden}
+#suggestions{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:10;box-shadow:0 14px 36px #36250d17;max-height:45vh;overflow-y:auto}
+#suggestHint{margin:0 auto 22px;max-width:560px}
+#suggestHint h2{font-size:15px;color:#905709;padding:15px 18px 9px}
+.clinicPicks button,#search .clinicPicks button{border-radius:0;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;font-weight:500;gap:9px;font-size:15px}
+.clinicPicks button+button{border-top:1px solid #f2eee7}
+.clinicPicks small{margin-left:5px;font-size:12px;font-weight:400;color:#726958}
+.clinicPicks button>small{white-space:nowrap;color:#915c14}
+.clinicPicks button:is(:hover,[aria-selected=true]){background:#fbf5e9}
+.dirSource{font-size:11px;color:#766e60;margin:10px auto 0;line-height:1.6}
+.dirSource a{color:inherit;text-underline-offset:3px}
+#nationalResults{max-width:740px;margin:20px auto;text-align:center}
+#nationalResults h2{font-size:22px;margin:10px auto}
+#nationalResults p,.dirMsg{font-size:14px;color:#706655;line-height:1.7;margin:12px auto 20px}
+.dirMsg{padding:6px 16px}
+.clinicPicks button span{min-width:0;font-weight:650}
+.clinicPicks button span small{display:block;margin:5px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clinicPicks em{color:#976214;font-size:12px;font-style:normal;margin-right:6px}
+.dirCard{padding:32px 16px}
+.dirCard hr{border:0;border-top:1px solid var(--line);margin:24px auto}
+@media(max-width:600px){#search .clinicPicks button,.clinicPicks button{font-size:14px;padding:13px 11px}.clinicPicks button>small{font-size:11px}.dirSource{font-size:10px}}

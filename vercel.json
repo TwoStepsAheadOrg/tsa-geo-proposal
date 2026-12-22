@@ -245,6 +245,10 @@
   ],
   "rewrites": [
     {
+      "source": "/clinic-api/:route*",
+      "destination": "/api/clinic?route=:route*"
+    },
+    {
       "source": "/blog",
       "destination": "/api/blog-index?lang=ko"
     },
