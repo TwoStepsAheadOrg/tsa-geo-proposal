@@ -1079,7 +1079,7 @@ main:has(.journal) > :is(.between, p, #stats) {
 .journal button:hover {
   color: #865c16;
 }
-.journalHead h1 {
+.journalHead h2 {
   font-size: 25px;
 }
 .journalHead span {
@@ -1312,7 +1312,7 @@ main:has(.journal) > :is(.between, p, #stats) {
   margin-top: 4px;
 }
 @media (max-width: 760px) {
-  .journalHead h1 {
+  .journalHead h2 {
     font-size: 19px;
   }
   .journalHead select {
@@ -3000,7 +3000,7 @@ function daily() {
       : `<button id="insightReturn" class="switch" onclick="backToFeed()">← 돌아가기 · 질문 ${num(insightFrom)}</button>`;
   return `<div class="journal">
  ${insightFrom === null ? back : ""}
- <div class="between journalHead"><h1>${label} <span>/</span> 일일 인사이트</h1>${select(
+ <div class="between journalHead"><h2>${label} <span>/</span> 일일 인사이트</h2>${select(
    days.map((_, i) => date(i)),
    d,
    "d",
@@ -3033,7 +3033,7 @@ const sentimentTypes = ["긍정", "중립", "부정", "혼합"],
   inks = ["#28785f", "#d9d7cf", "#c05a47", "#a68341"];
 const shortAI = names.map((n) => n.replace(" 개요", "").replace(" 브리핑", ""));
 function sectionHead(title) {
-  return `<div class="between journalHead"><h1>${label} <span>/</span> ${title}</h1>${select(
+  return `<div class="between journalHead"><h2>${label} <span>/</span> ${title}</h2>${select(
     days.map((_, i) => date(i)),
     d,
     "d",
@@ -3091,6 +3091,7 @@ function competition() {
     ],
     gaps = group.filter((g) => g.cells.includes(2));
   return `<div class="journal analytics">${sectionHead("경쟁사 분석")}
+ <p class="muted">아래는 가상의 브랜드로 구성한 체험 화면입니다. <a style="color:inherit;text-decoration:underline" href="/competitor-monitoring">플루랭크가 관측한 실제 답변 35건의 집계 보기 ↗</a></p>
  <div class=split><div><div class=between><h2>언급 점유율</h2><small>유효 답변 ${m.n}개 · 브랜드 7개</small></div>
  <div class="rank cols"><span>브랜드</span><span>점유율</span><span>답변</span><span>언급률</span><span>전일 대비</span></div>
  ${ranking
