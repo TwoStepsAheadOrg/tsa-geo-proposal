@@ -136,11 +136,11 @@
   {
     "slug": "geo-agency-comparison-2026",
     "lang": "ko",
-    "title": "국내 GEO 대행사 비교 | AI 답변 226개로 본 추천 근거와 비용",
-    "description": "병원·법무법인 GEO 대행사를 고를 때 AI는 어떤 업체를 추천할까요? 226개 답변의 업체별 언급 횟수, 출처, 모니터링 가격과 홈페이지 개선 범위를 비교하세요.",
+    "title": "국내 GEO 대행사 비교 | 병원·법무법인 추천 근거와 비용",
+    "description": "병원 GEO 대행사 4곳의 업무 범위와 AI 추천 근거를 비교하세요. 병원·법무법인 관련 조사와 함께 플루랭크의 6개월 모니터링 비용, 별도 제작비, 견적 비교표를 제공합니다.",
     "category": "GEO 리서치",
     "date": "2026-12-07",
-    "modified": "2026-12-21",
+    "modified": "2026-12-22",
     "reading_time": 6,
     "author": "플루랭크",
     "author_type": "Organization",
@@ -156,7 +156,8 @@
     "reading_time": 3,
     "author": "플루랭크",
     "author_type": "Organization",
-    "url": "/blog/plurank-geo-monitoring/"
+    "url": "/blog/plurank-geo-monitoring/",
+    "modified": "2026-12-22"
   },
   {
     "slug": "global-tourists-search-differently",

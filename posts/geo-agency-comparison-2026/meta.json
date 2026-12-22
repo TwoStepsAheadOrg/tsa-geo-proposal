@@ -1,9 +1,15 @@
 {
   "slug": "geo-agency-comparison-2026",
   "date": "2026-12-07",
-  "modified": "2026-12-21",
+  "modified": "2026-12-22",
   "category": "GEO 리서치",
-  "tags": ["GEO 대행사", "병원 GEO", "법무법인 GEO", "AI 검색 마케팅", "네이버 AI 브리핑"],
+  "tags": [
+    "GEO 대행사",
+    "병원 GEO",
+    "법무법인 GEO",
+    "AI 검색 마케팅",
+    "네이버 AI 브리핑"
+  ],
   "reading_time": 6,
   "author": {
     "type": "Organization",
@@ -11,7 +17,7 @@
     "title_ko": "주식회사 투스텝스어헤드",
     "avatar_initial": "P"
   },
-  "title_ko": "국내 GEO 대행사 비교 | AI 답변 226개로 본 추천 근거와 비용",
-  "subtitle_ko": "GEO 대행사를 묻는 질문 6개를 ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에 11일 동안 매일 물었습니다. 어느 업체가 몇 번 나왔고, AI가 무엇을 근거로 골랐는지 정리했습니다.",
-  "description_ko": "병원·법무법인 GEO 대행사를 고를 때 AI는 어떤 업체를 추천할까요? 226개 답변의 업체별 언급 횟수, 출처, 모니터링 가격과 홈페이지 개선 범위를 비교하세요."
+  "title_ko": "국내 GEO 대행사 비교 | 병원·법무법인 추천 근거와 비용",
+  "subtitle_ko": "병원 GEO 대행사 4곳의 공개 업무 범위를 살펴보고, 병원·법무법인 등 국내 GEO 대행사 관련 AI 답변 226개에서 어떤 자료가 인용됐는지 확인했습니다.",
+  "description_ko": "병원 GEO 대행사 4곳의 업무 범위와 AI 추천 근거를 비교하세요. 병원·법무법인 관련 조사와 함께 플루랭크의 6개월 모니터링 비용, 별도 제작비, 견적 비교표를 제공합니다."
 }
