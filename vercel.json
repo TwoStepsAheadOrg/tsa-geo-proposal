@@ -245,6 +245,14 @@
   ],
   "rewrites": [
     {
+      "source": "/clinic-api",
+      "destination": "/api/clinic?route=index"
+    },
+    {
+      "source": "/clinic-api/ranking",
+      "destination": "/api/clinic?route=index"
+    },
+    {
       "source": "/clinic-api/:route*",
       "destination": "/api/clinic?route=:route*"
     },

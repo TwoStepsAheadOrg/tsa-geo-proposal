@@ -9,7 +9,8 @@ const cta=(label,info,action)=>'<section class="cta row"><div><h2>'+label+'</h2>
 let data,name,q,model,days,sequence=0
 const clean=v=>v.replace(/\s/g,'')
 async function api(path,body){
- const res=await fetch('/clinic-api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,sid:indexSession})}:{})
+ const endpoint=location.hostname.endsWith('plurank.com')?path.replace(/^index[?]/,'ranking?'):path
+ const res=await fetch('/clinic-api/'+endpoint,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,sid:indexSession})}:{})
  if(!res.headers.get('content-type')?.includes('application/json'))throw Error('연결이 지연되고 있어요. 잠시 후 다시 시도해 주세요.')
  const obj=await res.json()
  if(!res.ok)throw Error(obj.error||'다시 시도해 주세요.')
