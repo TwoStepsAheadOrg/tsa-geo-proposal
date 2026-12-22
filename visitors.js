@@ -49,3 +49,83 @@
   addEventListener('popstate',view)
   addEventListener('pageshow',e=>{if(e.persisted){last='';view()}})
 })()
+
+// First-party AI referrals. Count at most one confirmed inquiry per 30-minute tab.
+// A short-lived random receipt stays in this tab. No URL, form fields or existing identifiers leave it.
+;(() => {
+  try {
+    const key = 'mw_ai_entry_v1'
+    const origin = location.origin
+    const group = {'https://microwave.ai.kr':'crew','https://www.plurank.com':'pl',
+      'https://plurank.com':'pl','https://reddit.microwave.ai.kr':'reddit'}[origin]
+    if (!group) return
+    const drop = () => { try { sessionStorage.removeItem(key) } catch {} }
+    function allowed() {
+      try {
+        if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || navigator.webdriver ||
+            /bot|spider|crawl|headless|preview/i.test(navigator.userAgent)) return false
+        if (group === 'pl' && /(^|; *)pl_staff=1(;|$)/.test(document.cookie)) return false
+        if (group === 'reddit' && JSON.parse(localStorage.getItem('mw_reddit_consent_v1') || 'null')?.value === 'rejected') return false
+        return true
+      } catch { return false }
+    }
+    if (!allowed()) return drop()
+    if (group === 'reddit') document.addEventListener('mw:entry-rejected', drop)
+    const now = Date.now()
+    const read = () => {
+      try {
+        const v = JSON.parse(sessionStorage.getItem(key))
+        if (v && /^[0-9a-f]{32}$/.test(v.id) && v.at <= Date.now() && Date.now() - v.at < 1800000) return v
+      } catch {}
+      drop()
+    }
+    const send = body => fetch('https://microwave.ai.kr/_geo/entry', {
+      method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+      redirect: 'error', keepalive: true, body
+    })
+    const query = new URLSearchParams(location.search)
+    const ref = document.referrer ? new URL(document.referrer) : null
+    const internal = ref?.origin === origin
+    const engines = {'chatgpt.com':'CHATGPT','chat.openai.com':'CHATGPT',
+      'gemini.google.com':'GEMINI','claude.ai':'CLAUDE',
+      'www.perplexity.ai':'PERPLEXITY','perplexity.ai':'PERPLEXITY'}
+    const from = ref?.protocol === 'https:' ? engines[ref.hostname] : ''
+    const paid = [...query.keys()].some(k => /^(gclid|fbclid|ttclid|msclkid|wbraid|gbraid|n_media|nclid|adset_id|ad_id)$/i.test(k)) ||
+        /paid|cpc|cpm|ppc|ads?|sponsored/i.test(query.get('utm_medium') || '')
+    const tagged = !internal && [...query.keys()].some(k => /^utm_/i.test(k))
+    if (paid || (!from && ((ref && !internal) || tagged))) return drop()
+    const saved = read()
+    if (!saved && !from) return
+    const visit = saved && (!from || saved.from === from) ? Promise.resolve(saved) :
+      (async () => {
+        drop()
+        const result = await send(from)
+        if (result.status !== 200 || !allowed()) return
+        const id = await result.text()
+        if (!/^[0-9a-f]{32}$/.test(id)) return
+        const v = {id, at: now, from}
+        sessionStorage.setItem(key, JSON.stringify(v))
+        return v
+      })().catch(() => {})
+    // Only the real intake handler adds this metric. Honeypots and errors do not.
+    const endpoint = group === 'reddit' ? '/api/lead' : '/api/contact'
+    if (typeof PerformanceObserver === 'undefined') return
+    const observer = new PerformanceObserver(list => {
+      const accepted = list.getEntries().some(e => {
+        const u = new URL(e.name)
+        return u.origin === origin && u.pathname === endpoint &&
+          e.serverTiming?.some(m => m.name === 'mw_intake')
+      })
+      if (!accepted) return
+      visit.then(async v => {
+        if (!v || !allowed() || read()?.id !== v.id || v.done) return
+        const res = await send('ok=' + v.id)
+        if (res.ok && read()?.id === v.id) {
+          sessionStorage.setItem(key, JSON.stringify({...v, done:true}))
+          observer.disconnect()
+        }
+      }).catch(() => {})
+    })
+    observer.observe({type:'resource', buffered:true})
+  } catch {}
+})()

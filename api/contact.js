@@ -221,6 +221,7 @@ export default async function handler(req, res) {
     }
 
     await contactRecorded(req,type);
+    res.setHeader('Server-Timing','mw_intake');
     return res.status(200).json({ success: true });
   } catch (err) {
     console.error('Notification error:', err);
