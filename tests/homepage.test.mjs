@@ -209,7 +209,9 @@ test('GEO 대행과 트래커는 자체 진단 폼으로, 요금제는 홈으로
 });
 
 test('홈은 순수 해시 앵커를 유지한다 (같은 페이지 스크롤)', () => {
-  for (const a of ['#product', '#metrics', '#diagnosis', '#contact']) {
+  assert.match(html, /id="metrics"/);
+  assert.match(html, /class="pl-nav__index" href="\/ai-index\/"/);
+  for (const a of ['#product', '#method', '#diagnosis', '#contact']) {
     assert.match(html, new RegExp(`href="${a}"`), `홈 앵커 누락: ${a}`);
   }
 });

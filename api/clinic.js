@@ -12,11 +12,22 @@ export default async function handler(req,res) {
   if(post&&(!['plurank.com','www.plurank.com'].includes(req.headers.host)||req.headers.origin!=='https://'+req.headers.host||!req.headers['content-type']?.startsWith('application/json')))return res.status(403).end()
   const body=post?JSON.stringify(req.body):undefined
   if(post&&(!body||Buffer.byteLength(body)>8192))return res.status(413).end()
-  const token=req.cookies?.['__Host-pl_index']
+  const countOnly=route==='count'
+  if(countOnly&&post)return res.status(405).end()
+  const token=!countOnly&&req.cookies?.['__Host-pl_index']
   const headers={'X-Index-Key':key,'X-Index-Client':createHmac('sha256',key).update(req.headers['x-real-ip']||req.socket.remoteAddress||'unknown').digest('hex'),'content-type':'application/json'}
   if(token&&/^[\w-]{43}$/.test(token))headers.cookie='__Host-pl_index='+token
   try{
-    const upstream=await fetch('https://api.plurank.com/clinic-api/'+route+'?'+new URLSearchParams(params),{headers,body,method:req.method,redirect:'error',signal:AbortSignal.timeout(15000)})
+    // Match the unfiltered, most recent day shown on /ai-index/.
+    const path=countOnly?'index?days=1&model=-1&topic=-1&clinic=&subject=':route+'?'+new URLSearchParams(params)
+    const upstream=await fetch('https://api.plurank.com/clinic-api/'+path,{headers,body,method:req.method,redirect:'error',signal:AbortSignal.timeout(15000)})
+    if(countOnly){
+      if(!upstream.ok)return res.status(502).end()
+      const {table}=await upstream.json()
+      if(!Array.isArray(table))return res.status(502).end()
+      res.setHeader('Vercel-CDN-Cache-Control','public, s-maxage=60')
+      return res.status(200).json({count:table.length})
+    }
     const cookie=upstream.headers.get('set-cookie')
     if(cookie)res.setHeader('Set-Cookie',cookie)
     res.setHeader('Content-Type',upstream.headers.get('content-type')||'application/json')
