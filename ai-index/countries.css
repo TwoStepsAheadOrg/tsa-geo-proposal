@@ -1,0 +1,5 @@
+.countries{display:flex;gap:28px;border-bottom:1px solid var(--line);align-items:stretch}
+.countries a{font-size:15px;font-weight:650;display:flex;align-items:center;gap:10px;padding:18px 3px 14px;color:#6b675e;border-bottom:3px solid transparent}
+.countries a[aria-current],.countries a:hover{color:#201e1a;border-color:#bb7b19}
+.countries span{font-size:12px;font-weight:500;color:#706756}
+@media(max-width:620px){.countries{gap:18px}.countries a{display:block;flex:1;font-size:14px;padding:13px 0 9px}.countries span{display:block;font-size:12px}}

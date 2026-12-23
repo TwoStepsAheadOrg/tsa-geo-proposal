@@ -1,0 +1,21 @@
+#us{padding:0 0 40px}#us .intro{margin:36px 0 24px}#us h1{font-size:clamp(27px,3.5vw,41px);letter-spacing:-.055em;line-height:1.25;margin:12px 0}#us p{margin:7px 0;color:var(--muted)}#us #date{font-size:13px;color:var(--gold);font-weight:650}
+#us .totals,#us .tools,#us .metrics{display:flex;align-items:center;gap:12px}
+#us .totals{background:white;border:1px solid var(--line);padding:20px 6px;border-radius:16px}
+#us .totals>div{flex:1;padding-left:3%}#us .totals>div+div{border-left:1px solid var(--line)}
+#us small{display:block;font-size:13px;color:var(--muted);font-weight:450}#us .totals b{font-size:25px}
+#us .tools{margin:26px 0 16px}#us input{flex:1;min-width:0}#us .tools>*{border-radius:10px;background:white;padding:12px 14px;border:1px solid #ded9cf}
+#us #summary{font-size:13px;margin:12px 0}
+#results{border-radius:15px;border:1px solid var(--line);background:white;overflow:hidden}
+#results details{margin:0;border:0;padding:0;border-radius:0}#results details+details{border-top:1px solid var(--line)}
+#results summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 140px 16px;gap:20px;align-items:center;cursor:pointer;padding:19px 24px;font-size:16px;font-weight:650}
+#results summary::-webkit-details-marker{display:none}#results summary:after{content:'+';font-weight:450;color:var(--muted)}#results details[open] summary:after{content:'−'}
+#results summary:hover,#results details[open]{background:#fcfaf5}
+#results .clinicTitle{overflow-wrap:anywhere}
+#results .count{font-size:18px;text-align:right}
+#results .meter{display:block;background:#eeeae1;height:5px;margin-top:5px;border-radius:5px;overflow:hidden}
+#results i{display:block;background:#b77b21;height:100%}
+#results .metrics{padding:0 24px 22px;align-items:stretch}#results .metrics>div{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+#results .metrics b{display:block;margin-top:6px}
+#results .empty{padding:32px;text-align:center}#results .empty a{display:inline-block;margin-top:14px}
+#us #more{margin:20px auto;display:block}#us #more[hidden]{display:none}#us .method{margin-top:26px;color:var(--muted);font-size:14px}#us .method summary{cursor:pointer;font-weight:650}
+@media(max-width:760px){#us .tools{flex-wrap:wrap;gap:8px}#us input{flex-basis:100%}#us select{flex:1;min-width:0;font-size:13px}#us .totals{gap:0}#us small{font-size:12px}#us .totals b{font-size:19px}#results summary{grid-template-columns:minmax(0,1fr) 72px 12px;gap:10px;padding:15px}#results .topics{display:none}#results .metrics{display:grid;grid-template-columns:repeat(2,1fr);padding:0 12px 12px;gap:6px}#us .intro{margin-top:24px}#us .totals>div{padding-left:2%}#us .totals small{font-size:11px}}
