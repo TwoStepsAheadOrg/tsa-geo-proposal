@@ -16,3 +16,16 @@ test('Public observations and simulated demo link both ways, with labeled scope'
  for(const f of ['demo/index.html',...['ai-share-of-voice-daily-tracking','geo-monitoring-tools-budget','geo-agency-comparison-2026'].map(s=>'blog/'+s+'/index.html')])assert.ok(read(f).includes('href="/competitor-monitoring"'),f);
  assert.ok(read('sitemap.xml').includes('https://www.plurank.com/competitor-monitoring</loc>'));
 });
+
+test('Korean home and product article link the live study and budget guide',()=>{
+ for(const f of ['index.html','ko.html','blog/plurank-geo-monitoring/index.html']){
+   const s=read(f);
+   for(const u of ['/competitor-monitoring','/blog/geo-monitoring-tools-budget/'])assert.ok(s.includes('href="'+u+'"'),f+' '+u);
+ }
+ const s=read('blog/geo-agency-comparison-2026/index.html');
+ for(const u of ['질문 56건','홈페이지 문구 수정과 콘텐츠 제작은 별도 계약','/reports/hospital-questions-20261222.csv','/industries/hospital#question-log'])assert.ok(s.includes(u),u);
+ const rows=read('reports/hospital-questions-20261222.csv').trim().split(/\r?\n/).slice(1);
+ assert.equal(rows.length,56);
+ assert.equal(rows.filter(x=>x.includes('"대행사 추천"')&&x.includes('"0","1"')).length,8);
+ assert.equal(rows.filter(x=>x.includes('"측정과 개선"')&&x.includes('"1","1"')).length,1);
+});

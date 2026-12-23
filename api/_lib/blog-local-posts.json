@@ -141,7 +141,7 @@
     "description": "국내 GEO 대행사를 고를 때 비교할 질문 수, 인용 URL, 제작비를 확인하세요. AI 답변 226건의 조사 결과와 병원 대행사 견적 비교표를 무료로 제공합니다.",
     "category": "GEO 리서치",
     "date": "2026-12-07",
-    "modified": "2026-12-22",
+    "modified": "2026-12-23",
     "reading_time": 6,
     "author": "플루랭크",
     "author_type": "Organization",
@@ -158,7 +158,7 @@
     "author": "플루랭크",
     "author_type": "Organization",
     "url": "/blog/plurank-geo-monitoring/",
-    "modified": "2026-12-22"
+    "modified": "2026-12-23"
   },
   {
     "slug": "global-tourists-search-differently",
