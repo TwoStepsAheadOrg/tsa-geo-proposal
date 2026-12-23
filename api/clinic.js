@@ -24,6 +24,27 @@ export default async function handler(req,res) {
   const headers={...visitorHeaders(req,key),'X-Index-Key':key,'X-Index-Client':createHmac('sha256',key).update(req.headers['x-real-ip']||req.socket.remoteAddress||'unknown').digest('hex'),'content-type':'application/json'}
   if(token&&/^[\w-]{43}$/.test(token))headers.cookie='__Host-pl_index='+token
   try{
+    if(route==='us-index'){
+      if(post)return res.status(405).end()
+      const secret=process.env.PL_US_INDEX_TOKEN
+      if(!secret)return res.status(503).end()
+      const search=new URLSearchParams()
+      for(const k of ['mode','date','topic','area','model','clinic','q','page']){
+        const v=params[k]
+        if(typeof v==='string'&&v.length<=160)search.set(k,v)
+      }
+      let member=false
+      if(headers.cookie){
+        const session=await fetch('https://api.plurank.com/clinic-api/index?days=1&model=-1&topic=-1&clinic=&subject=',{headers,redirect:'error',signal:AbortSignal.timeout(12000)})
+        if(!session.ok)return res.status(503).end()
+        const {user}=await session.json()
+        member=typeof user==='string'&&user.length>0
+      }
+      const result=await fetch('https://dashboard.plurank.com/public/us-clinics/explore?'+search,{
+        headers:{'X-US-Token':secret,'X-US-Member':member?'1':'0'},redirect:'error',signal:AbortSignal.timeout(50000)
+      })
+      return res.status(result.status).json(await result.json())
+    }
     // Match the unfiltered, most recent day shown on /ai-index/.
     const path=countOnly?'index?days=1&model=-1&topic=-1&clinic=&subject=':route+'?'+new URLSearchParams(params)
     const upstream=await fetch('https://api.plurank.com/clinic-api/'+path,{headers,body:forwarded,method:req.method,redirect:'error',signal:AbortSignal.timeout(15000)})
