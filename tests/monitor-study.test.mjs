@@ -29,3 +29,12 @@ test('Korean home and product article link the live study and budget guide',()=>
  assert.equal(rows.filter(x=>x.includes('"대행사 추천"')&&x.includes('"0","1"')).length,8);
  assert.equal(rows.filter(x=>x.includes('"측정과 개선"')&&x.includes('"1","1"')).length,1);
 });
+
+test('Public procurement guidance separates monitoring, production and link-only observations',()=>{
+ const page=read('blog/ai-search-marketing-agency-types/index.html');
+ for(const marker of ['경쟁사 비교 보고서 예시','/pricing#geo','500만원','본문에서 플루랭크를 언급한 답변은 0건','답변 28건','별도 계약'])assert.ok(page.includes(marker),marker);
+ const prices=read('pricing.html');
+ assert.ok(prices.includes('필요할 때 따로 계약합니다'));
+ assert.ok(prices.includes('id="geo"'));
+ assert.ok(read('blog/crew-seeding-japan-recruitment/index.html').includes('/managed/#request-builder'));
+});

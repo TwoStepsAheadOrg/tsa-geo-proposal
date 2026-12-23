@@ -19,6 +19,7 @@
     "description": "외국인 체험단 공고 29건의 첫 72시간을 분석했습니다. 해외 시딩과 일본어 지원서를 구분하고 뷰티와 식음료의 10명 모집 비용을 계산했습니다.",
     "category": "AI 검색 비교",
     "date": "2026-12-21",
+    "modified": "2026-12-23",
     "reading_time": 3,
     "author": "플루랭크",
     "author_type": "Organization",
@@ -67,6 +68,7 @@
     "description": "AI 검색 마케팅(GEO·AEO)을 맡길 곳을 고르는 방법입니다. AI 답변 56개가 나눈 업체 유형 4가지(SEO 통합형, 기술·개발형, 측정·모니터링형, 콘텐츠·PR 실행형), 회사 상황별로 맞는 유형, 계약 전에 문서로 받아 둘 항목 8가지를 정리했습니다.",
     "category": "GEO 실무",
     "date": "2026-12-15",
+    "modified": "2026-12-23",
     "reading_time": 6,
     "author": "플루랭크",
     "author_type": "Organization",
@@ -154,11 +156,11 @@
     "description": "플루랭크의 국내 GEO 모니터링 기능과 요금 안내. ChatGPT·Gemini의 브랜드 언급, 구글 AI 개요·네이버 AI 브리핑의 인용 출처를 추적하는 방법을 실제 관측 사례로 설명합니다.",
     "category": "제품 가이드",
     "date": "2026-11-30",
+    "modified": "2026-12-23",
     "reading_time": 3,
     "author": "플루랭크",
     "author_type": "Organization",
-    "url": "/blog/plurank-geo-monitoring/",
-    "modified": "2026-12-23"
+    "url": "/blog/plurank-geo-monitoring/"
   },
   {
     "slug": "global-tourists-search-differently",
