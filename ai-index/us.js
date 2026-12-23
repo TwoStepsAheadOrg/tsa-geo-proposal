@@ -269,6 +269,25 @@ function section(title, items, render) {
   const lines = items.map(render);
   return `<section class="panel"><h2>${title}</h2>${lines.slice(0, 4).join("") || "<p>이 조건에 해당하는 기록이 없습니다.</p>"}${lines.length > 4 ? `<details><summary>나머지 ${lines.length - 4}건 보기</summary>${lines.slice(4).join("")}</details>` : ""}</section>`;
 }
+function mentionedPanel(d, renderQuestion) {
+  const visible = d.groups.filter((g) => g.count);
+  const remaining = d.mentioned - visible.length;
+  const title = "언급된 질문 " + d.mentioned + "개";
+  if (d.member) return section(title, visible, renderQuestion);
+  const mask = '<div class="maskedRow"><i></i><i></i><i></i></div>';
+  return `<section class="panel" id="mentioned"><h2>${title}</h2>
+ ${visible.map(renderQuestion).join("") || "<p>이 조건에서 언급된 질문이 없습니다.</p>"}
+ ${
+   remaining > 0
+     ? `<div class="questionLock">
+ <div aria-hidden="true">${mask.repeat(Math.min(remaining, 2))}</div>
+ <div class="questionPrompt">
+ <button class="primary" data-join>나머지 ${remaining}개 질문 무료로 확인하기</button>
+ <button class="switch" data-login>이미 회원이신가요? <u>로그인</u></button>
+ </div></div>`
+     : ""
+ }</section>`;
+}
 function detail(r, d) {
   const missing = d.groups.filter((g) => !g.count && g.other);
   const qs = (g) =>
@@ -292,14 +311,12 @@ function detail(r, d) {
        `<button class="statRow" data-filter="topic" value="${html(t.topic)}"><span>${html(t.topic)}</span><b>${t.rank ? t.rank + "위" : "–"}</b><span>${t.count} / ${t.total}건</span></button>`,
    )
    .join("")}</section></div>
- ${section(
-   "언급된 질문",
-   d.groups.filter((g) => g.count),
-   qs,
- )}
+ ${mentionedPanel(d, qs)}
  ${
    !d.member
-     ? `<section class="panel usGate"><h2>다른 병원은 어떤 질문에서 언급됐을까요?</h2><p>무료 가입하면 경쟁 병원과 질문별 캡처, 감성 분석, 인용 출처를 확인할 수 있어요.</p>${unlock()}</section>`
+     ? d.mentioned > d.groups.length
+       ? ""
+       : `<section class="panel usGate"><h2>다른 병원은 어떤 질문에서 언급됐을까요?</h2><p>무료 가입하면 경쟁 병원과 질문별 캡처, 감성 분석, 인용 출처를 확인할 수 있어요.</p>${unlock()}</section>`
      : `
  ${section("경쟁 병원 분석", d.rivals, (x) => `<div class="usLine"><div><a data-clinic="${html(x.english)}" href="${html(url({ clinic: x.english }))}">${html(x.name)} ›</a><small>같이 언급된 답변 ${x.shared}건 · 우리 병원 없이 언급된 질문 ${x.lost}개</small></div>${x.example ? proof(x.example) : ""}</div>`)}
  ${section("다른 병원만 언급된 질문", missing, qs)}
@@ -488,7 +505,18 @@ document.addEventListener("click", async (e) => {
       view.table.find((r) => r.english === x.preview),
       x.q,
     );
-  if ("join" in x || "login" in x) return auth("join" in x);
+  if ("join" in x || "login" in x) {
+    if (b.closest(".questionLock")) {
+      authResume = () => {
+        const section = el("profile")?.querySelector(".usGrid + .panel");
+        if (!section) return;
+        const more = section.querySelector("details");
+        if (more) more.open = true;
+        section.scrollIntoView({ block: "start" });
+      };
+    }
+    return auth("join" in x);
+  }
   if ("resume" in x) return authResume();
   if ("logout" in x) {
     try {
