@@ -244,6 +244,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/r/:code","destination":"/mail.html"},
     {
       "source": "/clinic-api",
       "destination": "/api/clinic?route=index"

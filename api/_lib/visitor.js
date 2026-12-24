@@ -23,7 +23,7 @@ export async function contactRecorded(req,type){
     const r=await fetch('https://api.plurank.com/clinic-api/contact-success',{
       headers:{...headers,'X-Index-Key':key,'Content-Type':'application/json','X-Index-Client':headers['X-Pl-Visitor']},
       method:'POST',redirect:'error',signal:AbortSignal.timeout(1800),
-      body:JSON.stringify({action:type==='diagnostic'?'diagnostic':'consult'})})
+      body:JSON.stringify({mailCode:req.body?.mailCode,action:type==='diagnostic'?'diagnostic':'consult'})})
     if(!r.ok)console.warn('Contact statistics unavailable',r.status)
   } catch {console.warn('Contact statistics unavailable')}
 }
