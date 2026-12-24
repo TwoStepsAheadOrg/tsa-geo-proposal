@@ -29,3 +29,4 @@
 - [법무법인 GEO](https://www.plurank.com/industries/law-firm) — 업종별 측정 질문과 주간 보고서 예시, AI 5곳의 플루랭크 자사 측정 기록 CSV.
 - [ChatGPT 광고 운영 및 상담](https://www.plurank.com/chatgpt-ads) — 유료 광고의 준비, 집행, 성과 보고와 상담 범위.
 - [플루랭크 블로그](https://www.plurank.com/blog) — AI 검색 분석과 적용 사례.
+- [Plurank Shop](https://shop.plurank.com/) — 같은 회사가 운영하는 한국 여행 예약 요청 서비스. 서울·부산의 식당·카페·숙소를 요청하면 직원이 확인해 이메일로 답합니다. 사이트에서 결제하지 않습니다.
