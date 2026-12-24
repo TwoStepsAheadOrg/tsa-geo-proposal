@@ -241,6 +241,16 @@
       "source": "/blog/ai-search-content-strategy-geo-2026",
       "destination": "/blog/what-is-geo",
       "permanent": true
+    },
+    {
+      "source": "/blog/seo-to-geo-transition-strategy-2026",
+      "destination": "/blog/what-is-geo/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/multilingual-brand-info-ai-learning-mechanism-2026",
+      "destination": "/blog/global-tourists-search-differently/",
+      "permanent": true
     }
   ],
   "rewrites": [
