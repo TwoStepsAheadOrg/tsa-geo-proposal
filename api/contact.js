@@ -68,17 +68,24 @@ export default async function handler(req, res) {
     industry = '',
   } = body;
 
-  if (!company || !email) {
+  // The unranked-clinic check on /ai-index/ asks only for a clinic name and a phone number.
+  const phoneOnly = type === 'diagnostic' && source === 'ai-index-check';
+
+  if (!company || (!email && !phoneOnly)) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (phoneOnly && (typeof company !== 'string' || !company.trim() || company.length > 100)) {
+    return res.status(400).json({ error: 'Missing or invalid contact details' });
+  }
+
+  if ((email || !phoneOnly) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ error: 'Invalid email format' });
   }
 
   // The seven-day audit form requires contact details; other inquiry forms keep their contract.
-  if (type === 'diagnostic' && source === 'plurank-landing-hero-gate') {
-    if (typeof name !== 'string' || !name.trim() || name.trim().length > 100 ||
+  if (phoneOnly || (type === 'diagnostic' && source === 'plurank-landing-hero-gate')) {
+    if ((!phoneOnly && (typeof name !== 'string' || !name.trim() || name.trim().length > 100)) ||
         typeof phone !== 'string' || !phone.trim()) {
       return res.status(400).json({ error: 'Missing or invalid contact details' });
     }
@@ -106,7 +113,7 @@ export default async function handler(req, res) {
     fields.push({ type: 'mrkdwn', text: `*신청자 유형*\n${PERSONA_LABELS[persona]}` });
   }
   fields.push({ type: 'mrkdwn', text: `*회사명*\n${company}` });
-  fields.push({ type: 'mrkdwn', text: `*이메일*\n${email}` });
+  if (email) fields.push({ type: 'mrkdwn', text: `*이메일*\n${email}` });
   if (name)  fields.push({ type: 'mrkdwn', text: `*담당자*\n${name}` });
   if (typeof phone === 'string' && phone.trim()) fields.push({ type: 'mrkdwn', text: `*연락처*\n${phone.trim()}` });
   if (url)   fields.push({ type: 'mrkdwn', text: `*URL / 도메인*\n${url}` });

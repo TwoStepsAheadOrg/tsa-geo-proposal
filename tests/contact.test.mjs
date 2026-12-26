@@ -133,3 +133,29 @@ test('comparison blog preserves Google entry and selected vertical without label
     assert.equal(event.page,'/blog/geo-agency-comparison-2026/');
   }
 });
+
+test('unranked clinic check needs only a clinic name and phone, and keeps ad attribution', async (t) => {
+  const fetch = notifications(t);
+  const check = { company: '테스트의원', phone: '010-1234-5678', type: 'diagnostic', source: 'ai-index-check',
+    request: '순위에 없는 병원 이름 확인', pageUrl: 'https://plurank.com/ai-index/?hospital=x&utm_source=ig&utm_content=p01' };
+  for (const invalid of [{ company: '' }, { company: '   ' }, { company: 'x'.repeat(101) }, { company: { a: 1 } },
+    { phone: '' }, { phone: undefined }, { phone: '123' }, { phone: 'call me' }, { email: 'not-an-email' }]) {
+    assert.equal((await submit({ ...check, ...invalid })).statusCode, 400, JSON.stringify(invalid));
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+  assert.equal((await submit(check)).statusCode, 200);
+  const text = fetch.mock.calls[0].arguments[1].body;
+  assert.ok(text.includes('*연락처*\\n010-1234-5678') && text.includes('utm_content=p01') && text.includes('ai-index-check'));
+  assert.ok(!text.includes('*이메일*') && !text.includes('hospital=x'));
+  const conversion = JSON.parse(fetch.mock.calls[1].arguments[1].body);
+  assert.equal(conversion.utmContent, 'p01');
+});
+
+test('email stays required for every other form', async (t) => {
+  const fetch = notifications(t);
+  for (const source of ['', 'plurank-landing-hero-gate', 'direct_mail']) {
+    assert.equal((await submit({ ...audit, email: '', source })).statusCode, 400);
+  }
+  assert.equal((await submit({ ...audit, email: '', type: 'general', source: 'ai-index-check' })).statusCode, 400);
+  assert.equal(fetch.mock.callCount(), 0);
+});

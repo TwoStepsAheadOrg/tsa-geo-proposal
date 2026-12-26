@@ -28,3 +28,17 @@ dialog:has(.leadForm){width:min(540px,94vw);max-height:92dvh;padding:24px 26px}
 .seal .gapText b{color:#875814}
 .seal:has(.gapText) .frost{height:65px}
 @media(max-width:540px){dialog:has(.leadForm){padding:18px}.pair{grid-template-columns:1fr;gap:0}.services label span{font-size:12px;padding:6px}.steps{gap:5px;font-size:11px}}
+
+#nationalResults .checkResult{font-size:20px;line-height:1.45;letter-spacing:-.05em;margin:0 auto 10px;max-width:460px}
+.checkForm,.checkDone{max-width:400px;margin:22px auto 0;text-align:left}
+.checkForm label{display:block;font-size:14px;font-weight:600;margin-top:14px}
+.checkForm input:not([type=checkbox]){display:block;width:100%;min-height:48px;margin-top:6px;padding:12px;font-size:16px;border:1px solid #ded9cf;border-radius:10px;background:#fff}
+.checkForm .consent{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:450;cursor:pointer}
+.checkForm .consent a{color:#88500b;font-weight:600}
+.checkForm small{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:#716b64}
+.checkForm .error:empty{display:none}
+#nationalResults .checkForm .error,.checkForm .error{color:#ae3427;font-size:13px;margin:12px 0 0}
+.checkForm .primary,.checkForm .switch{width:100%;min-height:48px;margin-top:16px}
+.checkForm .switch{margin-top:6px;color:#716b64}
+.checkDone{padding:20px;border-radius:12px;background:#fbf5e9;text-align:center}
+#nationalResults .checkDone p{margin:6px 0 0}

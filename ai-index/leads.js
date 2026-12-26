@@ -52,7 +52,7 @@ function leadAuth(join,then,clinic,origin,intent=''){
  const toggle=document.createElement('button');toggle.className='switch';toggle.textContent=join?'이미 가입했어요 · 로그인':'무료 회원가입';toggle.onclick=()=>leadAuth(!join,then,clinic,origin,intent);dialog.append(toggle)
 }
 function noMatch(v){
- return `<section class="panel empty noMatch"><span class="eyebrow">병원별 무료 진단</span><h2>‘${html(v)}’의 AI 노출을 확인해 보세요</h2><p>현재 순위에서 일치하는 병원을 찾지 못했습니다.<br>지점명이나 표기가 다를 수 있어 언급 0건으로 집계하지 않습니다.</p><div class="steps"><span>병원 정보 확인</span> → <span>관심 시술 선택</span> → <span>질문 10개 검토</span></div>${data.report?btn('내 진단 보기','saved'):btn('우리 병원 무료 진단 받기','diagnose')}<small>${data.report?'계정당 1회 신청 가능합니다.':data.user?'질문을 확인한 뒤 신청이 접수됩니다.':'무료 가입 후 질문을 확인하고 신청하세요.'}</small></section>`
+ return `<section class="panel empty noMatch"><span class="eyebrow">병원별 무료 진단</span><h2>‘${html(v)}’의 AI 노출을 확인해 보세요</h2><p>현재 순위에서 일치하는 병원을 찾지 못했습니다.<br>지점명이나 표기가 다를 수 있어 언급 0건으로 집계하지 않습니다.</p>${data.user?`<div class="steps"><span>병원 정보 확인</span> → <span>관심 시술 선택</span> → <span>질문 10개 검토</span></div>${data.report?btn('내 진단 보기','saved'):btn('우리 병원 무료 진단 받기','diagnose')}<small>${data.report?'계정당 1회 신청 가능합니다.':'질문을 확인한 뒤 신청이 접수됩니다.'}</small>`:checkForm(v,'강남구 피부과 답변에서만 확인할 수 있습니다.')}</section>`
 }
 function diagnosisFlow(){
  if(data.report)return actions.saved()
@@ -78,3 +78,40 @@ function chooseTopics(clinic,selected){
   prepareDiagnosis(n,readTopics(fd))
  },'맞춤 질문 10개 만들기')
 }
+// 순위에 없는 병원: 결과를 먼저 보여 주고, 병원명과 연락처만 받아 담당자가 이름을 직접 확인한다.
+// 계정을 만들지 않으며 /api/contact 를 거쳐 Slack 으로 접수된다.
+function unrankedResult(clinic){
+ const held=data.registry?.unmatched
+ const [,month,day]=(data.end||'').split('-').map(Number)
+ return `<h3 class="checkResult">AI 답변 ${data.total}건에서 이름이 확인된 병원 ${data.table.length}곳 안에 ‘${html(clinic)}’ 이름이 없습니다</h3><p>${month?`${month}월 ${day}일에 모은 `:''}강남 피부과 답변 기준입니다.${held?` 어느 병원인지 확인하지 못한 이름이 ${held}개 있어, 다른 이름이나 지점명으로 나왔는지 직접 확인해 드립니다.`:' 다른 이름이나 지점명으로 나왔는지 직접 확인해 드립니다.'}</p>`
+}
+function checkForm(clinic,note=''){
+ return `<form class="checkForm" data-check>
+ <label>병원명<input name="company" required maxlength="60" autocomplete="organization" placeholder="병원명과 지점명" value="${html(clinic)}"></label>
+ <label>연락처<input name="phone" type="tel" required maxlength="24" autocomplete="tel" placeholder="010-0000-0000"></label>
+ <label class="consent"><input name="privacy" type="checkbox" required><span>[필수] 개인정보 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">자세히 보기</a></span></label>
+ <small>병원명과 연락처를 확인 결과 안내와 상담에 쓰고, 접수일부터 최대 3년간 보관합니다. 동의하지 않으면 신청할 수 없습니다.</small>
+ <p class="error" role="alert"></p><button class="primary">무료로 확인받기</button>
+ ${note?`<small>${note}</small>`:''}<button type="button" class="switch" data-action="diagnose">가입하고 질문 10개 직접 고르기</button></form>`
+}
+document.addEventListener('submit',async e=>{
+ const form=e.target.closest?.('[data-check]')
+ if(!form)return
+ e.preventDefault()
+ const button=form.querySelector('.primary'),error=form.querySelector('.error'),fd=new FormData(form)
+ if(button.disabled)return
+ error.textContent=''
+ const company=fd.get('company').trim(),phone=fd.get('phone').trim(),digits=phone.replace(/\D/g,'').length
+ if(!company){error.textContent='병원명을 입력해 주세요.';return}
+ if(!/^\+?[0-9\s().-]+$/.test(phone)||digits<8||digits>15){error.textContent='연락처를 숫자로 확인해 주세요.';return}
+ button.disabled=true
+ try{
+  const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   company,phone,type:'diagnostic',source:'ai-index-check',request:'순위에 없는 병원 이름 확인',pageUrl:location.href})})
+  if(!res.ok)throw Error()
+  form.outerHTML='<div class="checkDone" role="status"><strong>신청을 받았습니다</strong><p>담당자가 답변을 확인한 뒤 남겨 주신 번호로 연락드립니다.</p></div>'
+ }catch{
+  error.textContent='접수하지 못했습니다. 잠시 후 다시 눌러 주세요.'
+  button.disabled=false
+ }
+})

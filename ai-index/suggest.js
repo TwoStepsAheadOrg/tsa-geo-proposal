@@ -9,7 +9,7 @@ function chooseHospital(r){
  go({hospital:r.ranked?null:r.id,clinic:r.ranked||null,q:document.querySelector("#search input")?.value.trim()||r.name,area:null,topic:null,model:null,days:null,subject:null,page:null,list:null,part:null,saved:null})
 }
 function directoryRows(box,items,popup){
- box.innerHTML=items.map((r,i)=>`<button type="button" data-i="${i}" ${popup?'id="dir'+i+'" role="option" tabindex="-1" aria-selected="false"':''}><span>${r.score===4?'<em>유사</em>':''}${html(r.name)}<small>${html(r.address||r.area)}</small></span><small>${r.ranked?'AI 분석 보기':r.scope?'무료 진단':'모니터링 신청'} ↗</small></button>`).join('')
+ box.innerHTML=items.map((r,i)=>`<button type="button" data-i="${i}" ${popup?'id="dir'+i+'" role="option" tabindex="-1" aria-selected="false"':''}><span>${r.score===4?'<em>유사</em>':''}${html(r.name)}<small>${html(r.address||r.area)}</small></span><small>${r.ranked?'AI 분석 보기':r.scope?'결과 보기':'모니터링 신청'} ↗</small></button>`).join('')
  box.onclick=e=>{
   const b=e.target.closest('[data-i]')
   if(b)chooseHospital(items[+b.dataset.i])
@@ -38,7 +38,7 @@ async function directoryResult(box){
   const r=items[0]
   if(r.ranked)return chooseHospital(r)
   inputNameSync(r.name)
-  box.innerHTML=`<div class="panel dirCard"><span class="eyebrow">${html(r.kind)}</span><h2>${html(r.name)}</h2><p>${html(r.address)}</p><hr>${r.scope?'<p>강남 피부과 분석 대상입니다. 현재 순위에 없는 병원도 무료 진단을 신청할 수 있어요.</p>'+(data.report?reportLink():btn('우리 병원 무료 진단 받기','diagnose')):requested?'<h3>모니터링 신청이 접수됐습니다</h3><p>병원 확인 후 측정 여부를 안내합니다.</p>':'<p>현재 공개 분석은 서울 강남구 피부과만 제공합니다.<br>이 병원은 아직 측정 대상에 포함되지 않았습니다.</p><button class="primary" id="requestMonitor">병원 모니터링 신청</button><p>신청 후 측정 가능 여부를 확인합니다.</p>'}</div>`
+  box.innerHTML=`<div class="panel dirCard"><span class="eyebrow">${html(r.kind)}</span><h2>${html(r.name)}</h2><p>${html(r.address)}</p><hr>${r.scope?unrankedResult(r.name)+(data.report?reportLink():data.user?btn('우리 병원 무료 진단 받기','diagnose'):checkForm(r.name)):requested?'<h3>모니터링 신청이 접수됐습니다</h3><p>병원 확인 후 측정 여부를 안내합니다.</p>':'<p>현재 공개 분석은 서울 강남구 피부과만 제공합니다.<br>이 병원은 아직 측정 대상에 포함되지 않았습니다.</p><button class="primary" id="requestMonitor">병원 모니터링 신청</button><p>신청 후 측정 가능 여부를 확인합니다.</p>'}</div>`
   box.insertAdjacentHTML('beforeend','<button type="button" class="switch" id="resultsBack">← 검색 결과</button>')
   box.querySelector('#resultsBack').onclick=()=>go({hospital:null})
   const button=box.querySelector('#requestMonitor')
