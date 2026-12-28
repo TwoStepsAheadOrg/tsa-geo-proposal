@@ -9,15 +9,15 @@
     "GEO모니터링",
     "플루랭크"
   ],
-  "reading_time": 4,
+  "reading_time": 6,
   "author": {
     "type": "Organization",
     "name_ko": "플루랭크",
     "title_ko": "주식회사 투스텝스어헤드",
     "avatar_initial": "P"
   },
-  "title_ko": "GEO 모니터링 도구 3종 비교 | 비용과 도입 전 확인할 10가지",
-  "subtitle_ko": "OtterlyAI, Peec AI, 플루랭크에서 같은 질문 30개를 매일 확인하려면 어떤 조건이 필요할까요? 업체 시연 때 바로 쓸 수 있는 비교표를 준비했습니다.",
-  "description_ko": "GEO 모니터링 툴을 도입할 때 필요한 질문 수, 지원 AI, 네이버 AI 브리핑 추적과 운영 비용을 비교하세요. 실무용 비교표와 플루랭크의 질문별 집계를 내려받을 수 있습니다.",
-  "modified": "2026-12-22"
+  "title_ko": "GEO 모니터링 툴 3종 비교 | 네이버·구글 인용 추적과 비용",
+  "subtitle_ko": "플루랭크, OtterlyAI, Profound를 어떤 조건으로 비교할까요? 같은 질문 5개로 7일간 결과를 대조하는 기록표를 제공합니다.",
+  "description_ko": "네이버 AI 브리핑과 구글 AI 개요에서 우리 사이트 인용을 추적하는 법을 확인하세요. GEO 모니터링 툴 3종의 질문 한도와 비용 기준, 무료 7일 기록표를 제공합니다.",
+  "modified": "2026-12-28"
 }

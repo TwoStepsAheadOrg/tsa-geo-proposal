@@ -32,9 +32,22 @@ test('Korean home and product article link the live study and budget guide',()=>
 
 test('Public procurement guidance separates monitoring, production and link-only observations',()=>{
  const page=read('blog/ai-search-marketing-agency-types/index.html');
- for(const marker of ['경쟁사 비교 보고서 예시','/pricing#geo','500만원','본문에서 플루랭크를 언급한 답변은 0건','답변 28건','별도 계약'])assert.ok(page.includes(marker),marker);
+ for(const marker of ['경쟁사 비교 보고서 예시','/pricing#geo','질문 수와 지원 AI','본문에서 플루랭크를 언급한 답변은 0건','답변 28건','별도 계약'])assert.ok(page.includes(marker),marker);
+ assert.doesNotMatch(page,/6개월에 500만원/);
  const prices=read('pricing.html');
  assert.ok(prices.includes('필요한 작업만 따로 의뢰할 수 있습니다.'));
  assert.ok(prices.includes('id="geo"'));
  assert.ok(read('blog/crew-seeding-japan-recruitment/index.html').includes('/managed/#request-builder'));
+});
+
+test('Plans, trial examples and price links agree across the Korean posts',()=>{
+ for (const slug of ['geo-agency-comparison-2026','ai-search-marketing-agency-types','ai-share-of-voice-daily-tracking','plurank-geo-monitoring','geo-monitoring-tools-budget','what-is-geo','hospital-ai-recommendation-measurement','chatgpt-company-visibility']){
+  const page=read('blog/'+slug+'/index.html');
+  assert.doesNotMatch(page,/6개월.{0,8}500만|질문 30개를 다섯 플랫폼/);
+  assert.match(page,/href="\/pricing/);
+  assert.ok(page.includes('"dateModified": "2026-12-28"'));
+ }
+ const tool=read('blog/geo-monitoring-tools-budget/index.html');
+ for(const fragment of ['Growth','Pro','네이버 AI 브리핑','구글 AI 개요','geo-tools-seven-days.csv','OtterlyAI','Profound','105회'])assert.ok(tool.includes(fragment));
+ assert.equal(read('reports/geo-tools-seven-days.csv').trim().split(/\r?\n/).length,316);
 });

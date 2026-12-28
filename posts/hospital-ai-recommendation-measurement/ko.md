@@ -58,4 +58,4 @@ AI가 업체를 소개할 때 적은 내용은 거의 같은 틀이었습니다.
 
 이 항목에 문서로 답하지 못하는 업체라면 성과 보고를 받아도 확인할 방법이 없습니다.
 
-플루랭크는 병원별 질문 30개를 ChatGPT·Gemini·Perplexity·구글 AI 개요·네이버 AI 브리핑에 매일 묻고 답변 원문과 출처 링크, 화면 캡처를 남깁니다. 병원용 측정 예시는 [병원 GEO 안내](https://www.plurank.com/industries/hospital)에, 범위와 가격은 [GEO 대행 범위와 가격](https://www.plurank.com/geo-agency)에 있습니다.
+병원에서는 지역과 진료 분야를 조합한 질문으로 시작할 수 있습니다. [병원 GEO 예시](/industries/hospital)와 [요금제별 질문 수와 지원 AI](/pricing)를 확인해 필요한 범위를 정하세요.

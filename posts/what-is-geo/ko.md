@@ -68,7 +68,7 @@ GEO는 생성형 엔진 최적화(Generative Engine Optimization)의 약자입�
 **우리 브랜드가 지금 AI에 나오는지 어떻게 확인하나요?**
 고객이 물을 만한 질문 10~20개를 정해 ChatGPT, Gemini, 네이버 AI 브리핑에 직접 물어보는 것부터 시작하면 됩니다. 매일 반복하기 어렵다면 [플루랭크 GEO 모니터링](https://www.plurank.com/blog/plurank-geo-monitoring)처럼 질문을 자동으로 매일 묻고 기록하는 도구를 쓸 수 있습니다.
 
-플루랭크는 질문 30개를 AI 5곳에 매일 물어 언급과 인용을 기록하고, 빠진 답변을 홈페이지와 콘텐츠로 채우는 GEO 모니터링·대행 서비스입니다. 범위와 가격은 [GEO 대행 안내](https://www.plurank.com/geo-agency)에 공개해 두었습니다.
+플루랭크는 질문별 AI 답변에서 브랜드 언급과 공식 사이트 인용을 나누어 확인합니다. [AI 검색 모니터링 요금제](/pricing)와 [GEO 대행 업무](/geo-agency)를 각각 확인하세요.
 
 ChatGPT 검색에 회사가 나오게 하는 구체적인 순서(크롤러, Bing 색인, 질문형 페이지)는 [챗GPT에 우리 회사가 나오게 하려면](https://www.plurank.com/blog/chatgpt-company-visibility)에 따로 정리했습니다.
 

@@ -1,9 +1,15 @@
 {
   "slug": "ai-share-of-voice-daily-tracking",
-  "modified": "2026-12-18",
+  "modified": "2026-12-28",
   "date": "2026-12-10",
   "category": "GEO 측정",
-  "tags": ["AI 점유율", "경쟁사 비교", "AI 검색 모니터링", "브랜드 언급 추적", "GEO 모니터링"],
+  "tags": [
+    "AI 점유율",
+    "경쟁사 비교",
+    "AI 검색 모니터링",
+    "브랜드 언급 추적",
+    "GEO 모니터링"
+  ],
   "reading_time": 6,
   "author": {
     "type": "Organization",
