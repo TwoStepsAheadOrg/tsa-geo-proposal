@@ -118,6 +118,7 @@
     "description": "플루랭크가 GEO 작업을 맡은 한의원 B와 피부과 A의 작업 전후 AI 답변 언급률과 인용률을 같은 질문 기준으로 비교했습니다. 측정 조건, 그 사이에 고친 것, 숫자를 해석할 때 주의할 점까지 적었습니다.",
     "category": "GEO 사례",
     "date": "2026-12-08",
+    "modified": "2026-12-28",
     "reading_time": 7,
     "author": "플루랭크",
     "author_type": "Organization",

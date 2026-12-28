@@ -104,10 +104,13 @@ test('EN/JA가 각자 언어로 렌더된다', () => {
   assert.match(ja, /AIがブランドに言及するまで/);
 });
 
-test('EN/JA도 문제·대안 섹션을 갖는다 (한국어판과 동일 구조)', () => {
+test('EN/JA는 최신 사례와 요금제로 연결하고 이전 가격 비교는 노출하지 않는다', () => {
   for (const [name, doc] of [['en', en], ['ja', ja]]) {
     assert.match(doc, /id="problem"/, `${name}: problem 누락`);
-    assert.match(doc, /id="alternatives"/, `${name}: alternatives 누락`);
+    assert.doesNotMatch(doc, /id="alternatives"|KRW 5M|500万ウォン/);
+    assert.ok(doc.includes('href="/'+name+'/pricing"'));
+    assert.match(doc, /id="case"/);
+    assert.match(doc, /class="site-language"/);
   }
 });
 
@@ -250,5 +253,23 @@ test('ChatGPT 광고 페이지: 히어로 배경 선과 설명 영상', async ()
   for (const f of ['video/gptads-explainer.mp4', 'video/gptads-explainer-poster.jpg']) {
     const st = await stat(new URL(`../${f}`, import.meta.url));
     assert.ok(st.size > 10_000 && st.size < 3_000_000, `${f} 크기 ${st.size}`);
+  }
+});
+
+test('All localized pages keep canonical, alternate links and a language selector', async () => {
+  const pages = ['', 'pricing', 'geo-agency', 'chatgpt-ads', 'industries/hospital', 'industries/law-firm',
+    ...['chatgpt','gemini','claude','perplexity','google-ai-overview','naver-ai-briefing'].map(ai=>'tracker/'+ai+'-tracker')];
+  for (const lang of ['ko','en','ja']) {
+    for (const page of pages) {
+      const prefix = lang === 'ko' ? '' : lang+'/';
+      const path = prefix+(page || 'index')+'.html';
+      const doc = await readFile(new URL('../'+path,import.meta.url),'utf8');
+      const route = (prefix+page).replace(/\/$/,'');
+      assert.ok(doc.includes('rel="canonical" href="https://www.plurank.com/'+route+'"'),path);
+      for (const locale of ['ko','en','ja']) assert.ok(doc.includes('hreflang="'+locale+'"'),path);
+      assert.match(doc,/class="site-language"/);
+      assert.doesNotMatch(doc,/undefined<|>NaN/);
+      if (!page) assert.match(doc,/9\.4%/);
+    }
   }
 });
