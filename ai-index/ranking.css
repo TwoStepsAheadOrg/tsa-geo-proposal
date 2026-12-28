@@ -106,3 +106,5 @@ body:has(.ranking) .wrap{width:min(1200px,93%)}
 @media(prefers-reduced-motion:reduce){#main[aria-busy=true]::before{animation:none}}
 .locked .mini:has(>img){background:#f9f8f5}
 .locked .mini:not(:has(>img)){display:grid;place-items:center;color:#736a59;font-size:13px}
+.standings.loading{height:70vh;margin-top:125px;background:linear-gradient(#f4f1eb 46px,white 46px)}
+@media(max-width:740px){.standings.loading{margin-top:146px}}

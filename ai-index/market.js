@@ -88,11 +88,19 @@ function report(){
  return `<section class="panel"><h2>${results.length?'맞춤 질문 10개 진단 결과 · 기존 수집분':'무료 진단 신청 접수'}</h2>${results.length?`<strong class="big">${rate(n,total)}</strong><p>유효 답변 ${total}건 중 ${n}건 언급 · ${['미수집','답변 없음','지점 확인 필요'].map(k=>[k,results.filter(x=>x===k).length]).filter(([,v])=>v).map(([k,v])=>k+' '+v+'건 제외').join(' · ')}</p>`:'<p>신청 접수 완료　→　병원 확인 대기　→　측정 예정<br>신청 내역은 내 병원에서 확인할 수 있습니다.</p>'}
  ${items.map((v,i)=>`<div class="report"><b class="gold">${i+1}</b>${html(v.question)}<small>${v.results.map((x,j)=>data.models[j]+' <b class="'+(x==='언급'?'gold':'')+'">'+x+'</b>').join(' ')}</small></div>`).join('')}</section>${consult()}`
 }
+// First visit to the ranking only: show the title and search frame while the list loads.
+// The form is inert, so home() can replace it without dropping a half-typed name.
+function shell(p){
+ if(['clinic','hospital','q','mine','saved','research'].some(k=>p.has(k)))return ''
+ return `<div class="directory ranking"><section class="indexIntro"><div class="rankTitle"><h1>강남 피부과 AI 검색 순위</h1><p>병원별 AI 언급 횟수를 불러오고 있습니다…</p></div>
+ <form class="search" id="search" inert><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" placeholder="우리 병원 이름으로 검색" aria-label="병원명"><button class="primary">검색</button></form></section><div class="standings loading" aria-hidden="true"></div></div>`
+}
 async function load(){
  const id=++sequence,p=new URLSearchParams(location.search)
  q=(p.get('q')||'').trim().slice(0,60);name=(p.get('clinic')||'').trim().slice(0,60)
  days=(!p.has('days')&&!name)||p.get('days')==='1'?1:p.get('days')==='30'?30:7;model=['0','1','2','3'].includes(p.get('model'))?Number(p.get('model')):-1
  main.setAttribute('aria-busy','true')
+ if(!data)main.innerHTML=shell(p)||main.innerHTML
  try{
  const key=listKey(topicId())
  const next=await (!name&&!p.has('mine')?listRequest(key):api(key))
