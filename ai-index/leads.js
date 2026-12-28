@@ -16,7 +16,7 @@ function leadAuth(join,then,clinic,origin,intent=''){
  const capture=origin==='capture'
  const nationalJoin=origin==="national",compare=origin.startsWith('compare'),diag=origin==='diagnosis',required=origin!=='account'
  const heading=capture?'AI 답변 원본 열기':nationalJoin?"병원 모니터링 신청":compare?'경쟁 병원 분석 열기':diag?'우리 병원 무료 진단':'무료 회원가입'
- const copy=nationalJoin?"가입 또는 로그인하면 선택한 병원의 모니터링 신청이 접수됩니다. 실제 수집은 시작되지 않습니다.":compare?`${html(clinic)}과 같은 시술에서 언급된 병원과 실제 답변을 확인하세요.`:diag?'관심 시술을 선택하면 가입 후 진단 질문 10개를 검토할 수 있어요.':'병원별 분석과 답변 원문을 확인하세요.'
+ const copy=nationalJoin?"가입 또는 로그인하면 선택한 병원의 모니터링 신청이 접수됩니다. 실제 수집은 시작되지 않습니다.":compare?`${html(clinic)}과 같은 시술에서 언급된 병원과 실제 답변을 확인하세요.`:diag?'관심 시술을 선택하면 가입 후 진단 질문 5개를 검토할 수 있어요.':'병원별 분석과 답변 원문을 확인하세요.'
  const field=(label,k,ex,type='text',needed=false,max=60,val='')=>`<label>${label}${needed?'':' <small>선택</small>'}<input type="${type}" maxlength="${max}" name="${k}" placeholder="${ex}" ${needed?'required':''} value="${html(val)}" ${k==='password'?'minlength="10" autocomplete="'+(join?'new-password':'current-password')+'"':''}></label>`
  const profile=join?`<div class="pair">${field('병원명','interest','병원명과 지점명','text',required,60,clinic)}${field('담당자명','contact','이름','text',required,40)}</div>${nationalJoin?'':interests(data.topics.includes(data.topics[topicId()])?[data.topics[topicId()]]:[])}`:''
  const extra=join?`<label class="consent"><input name="privacy" type="checkbox" required> <span>[필수] 계정 관리 및 분석 제공을 위한 개인정보 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">자세히 보기</a></span></label>
@@ -52,7 +52,7 @@ function leadAuth(join,then,clinic,origin,intent=''){
  const toggle=document.createElement('button');toggle.className='switch';toggle.textContent=join?'이미 가입했어요 · 로그인':'무료 회원가입';toggle.onclick=()=>leadAuth(!join,then,clinic,origin,intent);dialog.append(toggle)
 }
 function noMatch(v){
- return `<section class="panel empty noMatch"><span class="eyebrow">병원별 무료 진단</span><h2>‘${html(v)}’의 AI 노출을 확인해 보세요</h2><p>현재 순위에서 일치하는 병원을 찾지 못했습니다.<br>지점명이나 표기가 다를 수 있어 언급 0건으로 집계하지 않습니다.</p>${data.user?`<div class="steps"><span>병원 정보 확인</span> → <span>관심 시술 선택</span> → <span>질문 10개 검토</span></div>${data.report?btn('내 진단 보기','saved'):btn('우리 병원 무료 진단 받기','diagnose')}<small>${data.report?'계정당 1회 신청 가능합니다.':'질문을 확인한 뒤 신청이 접수됩니다.'}</small>`:checkForm(v,'강남구 피부과 답변에서만 확인할 수 있습니다.')}</section>`
+ return `<section class="panel empty noMatch"><span class="eyebrow">병원별 무료 진단</span><h2>‘${html(v)}’의 AI 노출을 확인해 보세요</h2><p>현재 순위에서 일치하는 병원을 찾지 못했습니다.<br>지점명이나 표기가 다를 수 있어 언급 0건으로 집계하지 않습니다.</p>${data.user?`<div class="steps"><span>병원 정보 확인</span> → <span>관심 시술 선택</span> → <span>질문 5개 검토</span></div>${data.report?btn('내 진단 보기','saved'):btn('우리 병원 무료 진단 받기','diagnose')}<small>${data.report?'계정당 1회 신청 가능합니다.':'질문을 확인한 뒤 신청이 접수됩니다.'}</small>`:checkForm(v,'강남구 피부과 답변에서만 확인할 수 있습니다.')}</section>`
 }
 function diagnosisFlow(){
  if(data.report)return actions.saved()
@@ -65,7 +65,7 @@ function prepareDiagnosis(clinic,selected){
  if(!selected?.length)return chooseTopics(clinic,[])
  api('question-preview',{clinic,topics:selected}).then(({questions})=>{
   const known=data.table.some(x=>x.name===clinic)
-  modal('진단 질문 10개 확인',`<div class="leadForm"><p><b>${html(clinic)}</b> · ${selected.map(topicLabel).map(html).join(' · ')}</p><button type="button" class="adjust">병원명 · 시술 변경</button><ol class="questionReview">${questions.map(x=>'<li>'+html(x)+'</li>').join('')}</ol><small class="notice">${known?'기존 수집 답변으로 진단합니다.':'병원 확인 후 측정 여부를 안내합니다.'} 계정당 1회입니다.</small></div>`,async()=>{
+  modal('진단 질문 5개 확인',`<div class="leadForm"><p><b>${html(clinic)}</b> · ${selected.map(topicLabel).map(html).join(' · ')}</p><button type="button" class="adjust">병원명 · 시술 변경</button><ol class="questionReview">${questions.map(x=>'<li>'+html(x)+'</li>').join('')}</ol><small class="notice">${known?'기존 수집 답변으로 진단합니다.':'병원 확인 후 측정 여부를 안내합니다.'} 계정당 1회입니다.</small></div>`,async()=>{
    await api('report',{clinic,topics:selected,questions})
    dialog.close();go({clinic,saved:1,part:null,hospital:null})
   },'이 질문으로 무료 진단 신청')
@@ -76,7 +76,7 @@ function chooseTopics(clinic,selected){
  modal('진단 정보 확인',`<div class="leadForm"><label>병원명<input name="clinic" maxlength="60" required value="${html(clinic)}"></label>${interests(selected)}</div>`,async fd=>{
   const n=fd.get('clinic').trim();if(!n)throw Error('병원명을 입력해 주세요.')
   prepareDiagnosis(n,readTopics(fd))
- },'맞춤 질문 10개 만들기')
+ },'맞춤 질문 5개 만들기')
 }
 // 순위에 없는 병원: 결과를 먼저 보여 주고, 병원명과 연락처만 받아 담당자가 이름을 직접 확인한다.
 // 계정을 만들지 않으며 /api/contact 를 거쳐 Slack 으로 접수된다.
@@ -92,7 +92,7 @@ function checkForm(clinic,note=''){
  <label class="consent"><input name="privacy" type="checkbox" required><span>[필수] 개인정보 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">자세히 보기</a></span></label>
  <small>병원명과 연락처를 확인 결과 안내와 상담에 쓰고, 접수일부터 최대 3년간 보관합니다. 동의하지 않으면 신청할 수 없습니다.</small>
  <p class="error" role="alert"></p><button class="primary">무료로 확인받기</button>
- ${note?`<small>${note}</small>`:''}<button type="button" class="switch" data-action="diagnose">가입하고 질문 10개 직접 고르기</button></form>`
+ ${note?`<small>${note}</small>`:''}<button type="button" class="switch" data-action="diagnose">가입하고 맞춤 질문 5개로 진단받기</button></form>`
 }
 document.addEventListener('submit',async e=>{
  const form=e.target.closest?.('[data-check]')

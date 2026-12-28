@@ -53,13 +53,13 @@ function filters(){
 function method(){
  if(data.registry)return registryHelp()
  if(data.observed)return `<details class="help"><summary>언급 횟수와 평균 대비 배수는 어떻게 계산하나요?</summary><p>${data.beauty?'강남구 피부과 관련 질문 100개를 4개 서비스에서 수집 중입니다. 영문과 한글 별칭을 통합하고 지점명이 명시된 경우 구분했습니다.':'강남구 피부과 관련 질문 10개를 4개 서비스에 보냈습니다.'} 현재 조건에서 조회 ${data.attempts}건, 저장 화면 ${data.captures}장, 유효 답변 ${data.total}건입니다. AI 요약이 표시되지 않았거나 본문이 없는 경우는 언급률에서 제외합니다.</p><p>같은 병원명이 한 답변에 여러 번 나와도 1회로 셉니다. 막대 길이는 1위의 언급 횟수를 기준으로 합니다. 평균 대비 배수는 각 병원의 언급 횟수를 전체 ${data.table.length}곳의 평균(${data.average.toFixed(2)}회)으로 나눈 값입니다. 유효 답변이나 비교 기준이 없으면 —로 표시합니다. 병원명과 지역은 AI 답변에서 추출해 일부 표기를 합쳤습니다. 지점, 주소, 진료과를 별도로 검증하지 않았으며 실제 병원 수와 다를 수 있습니다. 순위는 지역 및 이름 검색 전의 언급률 기준입니다.</p></details>`
- return '<details class="help"><summary>언급률은 어떻게 계산하나요?</summary><p>선택 기간의 유효 답변 '+data.total+'건 중 병원명이 한 번 이상 나온 답변의 비율입니다. 답변이 없으면 제외합니다. 비교 평균은 예시 병원 '+data.table.length+'곳의 언급률을 단순 평균한 값입니다.</p><p>진료 항목 6개를 매일 AI 4곳에 물어본 예시입니다. 순위는 선택한 AI와 기간, 항목 기준이며 지역과 병원명 검색은 목록만 좁힙니다. 공통 조사와 개인별 맞춤 질문 10개는 별도로 집계합니다.</p></details>'
+ return '<details class="help"><summary>언급률은 어떻게 계산하나요?</summary><p>선택 기간의 유효 답변 '+data.total+'건 중 병원명이 한 번 이상 나온 답변의 비율입니다. 답변이 없으면 제외합니다. 비교 평균은 예시 병원 '+data.table.length+'곳의 언급률을 단순 평균한 값입니다.</p><p>진료 항목 6개를 매일 AI 4곳에 물어본 예시입니다. 순위는 선택한 AI와 기간, 항목 기준이며 지역과 병원명 검색은 목록만 좁힙니다. 공통 조사와 개인별 맞춤 질문은 별도로 집계합니다.</p></details>'
 }
 function missing(v){
  if(data.registry)return noMatch(v)
- return `<section class="panel empty"><h2>‘${html(v)}’ 검색 결과가 없습니다</h2><p>현재 순위에 일치하는 병원이 없습니다. 명칭이나 지점이 모호한 경우도 포함됩니다. AI 언급률을 0%로 계산하지 않습니다.</p>${data.report?btn('내 진단 보기','saved'):btn(data.user?'맞춤 질문 10개 신청':'무료 가입하고 진단 신청','diagnose')}</section>`
+ return `<section class="panel empty"><h2>‘${html(v)}’ 검색 결과가 없습니다</h2><p>현재 순위에 일치하는 병원이 없습니다. 명칭이나 지점이 모호한 경우도 포함됩니다. AI 언급률을 0%로 계산하지 않습니다.</p>${data.report?btn('내 진단 보기','saved'):btn(data.user?'맞춤 질문 5개 신청':'무료 가입하고 진단 신청','diagnose')}</section>`
 }
-function reportLink(){return cta('내 무료 진단',html(data.report.clinic)+'의 맞춤 질문 10개',btn('진단 보기','saved','ghost'))}
+function reportLink(){return cta('내 무료 진단',html(data.report.clinic)+'의 맞춤 질문 진단',btn('진단 보기','saved','ghost'))}
 function detail(r){
  if(data.registry)return verifiedDetail(r)
  let top=data.top
@@ -67,12 +67,12 @@ function detail(r){
  <strong class="big">${rate(r.count,data.total)}</strong><small>비교 병원 평균 ${rate(data.average,data.total)}</small>
  <div class="trend" aria-label="일별 언급률">${data.series.map(v=>`<i title="${v.label}　${rate(v.count,v.total)}" style="height:${v.total?100*v.count/v.total:0}%"></i>`).join('')}</div><div class="row"><small>${data.start}</small><small>일별 언급률</small><small>${data.end}</small></div></section>
  <section class="panel"><h2>AI별 언급률</h2>${data.byModel.map(v=>v.total?bar(v.label,v.count,v.total):'<div class="row spacer"><span>'+v.label+'</span><small>AI 답변 없음</small></div>').join('')}<p class="spacer">${top&&top.count?'<b class="gold">'+topicLabel(top.label)+'</b> 질문의 답변 '+top.total+'건 중 '+top.count+'건에 나왔습니다.':data.total?'이 조건에서 병원명이 나온 답변이 없습니다.':'AI 답변이 없어 언급률을 계산하지 않았습니다.'}</p></section></div>
- ${data.user?membership():cta('어떤 질문에 다른 병원만 나왔을까요?','가입하면 진료 항목별 언급률과 다른 병원 3곳을 비교하고 맞춤 질문 10개로 한 번 더 진단할 수 있어요.',btn('무료 가입하고 상세 분석 보기','join'))}${method()}`
+ ${data.user?membership():cta('어떤 질문에 다른 병원만 나왔을까요?','가입하면 진료 항목별 언급률과 다른 병원 3곳을 비교하고 맞춤 질문 5개로 한 번 더 진단할 수 있어요.',btn('무료 가입하고 상세 분석 보기','join'))}${method()}`
 }
 function membership(){
  return `<div class="grid"><section class="panel"><h2>진료 항목별 언급률</h2>${data.detail.map(v=>bar(topicLabel(v.label),v.count,v.total)).join('')}</section><section class="panel"><h2>다른 병원과 비교</h2><p>같은 질문에서 자주 등장한 3곳입니다.</p>${[data.table.find(r=>r.name===name),...data.peers].map(r=>bar(r.name,r.count,data.total)).join('')}</section></div>
  <section class="panel"><h2>다른 병원만 등장한 질문</h2><p>항목별로 가장 최근 답변 한 건씩, 최대 3개를 보여드립니다.</p>${(data.gaps||[]).map((v,i)=>`<div class="report"><button class="gold" data-gap="${i}">캡처 보기 ↗　</button><strong>${html(v.question)}</strong><small>${v.day} · ${v.model}　언급 병원　${v.peers.map(html).join(', ')}</small></div>`).join('')||'<p>해당하는 질문이 없습니다.</p>'}</section>
- ${data.report?reportLink():cta('우리 병원 맞춤 진단','관심 항목을 선택하면 질문 10개로 진단합니다. 무료 계정당 1회 이용할 수 있어요.',btn('맞춤 질문 선택','diagnose'))}
+ ${data.report?reportLink():cta('우리 병원 맞춤 진단','관심 항목을 선택하면 질문 5개로 진단합니다. 무료 계정당 1회 이용할 수 있어요.',btn('맞춤 질문 선택','diagnose'))}
  ${data.observed?'':data.private?privateInfo():cta('병원 관계자 전용 분석','감성 분석과 개선 제안은 해당 병원의 관계자 확인 후 열립니다.',data.claim?'<b>확인 대기 중</b>':btn('관계자 확인 신청','claim','ghost'))}
  ${consult()}`
 }
@@ -85,7 +85,7 @@ function consult(){
 }
 function report(){
  const items=data.report.items,results=items.flatMap(x=>x.results),total=results.filter(x=>x==='언급'||x==='미언급').length,n=results.filter(x=>x==='언급').length
- return `<section class="panel"><h2>${results.length?'맞춤 질문 10개 진단 결과 · 기존 수집분':'무료 진단 신청 접수'}</h2>${results.length?`<strong class="big">${rate(n,total)}</strong><p>유효 답변 ${total}건 중 ${n}건 언급 · ${['미수집','답변 없음','지점 확인 필요'].map(k=>[k,results.filter(x=>x===k).length]).filter(([,v])=>v).map(([k,v])=>k+' '+v+'건 제외').join(' · ')}</p>`:'<p>신청 접수 완료　→　병원 확인 대기　→　측정 예정<br>신청 내역은 내 병원에서 확인할 수 있습니다.</p>'}
+ return `<section class="panel"><h2>${results.length?'맞춤 질문 '+items.length+'개 진단 결과 · 기존 수집분':'무료 진단 신청 접수'}</h2>${results.length?`<strong class="big">${rate(n,total)}</strong><p>유효 답변 ${total}건 중 ${n}건 언급 · ${['미수집','답변 없음','지점 확인 필요'].map(k=>[k,results.filter(x=>x===k).length]).filter(([,v])=>v).map(([k,v])=>k+' '+v+'건 제외').join(' · ')}</p>`:'<p>신청 접수 완료　→　병원 확인 대기　→　측정 예정<br>신청 내역은 내 병원에서 확인할 수 있습니다.</p>'}
  ${items.map((v,i)=>`<div class="report"><b class="gold">${i+1}</b>${html(v.question)}<small>${v.results.map((x,j)=>data.models[j]+' <b class="'+(x==='언급'?'gold':'')+'">'+x+'</b>').join(' ')}</small></div>`).join('')}</section>${consult()}`
 }
 // First visit to the ranking only: show the title and search frame while the list loads.
@@ -164,7 +164,7 @@ function diagnose(){
  if(!data.user)return auth(true,diagnose,name||q,'diagnosis')
  if(data.report)return actions.saved()
  const clinic=name||q
- modal('맞춤 질문 10개 무료 진단',`<p>${html(clinic)} · 관심 항목을 2~3개 선택하세요.</p><div class="pick">${data.topics.map(t=>'<label><input type="checkbox" name="topics" value="'+t+'"> '+topicLabel(t)+'</label>').join('')}</div><small>계정당 1회입니다. ${data.observed?'명부와 연결된 병원은 기존 수집분으로 결과를 보여드립니다. 그 외에는 신청만 저장됩니다.':'예시 병원은 가상 결과를 제공하고, 목록에 없는 병원은 신청만 저장합니다.'}</small>`,async fd=>{
+ modal('맞춤 질문 5개 무료 진단',`<p>${html(clinic)} · 관심 항목을 2~3개 선택하세요.</p><div class="pick">${data.topics.map(t=>'<label><input type="checkbox" name="topics" value="'+t+'"> '+topicLabel(t)+'</label>').join('')}</div><small>계정당 1회입니다. ${data.observed?'명부와 연결된 병원은 기존 수집분으로 결과를 보여드립니다. 그 외에는 신청만 저장됩니다.':'예시 병원은 가상 결과를 제공하고, 목록에 없는 병원은 신청만 저장합니다.'}</small>`,async fd=>{
  await api('report',{clinic,topics:fd.getAll('topics')});dialog.close();go({clinic,saved:1})
  },'무료 진단 신청')
 }

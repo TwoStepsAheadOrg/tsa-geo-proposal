@@ -39,7 +39,7 @@ function publicProfile(r){
  <section class="panel"><h2>AI별 언급률</h2>${d.byModel.map(x=>x.total?bar(x.label,x.count,x.total):'<p>'+x.label+' · 유효 답변 없음</p>').join('')}</section></div>
  ${clinicQuestionsPanel(r)}
  <nav class="profileLinks" aria-label="추가 분석">${link('part3','감성 분석 · 긍정 '+s.positive+'건')}${link('part4','인용 사이트 '+s.domains+'개')}${link('part5','개선 과제')}${s.flags?link('part3','주소 확인 '+s.flags+'건'):''}</nav>
- ${cta('관심 시술로 맞춤 진단 받기','무료 가입 후 질문 10개로 진단을 신청할 수 있어요.',btn('무료 진단 신청','diagnose'))}${registryHelp()}`
+ ${cta('관심 시술로 맞춤 진단 받기','무료 가입 후 질문 5개로 진단을 신청할 수 있어요.',btn('무료 진단 신청','diagnose'))}${registryHelp()}`
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return

@@ -110,7 +110,7 @@ async function load() {
  <section class="scores"><div class="score"><span>시술·주제</span><span>${html(r.name)}</span><span>다른 병원 중 최다 언급</span></div>
  ${(r.private?.rows || r.public).map(([t, n, h, v]) => `<div class="score"><span>${html(t)}</span><b>${n}건</b><span>${html(h)}　${v}건</span></div>`).join("")}
  ${r.member ? `<details><summary>다른 병원만 언급된 질문 ${r.missed}개 보기</summary>${r.private.questions.map((q) => `<div class="miss">${html(q.question)}<small>${html(q.others.join(" · "))}</small></div>`).join("")}</details>` : `<div class="gateBox">${btn("무료 가입하고 질문 " + r.missed + "개 보기", "join")}${btn("이미 회원이신가요? 로그인", "login", "switch")}</div>`}</section>
- <h2 class="end">우리 병원은 어떤 질문부터 살펴볼까요?</h2><p>집중하고 싶은 시술을 알려주세요. 플루랭크가 질문 10개를 선정해 AI 답변과 인용된 페이지를 확인해 드립니다.</p>`;
+ <h2 class="end">우리 병원은 어떤 질문부터 살펴볼까요?</h2><p>집중하고 싶은 시술을 알려주세요. 플루랭크가 질문 5개를 선정해 AI 답변과 인용된 페이지를 확인해 드립니다.</p>`;
   el("request").disabled = false;
   if (!counted) {
     eventMail("mail_view");
