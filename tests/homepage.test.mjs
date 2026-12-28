@@ -38,7 +38,7 @@ test('구 포지셔닝(콘텐츠 발행 도구) 문구가 남아 있지 않다',
   }
 });
 
-test('5대 검증 렌즈 섹션이 모두 존재한다', () => {
+test('홈에서 상품 체험을 안내하고 가격 비교는 노출하지 않는다', () => {
   // Customer/Problem
   assert.match(html, /id="problem"/);
   assert.match(html, /ChatGPT에 물어보면/);
@@ -46,15 +46,14 @@ test('5대 검증 렌즈 섹션이 모두 존재한다', () => {
   // Demand — 계약 형태를 명시해 지불 근거를 보인다
   assert.match(html, /연간 엔터프라이즈 계약/);
   assert.match(html, /화이트라벨 재판매/);
-  // Solution — 대안 비교
-  assert.match(html, /id="alternatives"/);
-  assert.match(html, /GEO 대행사/);
+  assert.doesNotMatch(html, /id="alternatives"|OtterlyAI Lite|Peec AI Starter/);
+  assert.match(html, /체험 대시보드 열기/);
   // Execution — 반복·개선 사이클
   assert.match(html, /모델 재학습·검증/);
 });
 
 test('핵심 섹션 앵커가 모두 있다', () => {
-  for (const id of ['problem', 'diagnosis', 'metrics', 'features', 'coverage', 'alternatives', 'naver', 'prediction', 'method', 'clients', 'contact', 'faq']) {
+  for (const id of ['problem', 'diagnosis', 'metrics', 'features', 'coverage', 'naver', 'prediction', 'method', 'clients', 'contact', 'faq']) {
     assert.match(html, new RegExp(`id="${id}"`), `누락된 섹션: ${id}`);
   }
 });
@@ -119,10 +118,9 @@ test('언어별 canonical이 자기 URL이다', () => {
 });
 
 // ── 요금제 ──────────────────────────────────────────
-test('요금제 페이지가 제안서 안내가(2026-12)와 같다', () => {
+test('월 구독 3종 및 별도 서비스 가격을 안내한다', () => {
   for (const [name, price] of [
-    ['무료 진단', '0원'],
-    ['GEO 모니터링', '500만원'],
+    ['Starter', '99,000원'], ['Growth', '299,000원'], ['Pro', '499,000원'],
     ['인블로그 콘텐츠', '300만원'],
     ['홈페이지 구축', '200만원'],
     ['ChatGPT 광고 파일럿', '200만원'],
@@ -131,11 +129,10 @@ test('요금제 페이지가 제안서 안내가(2026-12)와 같다', () => {
     assert.match(pricing, new RegExp(name), `상품 누락: ${name}`);
     assert.match(pricing, new RegExp(price), `금액 누락: ${price}`);
   }
-  assert.match(pricing, /정상가 월 100만원/);
+  assert.doesNotMatch(pricing, /정상가 월 100만원|6개월 계약 500만원/);
   assert.match(pricing, /월 20편 · 편당 15만원/);
   assert.match(pricing, /150만원/);
-  // 질문 30개를 AI 5곳에 매일 묻는다(네이버 AI 브리핑 포함)
-  assert.match(pricing, /질문 30개를 매일 자동 수집/);
+  for (const marker of ['무료 진단 신청','450','2,250','6,300','Claude','DeepSeek','매일 자동 수집']) assert.ok(pricing.includes(marker), marker);
   assert.match(pricing, /네이버 AI 브리핑/);
 });
 
@@ -170,7 +167,7 @@ test('플랫폼별 비교는 네이버 미표시와 실제 답변을 구분하�
   const blog = await read('blog/plurank-geo-monitoring/index.html');
   const service = await read('geo-agency.html');
   for (const slug of TRACKER_SLUGS) {
-    for (const page of [blog, pricing, service]) assert.ok(page.includes(`href="/tracker/${slug}"`), slug);
+    for (const page of [blog, service]) assert.ok(page.includes(`href="/tracker/${slug}"`), slug);
     assert.ok(trackers[slug].includes('href="/industries/hospital#agency-study"'), slug);
   }
   assert.match(trackers['naver-ai-briefing-tracker'], /미표시/);
@@ -213,7 +210,7 @@ test('홈은 순수 해시 앵커를 유지한다 (같은 페이지 스크롤)',
   assert.match(html, /class="pl-nav__index" type="button" aria-expanded="false"/);
   assert.ok(html.includes('class="indexMenu__entry" href="/ai-index/us?via=header"'));
   assert.match(html, /class="indexMenu__entry" href="\/ai-index\/\?via=header"/);
-  for (const a of ['#product', '#method', '#diagnosis', '#contact']) {
+  for (const a of ['/demo/', '/geo-agency', '/pricing', '#diagnosis', '#contact']) {
     assert.match(html, new RegExp(`href="${a}"`), `홈 앵커 누락: ${a}`);
   }
 });

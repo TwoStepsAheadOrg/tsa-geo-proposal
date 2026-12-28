@@ -43,7 +43,7 @@ test('hospital scope is distinct from dated, first-party observations', async ()
   assert.equal(rows.filter(r=>r[3]==='1').length,0);
   assert.equal(rows.filter(r=>r[4]==='1'&&r[5].endsWith('/geo-agency-comparison-2026/')).length,4);
   for (const s of [html,page]) assert.ok(s.includes('/reports/hospital-agency-20261221.csv'));
-  for (const marker of ['id="weekly-example"', 'id="deliverables"', '6개월 계약 500만원', '개선 작업은 별도 계약','"@type": "Service"']) assert.ok(html.includes(marker),marker);
+  for (const marker of ['id="weekly-example"', 'id="deliverables"', '월 99,000원부터', '개선 작업은 별도 계약','"@type": "Service"']) assert.ok(html.includes(marker),marker);
   assert.ok(!(await readFile('industries/law-firm.html','utf8')).includes('id="deliverables"'));
 });
 

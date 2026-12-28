@@ -34,7 +34,7 @@ test('Public procurement guidance separates monitoring, production and link-only
  const page=read('blog/ai-search-marketing-agency-types/index.html');
  for(const marker of ['경쟁사 비교 보고서 예시','/pricing#geo','500만원','본문에서 플루랭크를 언급한 답변은 0건','답변 28건','별도 계약'])assert.ok(page.includes(marker),marker);
  const prices=read('pricing.html');
- assert.ok(prices.includes('필요할 때 따로 계약합니다'));
+ assert.ok(prices.includes('필요한 작업만 따로 의뢰할 수 있습니다.'));
  assert.ok(prices.includes('id="geo"'));
  assert.ok(read('blog/crew-seeding-japan-recruitment/index.html').includes('/managed/#request-builder'));
 });
