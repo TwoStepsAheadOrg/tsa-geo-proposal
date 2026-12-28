@@ -34,7 +34,7 @@ function flooding(req,now=Date.now()){
   const ip=req.headers['x-real-ip']||'unknown',h=hits.get(ip)
   if(hits.size>5000)hits.clear()
   if(!h||now-h.at>600000){hits.set(ip,{at:now,n:1});return false}
-  return ++h.n>60
+  return ++h.n>20
 }
 function ownPage(h){
   const hosts=process.env.VERCEL_ENV==='preview'?[process.env.VERCEL_URL,process.env.VERCEL_BRANCH_URL]:['plurank.com','www.plurank.com']

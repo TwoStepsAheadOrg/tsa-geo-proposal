@@ -84,3 +84,12 @@ test('기록은 사무실에서만 읽고, 방문마다 마지막 것만 센다'
     })
   }finally{s.restore()}
 })
+test('한 곳에서 몰아 보내면 더 저장하지 않는다',async()=>{
+  const s=fakeStore()
+  try{
+    await withEnv({VERCEL_ENV:'production'},async()=>{
+      for(let i=0;i<30;i++)assert.equal((await call({method:'POST',body:visit(),headers:{...page,'x-real-ip':'203.0.113.12'}})).status,204)
+      assert.equal(s.files.size,20)
+    })
+  }finally{s.restore()}
+})
