@@ -6,11 +6,17 @@ export function isOffice(req){
   return !!ip && (process.env.PL_VISITOR_EXCLUDE_IPS||'').split(',').some(x=>x.trim()===ip)
 }
 
+// Staff, the office, opted-out browsers and bots are never measured.
+export function unmeasured(req){
+  const h=req.headers
+  return isOffice(req)||req.cookies?.pl_staff==='1'||h.dnt==='1'||h['sec-gpc']==='1'||
+    /bot|spider|crawl|headless|preview/i.test(h['user-agent']||'')
+}
+
 export function visitorHeaders(req,key){
   const h=req.headers
   const id=req.cookies?.['__Host-pl_vis']
-  if(isOffice(req)||!key||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(id)||
-    req.cookies.pl_staff==='1'||h.dnt==='1'||h['sec-gpc']==='1'||/bot|spider|crawl|headless|preview/i.test(h['user-agent']||''))return {}
+  if(!key||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(id)||unmeasured(req))return {}
   return {'X-Pl-Visitor':createHmac('sha256',key).update('visitor:'+id).digest('hex'),
     'X-Pl-Country':/^[A-Z]{2}$/.test(h['x-vercel-ip-country'])?h['x-vercel-ip-country']:''}
 }
