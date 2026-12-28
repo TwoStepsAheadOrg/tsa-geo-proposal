@@ -20,9 +20,10 @@ function table(o,names,max){
   return Object.fromEntries(Object.entries(o).filter(([k,v])=>names.test(k)&&whole(v,max)).slice(0,60))
 }
 export function clean(b){
-  if(!b||typeof b!=='object'||Array.isArray(b)||!UUID.test(b.v)||!whole(b.n,4)||!b.n||!whole(b.active,14400))return null
+  if(!b||typeof b!=='object'||Array.isArray(b)||!UUID.test(b.v)||!whole(b.n,6)||!b.n||!whole(b.active,14400))return null
   return {v:b.v,n:b.n,source:tag(b.source),campaign:tag(b.campaign),creative:tag(b.creative),
     device:['mobile','tablet'].includes(b.device)?b.device:'desktop',active:b.active,row:whole(b.row,12)?b.row:0,
+    opened:b.opened==='hidden'?'hidden':b.opened==='visible'?'visible':'',first:['hide','leave','time'].includes(b.first)?b.first:'',
     depth:table(b.depth,DEPTH,100),zones:table(b.zones,ZONE,14400),keys:table(b.keys,KEY,99)}
 }
 const day=t=>new Date(t+9*3600000).toISOString().slice(0,10) // Seoul date

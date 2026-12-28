@@ -1,5 +1,5 @@
 // How far people read the ranking, what they press and where they stay.
-// Sends only zone names, button names, seconds and percentages. Typed text, clinic names,
+// Sends only zone names, button names, seconds, percentages and which signal sent the first record. Typed text, clinic names,
 // addresses and the existing session/visitor ids never leave this file. The id lives in memory
 // for one page load, so a record cannot be tied to an account or to a later visit.
 ;(()=>{
@@ -9,9 +9,9 @@
  const tag=k=>{const s=first.get('utm_'+k)||'';return /^[가-힣A-Za-z0-9_ -]{1,60}$/.test(s)&&!/\d{9}/.test(s)?s:''}
  const record={v:crypto.randomUUID(),source:tag('source'),campaign:tag('campaign'),creative:tag('content'),
   device:/iPad|Tablet/i.test(navigator.userAgent)?'tablet':/Mobile|Android/i.test(navigator.userAgent)?'mobile':'desktop',
-  active:0,row:0,depth:{},zones:{},keys:{}}
- const LIMIT=4,IDLE=30000,TICK=500
- let sent=0,last='',input=Date.now(),before=Date.now()
+  opened:document.visibilityState==='visible'?'visible':'hidden',first:'',active:0,row:0,depth:{},zones:{},keys:{}}
+ const LIMIT=6,IDLE=30000,TICK=500,MARKS=[8,60]
+ let sent=0,mark=0,last='',input=Date.now(),before=Date.now()
  const press=k=>{if(k)record.keys[k]=Math.min(99,(record.keys[k]||0)+1)}
  const once=k=>{record.keys[k]||=1}
  function screen(){
@@ -54,14 +54,16 @@
   record.active+=gap/1000
   const key=at+'/'+place
   record.zones[key]=(record.zones[key]||0)+gap/1000
-  if(sent===0&&record.active>=8||sent===1&&record.active>=60)send()
+  // Separate from hidden and leave records: some in-app browsers report hidden about a second after opening.
+  if(record.active>=MARKS[mark]){mark++;send('time')}
  }
- function send(){
+ function send(why){
   const tidy=Object.fromEntries(Object.entries(record.zones).map(([k,s])=>[k,Math.round(s)]).filter(([,s])=>s))
-  const state=JSON.stringify({...record,active:Math.round(record.active),zones:tidy})
+  const state=JSON.stringify({...record,first:'',active:Math.round(record.active),zones:tidy})
   if(sent>=LIMIT||state===last)return
   last=state
-  const body=JSON.stringify({...JSON.parse(state),n:++sent})
+  record.first||=why
+  const body=JSON.stringify({...JSON.parse(state),first:record.first,n:++sent})
   try{if(navigator.sendBeacon?.('/api/reading',new Blob([body],{type:'application/json'})))return}catch{}
   fetch('/api/reading',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body}).catch(()=>{})
  }
@@ -93,7 +95,7 @@
  document.addEventListener('change',e=>{if(['area','subject','model','days'].includes(e.target.id))press('filter-'+e.target.id)},true)
  document.addEventListener('focusin',e=>{if(FIELDS.includes(e.target.name))once('field-'+e.target.name)})
  for(const k of ['scroll','pointerdown','pointermove','touchmove','keydown'])addEventListener(k,()=>{input=Date.now()},{passive:true,capture:true})
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send();else input=before=Date.now()})
- addEventListener('pagehide',send)
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send('hide');else input=before=Date.now()})
+ addEventListener('pagehide',()=>send('leave'))
  setInterval(tick,TICK)
 })()

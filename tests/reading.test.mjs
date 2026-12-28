@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {randomUUID} from 'node:crypto'
 import {readFileSync} from 'node:fs'
+import vm from 'node:vm'
 import handler,{clean,store} from '../api/reading.js'
 
 const visit=(extra={})=>({v:randomUUID(),n:1,source:'meta',campaign:'gangnam',creative:'p01',device:'mobile',active:12,row:7,
@@ -33,7 +34,7 @@ test('입력한 글자와 병원 이름은 저장 단계에서 모두 버려진�
   assert.equal(r.creative,'')
 })
 test('모양이 다른 기록은 받지 않는다',()=>{
-  for(const bad of [null,[],'x',{},visit({v:'1'}),visit({n:0}),visit({n:5}),visit({n:1.5}),visit({active:-1}),visit({active:99999})])assert.equal(clean(bad),null)
+  for(const bad of [null,[],'x',{},visit({v:'1'}),visit({n:0}),visit({n:7}),visit({n:1.5}),visit({active:-1}),visit({active:99999})])assert.equal(clean(bad),null)
 })
 test('화면이 보내는 이름은 서버가 모두 안다',()=>{
   const code=readFileSync('ai-index/reading.js','utf8')
@@ -92,4 +93,39 @@ test('한 곳에서 몰아 보내면 더 저장하지 않는다',async()=>{
       assert.equal(s.files.size,20)
     })
   }finally{s.restore()}
+})
+
+// Runs the page script against a small fake page with a hand-moved clock.
+function page_({visible=true}={}){
+  let now=1e12,tick;const on={},sent=[]
+  const doc={cookie:'',visibilityState:visible?'visible':'hidden',documentElement:{scrollHeight:1000},addEventListener:(k,f)=>(on[k]||=[]).push(f)}
+  const row={getBoundingClientRect:()=>({top:0,bottom:500,height:100})}
+  const ctx={document:doc,location:{hostname:'plurank.com',search:'?utm_source=meta&utm_content=p01'},navigator:{userAgent:'Mobile',sendBeacon:(u,b)=>{sent.push(b.text());return true}},
+    crypto:{randomUUID},URLSearchParams,Blob,JSON,Math,Object,Set,Date:{now:()=>now},scrollY:0,innerHeight:600,dialog:{open:false},
+    main:{hasAttribute:()=>false,querySelector:()=>null,querySelectorAll:c=>c==='.standing:not(.legend)'?[row]:[]},
+    setInterval:f=>{tick=f},addEventListener:(k,f)=>(on[k]||=[]).push(f)}
+  vm.runInNewContext(readFileSync('ai-index/reading.js','utf8'),ctx)
+  const fire=k=>(on[k]||[]).forEach(f=>f({}))
+  return {run:s=>{for(let i=0;i<s*2;i++){now+=500;fire('scroll');tick()}},show:v=>{doc.visibilityState=v?'visible':'hidden';fire('visibilitychange')},
+    leave:()=>fire('pagehide'),records:async()=>(await Promise.all(sent)).map(JSON.parse)}
+}
+test('열리자마자 가려졌다가 다시 보인 화면도 8초를 읽으면 기록이 남는다',async()=>{
+  const p=page_();p.run(1);p.show(false);p.show(true);p.run(9)
+  const r=await p.records()
+  assert.deepEqual(r.map(x=>[x.n,x.first,x.active]),[[1,'hide',1],[2,'hide',8]])
+  assert.ok(clean(r[1]))
+  assert.equal(clean(r[1]).first,'hide')
+})
+test('첫 기록을 보낸 까닭과 열릴 때 보였는지를 적는다',async()=>{
+  const read=page_();read.run(9);read.show(false)
+  assert.deepEqual((await read.records()).map(x=>[x.first,x.opened,x.active]),[['time','visible',8],['time','visible',9]])
+  const shut=page_();shut.run(2);shut.leave();shut.show(false)
+  assert.deepEqual((await shut.records()).map(x=>x.first),['leave'])
+  const hidden=page_({visible:false});hidden.run(20);hidden.leave()
+  assert.deepEqual((await hidden.records()).map(x=>[x.first,x.opened,x.active]),[['leave','hidden',0]])
+  assert.deepEqual([clean(visit({first:'비밀',opened:'비밀'})).first,clean(visit({first:'비밀',opened:'비밀'})).opened],['',''])
+})
+test('오래 읽어도 기록은 여섯 번까지만 보낸다',async()=>{
+  const p=page_();for(let i=0;i<12;i++){p.run(9);p.show(false);p.show(true)}
+  const r=await p.records();assert.equal(r.length,6);assert.ok(r.every(x=>clean(x)))
 })
