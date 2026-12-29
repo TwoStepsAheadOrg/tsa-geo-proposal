@@ -1,5 +1,18 @@
 [
   {
+    "slug": "dermatology-marketing-january",
+    "lang": "ko",
+    "title": "피부과 마케팅, 1월에 환자가 더 찾는 시술부터 확인하세요",
+    "description": "점빼기, 홍조, 여드름 흉터는 지난 다섯 겨울 모두 1월에 네이버 검색이 늘었습니다. 다섯 겨울의 검색 변화와 챗GPT·제미나이가 알려준 강남 병원 수, 피부과에서 1월에 확인할 일을 정리했습니다.",
+    "category": "병원 GEO",
+    "date": "2026-12-29",
+    "modified": "2026-12-29",
+    "reading_time": 4,
+    "author": "플루랭크",
+    "author_type": "Organization",
+    "url": "/blog/dermatology-marketing-january/"
+  },
+  {
     "slug": "geo-monitoring-tools-budget",
     "lang": "ko",
     "title": "GEO 모니터링 툴 3종 비교 | 네이버·구글 인용 추적과 비용",
@@ -129,11 +142,11 @@
   {
     "slug": "what-is-geo",
     "lang": "ko",
-    "title": "GEO란? 생성형 엔진 최적화 뜻과 SEO 차이, 측정 방법",
-    "description": "GEO와 SEO는 무엇이 다를까요? AI 답변에서 브랜드 언급, 공식 홈페이지 인용, 실제 추천을 구분하는 방법과 처음 측정할 때 필요한 질문 예시를 확인하세요.",
+    "title": "GEO란? GEO마케팅 뜻과 SEO 차이, AI 검색 최적화 방법",
+    "description": "GEO마케팅, AI 검색 최적화, AEO는 서로 다른 일일까요? 세 이름의 뜻과 SEO와의 차이, AI 답변에 우리 회사가 나오는지 확인하는 방법, 견적을 받을 때 물어볼 세 가지를 정리했습니다.",
     "category": "GEO 기초",
     "date": "2026-12-08",
-    "modified": "2026-12-28",
+    "modified": "2026-12-29",
     "reading_time": 6,
     "author": "플루랭크",
     "author_type": "Organization",
