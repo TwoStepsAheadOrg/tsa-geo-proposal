@@ -45,7 +45,7 @@ test('Plans, trial examples and price links agree across the Korean posts',()=>{
   const page=read('blog/'+slug+'/index.html');
   assert.doesNotMatch(page,/6개월.{0,8}500만|질문 30개를 다섯 플랫폼/);
   assert.match(page,/href="\/pricing/);
-  assert.ok(page.includes(`"dateModified": "${slug==='what-is-geo'?'2026-12-29':'2026-12-28'}"`));
+  assert.ok(page.includes(`"dateModified": "${slug==='geo-agency-comparison-2026'?'2026-12-30':slug==='what-is-geo'?'2026-12-29':'2026-12-28'}"`));
  }
  const tool=read('blog/geo-monitoring-tools-budget/index.html');
  for(const fragment of ['Growth','Pro','네이버 AI 브리핑','구글 AI 개요','geo-tools-seven-days.csv','OtterlyAI','Profound','105회'])assert.ok(tool.includes(fragment));

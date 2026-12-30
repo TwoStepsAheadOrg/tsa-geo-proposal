@@ -288,6 +288,40 @@ def build_post_html(slug: str, lang: str, meta: dict, body_md: str) -> str:
             f'<ol>{"".join(toc_items)}</ol></aside>'
         )
 
+    # Keep measurements visible before the long contents list, including without JS.
+    summary = meta.get("observation_" + lang)
+    summary_html = summary_css = ""
+    if summary:
+        cells = "".join(
+            f'<div><dt>{escape(label)}</dt><dd>{int(count)}</dd></div>'
+            for label, count in summary["metrics"]
+        )
+        summary_html = (
+            f'<figure class="observations"><figcaption>{escape(summary["caption"])}</figcaption>'
+            f'<dl>{cells}</dl><a href="{escape(summary["worksheet"])}" download>{escape(summary["label"])} ↓</a></figure>'
+        )
+        if toc_html:
+            toc_html = f'<details class="toc"><summary>{ui["toc_title"]}</summary><ol>{"".join(toc_items)}</ol></details>'
+        summary_css = """
+.article-header > *, .toc, article.body { animation: none; }
+.article-wrap { padding-top: 28px; word-break: keep-all; overflow-wrap: anywhere; }
+.back-link { margin-bottom: 28px; }
+.article-header { margin-bottom: 20px; padding-bottom: 20px; }
+.eyebrow { margin-bottom: 14px; letter-spacing: .04em; }
+h1.article-title { font: 650 clamp(26px, 5.1vw, 46px)/1.28 var(--f-sans); text-wrap: balance; margin-bottom: 16px; }
+.article-subtitle { font-size: 16px; margin-bottom: 20px; }
+.observations { padding: 20px 0; margin: 0; border-top: 1px solid var(--border); font: 13px/1.55 var(--f-sans); color: var(--text-soft); }
+.observations dl { margin: 18px 0; display: grid; grid-template-columns: repeat(3,1fr); }
+.observations dl div { text-align: center; }
+.observations dl div + div { border-left: 1px solid var(--border); }
+.observations dt { font-size: clamp(11px,3vw,14px); }
+.observations dd { font: 500 36px/1.2 var(--f-mono); color: var(--warm); margin: 6px 0 0; }
+.observations a { display:inline-block; padding: 11px 16px; background:var(--warm); color:#171513; border-radius:6px; font-weight:650; }
+details.toc { margin: 0 0 28px; padding: 13px 18px; }
+.toc summary { cursor:pointer; font-size:15px; }
+.toc ol { margin: 12px 0; }
+article.body h2 { scroll-margin-top: 100px; }
+"""
     # Medium origin notice (only if originally published on Medium)
     medium_notice = ""
     if medium_url:
@@ -594,7 +628,7 @@ footer.footer a:hover {{ color: var(--text); border-color: var(--text-mute); }}
 .article-header .article-subtitle {{ animation-delay: 0.18s; }}
 .article-header .article-meta {{ animation-delay: 0.26s; }}
 .toc {{ animation-delay: 0.34s; }}
-article.body {{ animation-delay: 0.42s; }}
+article.body {{ animation-delay: 0.42s; }}{summary_css}
 </style>
 <script type="module" src="/assets/blog-entry.js"></script>
 <script defer src="/visitors.js"></script></head>
@@ -626,9 +660,9 @@ article.body {{ animation-delay: 0.42s; }}
   <a href="/blog/{('en' if lang=='en' else ('ja' if lang=='ja' else ''))}" class="back-link">{ui["back_to_blog"]}</a>
 
   <header class="article-header">
-    <div class="eyebrow">{escape(category)} · {pub_date}</div>
+    <div class="eyebrow">{escape(category)} · {pub_date}{' · '+escape(meta['modified'])+' 수정' if summary and meta.get('modified') else ''}</div>
     <h1 class="article-title">{escape(title)}</h1>
-    <p class="article-subtitle">{escape(subtitle)}</p>
+    <p class="article-subtitle">{escape(subtitle)}</p>{summary_html}
     <div class="article-meta">
       <div class="author-row">
         <div class="author-avatar">{avatar_initial}</div>
