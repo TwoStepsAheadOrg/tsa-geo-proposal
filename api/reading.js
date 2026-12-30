@@ -24,6 +24,7 @@ export function clean(b){
   return {v:b.v,n:b.n,source:tag(b.source),campaign:tag(b.campaign),creative:tag(b.creative),
     device:['mobile','tablet'].includes(b.device)?b.device:'desktop',active:b.active,row:whole(b.row,12)?b.row:0,
     opened:b.opened==='hidden'?'hidden':b.opened==='visible'?'visible':'',first:['hide','leave','time'].includes(b.first)?b.first:'',
+    shown:whole(b.shown,60000)?b.shown:0,away:whole(b.away,60000)?b.away:0,
     depth:table(b.depth,DEPTH,100),zones:table(b.zones,ZONE,14400),keys:table(b.keys,KEY,99)}
 }
 const day=t=>new Date(t+9*3600000).toISOString().slice(0,10) // Seoul date

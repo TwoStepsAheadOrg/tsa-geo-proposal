@@ -1,5 +1,6 @@
 // How far people read the ranking, what they press and where they stay.
-// Sends only zone names, button names, seconds, percentages and which signal sent the first record. Typed text, clinic names,
+// Sends only zone names, button names, seconds, percentages, which signal sent the first record, and two times since opening:
+// when the list appeared and when the page was first hidden (0 means it did not happen). Typed text, clinic names,
 // addresses and the existing session/visitor ids never leave this file. The id lives in memory
 // for one page load, so a record cannot be tied to an account or to a later visit.
 ;(()=>{
@@ -9,8 +10,10 @@
  const tag=k=>{const s=first.get('utm_'+k)||'';return /^[가-힣A-Za-z0-9_ -]{1,60}$/.test(s)&&!/\d{9}/.test(s)?s:''}
  const record={v:crypto.randomUUID(),source:tag('source'),campaign:tag('campaign'),creative:tag('content'),
   device:/iPad|Tablet/i.test(navigator.userAgent)?'tablet':/Mobile|Android/i.test(navigator.userAgent)?'mobile':'desktop',
-  opened:document.visibilityState==='visible'?'visible':'hidden',first:'',active:0,row:0,depth:{},zones:{},keys:{}}
+  opened:document.visibilityState==='visible'?'visible':'hidden',first:'',shown:0,away:0,active:0,row:0,depth:{},zones:{},keys:{}}
  const LIMIT=6,IDLE=30000,TICK=500,MARKS=[8,60]
+ const since=()=>Math.min(60000,Math.max(1,Math.round(performance.now())))
+ const ready=()=>!main.hasAttribute('aria-busy')&&!main.querySelector('.loading')
  let sent=0,mark=0,last='',input=Date.now(),before=Date.now()
  const press=k=>{if(k)record.keys[k]=Math.min(99,(record.keys[k]||0)+1)}
  const once=k=>{record.keys[k]||=1}
@@ -44,7 +47,7 @@
  function tick(){
   const now=Date.now(),gap=Math.min(now-before,TICK*2)
   before=now
-  if(document.visibilityState!=='visible'||main.hasAttribute('aria-busy')||main.querySelector('.loading'))return
+  if(document.visibilityState!=='visible'||!ready())return
   const at=screen(),place=box()||zone()
   if(!dialog.open)record.depth[at]=Math.max(record.depth[at]||0,Math.min(100,Math.round(100*(scrollY+innerHeight)/document.documentElement.scrollHeight)))
   if(main.querySelector('.checkDone'))once('check-done')
@@ -95,7 +98,8 @@
  document.addEventListener('change',e=>{if(['area','subject','model','days'].includes(e.target.id))press('filter-'+e.target.id)},true)
  document.addEventListener('focusin',e=>{if(FIELDS.includes(e.target.name))once('field-'+e.target.name)})
  for(const k of ['scroll','pointerdown','pointermove','touchmove','keydown'])addEventListener(k,()=>{input=Date.now()},{passive:true,capture:true})
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send('hide');else input=before=Date.now()})
- addEventListener('pagehide',()=>send('leave'))
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){record.away||=since();send('hide')}else input=before=Date.now()})
+ addEventListener('pagehide',()=>{record.away||=since();send('leave')})
+ const look=setInterval(()=>{if(ready()){record.shown=since();clearInterval(look)}},100)
  setInterval(tick,TICK)
 })()
