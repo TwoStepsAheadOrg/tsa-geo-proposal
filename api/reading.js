@@ -1,6 +1,6 @@
 import {isOffice,unmeasured} from './_lib/visitor.js'
 
-// Reading depth, button and dwell records from ai-index/reading.js.
+// Reading depth, button and dwell records from ai-index/reading.js and, for the home page, reading-home.js.
 // Everything stored is a number or a name from the lists below, plus the advertising tags.
 export const store={
   put:async(...a)=>(await import('@vercel/blob')).put(...a),
@@ -8,11 +8,14 @@ export const store={
   get:async(...a)=>(await import('@vercel/blob')).get(...a),
 }
 const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
-const SCREEN='(?:list|search|clinic|hospital|research|mine)'
+const SCREEN='(?:list|search|clinic|hospital|research|mine|home)'
+// Home page sections and buttons (reading-home.js).
+const HOME_ZONE='top|clients|case|product|problem|diagnosis|metrics|features|coverage|naver|prediction|method|contact|faq'
+const HOME_KEY='form-(?:focus|send|done|error)|to-(?:form|pricing|industry|index|dashboard)|faq'
 const DEPTH=new RegExp('^'+SCREEN+'$')
-const ZONE=new RegExp('^'+SCREEN+'/(?:intro|topics|tools|rows[123]|pages|note|guide|check|nomatch|national|summary|part[0-5]|cta|help|other|box-(?:gate|capture|join|login|other))$')
+const ZONE=new RegExp('^'+SCREEN+'/(?:intro|topics|tools|rows[123]|pages|note|guide|check|nomatch|national|summary|part[0-5]|cta|help|other|box-(?:gate|capture|join|login|other)|'+HOME_ZONE+')$')
 const KEY=new RegExp('^(?:capture|clinic|row-(?:[1-9]|1[0-2])|topic-(?:1?\\d|20)|page|research|jump|sub|do-[a-zA-Z]{1,16}|account|my-clinic|gate-join|gate-login|monitor|back|suggest|help|logo|home|privacy|switch|other|'+
-  'search|check-(?:send|done|error)|box-(?:send|error)|filter-(?:area|subject|model|days)|field-(?:q|company|phone|privacy|interest|contact|topics|email|password|callback|marketing))$')
+  'search|check-(?:send|done|error)|box-(?:send|error)|filter-(?:area|subject|model|days)|field-(?:q|company|phone|privacy|interest|contact|topics|email|password|callback|marketing)|'+HOME_KEY+')$')
 const whole=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
 const tag=s=>typeof s==='string'&&/^[가-힣A-Za-z0-9_ -]{1,60}$/.test(s)&&!/\d{9}/.test(s)?s:''
 function table(o,names,max){
